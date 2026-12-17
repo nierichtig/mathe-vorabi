@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathe-Vorabi: Themen üben, XP sammeln</title>
+  <meta name="claude:search" content="Eine Lernseite für Mathe im Abitur mit vier Themen als Tabelle, je mit Leitformel und Fortschritt. Man spielt Übungsrunden mit Multiple Choice und Zahleneingabe, sieht danach den Lösungsweg und sammelt XP für Level und Rangliste. Gestaltet wie eine gedruckte Formelsammlung auf schiefergrauem Papier.">
+  <meta name="description" content="Übungsrunden zu e-Funktion, Kurvendiskussion, analytischer Geometrie und Stochastik für den Mathe-Vorabi-Kurs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="wordmark" href="#themen" aria-label="Mathe-Vorabi, zur Themenübersicht">Mathe-Vorabi</a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#themen" data-nav="themen">Themen</a>
+        <a href="#rangliste" data-nav="rangliste">Rangliste</a>
+      </nav>
+      <p class="xp-chip" aria-live="polite"><span class="num" id="xp-gesamt">0</span> XP</p>
+      <button class="btn btn--quiet" type="button" id="abmelden" hidden>Abmelden</button>
+    </div>
+  </header>
+
+  <main id="inhalt" class="container main" tabindex="-1">
+    <noscript>
+      <p class="hinweis">Die Übungsrunden brauchen JavaScript. Bitte aktiviere es in deinem Browser.</p>
+    </noscript>
+    <div id="app"></div>
+  </main>
+
+  <footer class="container footer">
+    <p id="modus">Lokaler Modus. Dein Fortschritt wird nur in diesem Browser gespeichert.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/aufgaben.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

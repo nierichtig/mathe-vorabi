@@ -1,0 +1,48 @@
+# Backend einrichten (Supabase)
+
+Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
+
+## 1. Projekt anlegen
+1. Auf https://supabase.com mit GitHub anmelden und **New project** wählen (Free-Plan reicht).
+2. Name z. B. `mathe-vorabi`, Region **Frankfurt (eu-central-1)**, ein Datenbank-Passwort vergeben und gut aufheben.
+
+## 2. Datenbank-Skript ausführen
+1. Links **SQL Editor** öffnen, dann **New query**.
+2. Den kompletten Inhalt von `supabase/schema.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+
+## 3. Kursliste füllen
+1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
+2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.
+   Nur diese Adressen können ein Konto anlegen.
+
+## 4. Anmeldung einstellen
+1. **Authentication > Sign In / Providers**: **Email** muss an sein.
+2. Dort **Confirm email** ausschalten. Der kostenlose Mailversand von Supabase schickt nur an Projektmitglieder
+   (höchstens 2 Mails pro Stunde), deshalb läuft der Login ohne Bestätigungsmail.
+3. **Allow new users to sign up** bleibt an. Die Kursliste aus Schritt 3 blockt alle anderen Adressen.
+
+## 5. Schlüssel in die App eintragen
+1. **Project Settings > API Keys**: den **Publishable key** (`sb_publishable_...`) kopieren.
+   Die Projekt-URL (`https://<id>.supabase.co`) steht unter **Project Settings > Data API** bzw. auf der Startseite des Projekts.
+2. In `js/config.js` beides eintragen:
+   ```js
+   window.MATHE_CONFIG = {
+     supabaseUrl: "https://<id>.supabase.co",
+     supabaseKey: "sb_publishable_..."
+   };
+   ```
+   Der Publishable key ist öffentlich und darf in den Code. Den **Secret key** bzw. `service_role` niemals eintragen oder weitergeben.
+
+## 6. Online stellen (GitHub Pages)
+1. Neues Repository anlegen und alle Dateien hochladen (`index.html`, `css/`, `js/`).
+2. **Settings > Pages**: Source „Deploy from a branch“, Branch `main`, Ordner `/ (root)`.
+3. Nach ein bis zwei Minuten läuft die Seite unter `https://<dein-name>.github.io/<repo>/`.
+
+## Gut zu wissen
+- XP gibt es nur über die Datenbankfunktion `runde_abschliessen`. Sie prüft: höchstens 5 Aufgaben pro Runde,
+  10 bis 15 XP pro richtiger Antwort, höchstens eine Runde alle 20 Sekunden. XP direkt ändern geht nicht.
+  Wer sehr entschlossen ist, kann trotzdem „richtige“ Runden vortäuschen, weil die Lösungen im Browser liegen.
+- Passwort vergessen: In **Authentication > Users** den Nutzer auswählen und ein neues Passwort setzen
+  oder das Konto löschen, damit er sich neu registriert.
+- Jemanden entfernen: E-Mail aus `kurs_mitglieder` löschen und das Konto unter **Authentication > Users** löschen.
+- Ohne Einträge in `js/config.js` läuft die App wie bisher im lokalen Modus.
