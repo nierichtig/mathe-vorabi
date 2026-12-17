@@ -382,12 +382,18 @@
         };
       } else {
         const inp = el("input", { type: "text", inputmode: "decimal", name: "antwort", id: "zahl-" + index, autocomplete: "off", "aria-describedby": "hilfe-" + index });
+        const vz = el("button", { class: "btn btn--klein vorzeichen", type: "button", "aria-label": "Vorzeichen wechseln", text: "±", onclick: function () {
+          if (inp.disabled) return;
+          const w = inp.value.trim();
+          inp.value = /^[-−–]/.test(w) ? w.replace(/^[-−–]\s*/, "") : "-" + w;
+          inp.focus();
+        } });
         eingabe = el("div", { class: "feld" }, [
           el("label", { for: "zahl-" + index, text: "Dein Ergebnis" }),
-          inp
+          el("div", { class: "feld__zeile" }, [vz, inp])
         ]);
         leseAntwort = function () {
-          const v = inp.value.trim().replace(/\s/g, "").replace(",", ".");
+          const v = inp.value.trim().replace(/\s/g, "").replace(/[−–]/g, "-").replace(",", ".");
           if (v === "" || isNaN(Number(v))) return null;
           return Number(v);
         };
@@ -411,7 +417,7 @@
         const xp = richtig ? XP[a.typ] : 0;
         ergebnisse.push({ aufgabe: a, richtig: richtig, xp: xp });
 
-        form.querySelectorAll("input").forEach(function (i) { i.disabled = true; });
+        form.querySelectorAll("input, .vorzeichen").forEach(function (i) { i.disabled = true; });
         if (a.typ === "mc") {
           form.querySelectorAll(".option").forEach(function (l) {
             const v = Number(l.querySelector("input").value);
