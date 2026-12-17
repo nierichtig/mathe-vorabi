@@ -126,8 +126,17 @@
     rundeVerbuchen(id, richtige, gesamt, zeile ? zeile.xp : stand.xp + xp);
   }
 
+  // Nach jeder gespeicherten Runde: Streak und Lerntag (js/sozial.js).
+  async function speichereRundeMitStreak(id, richtige, gesamt, xp) {
+    await speichereRunde(id, richtige, gesamt, xp);
+    if (window.MatheSozial) window.MatheSozial.rundeGespeichert(xp);
+  }
+
   function fehlerText(f) {
     const m = (f && f.message) || "";
+    if (/Zu viele Nachrichten/.test(m)) return "Du hast gerade sehr viele Nachrichten geschickt. Warte eine Minute.";
+    if (/nachrichten|lerntage|avatar_pfad|schema cache/i.test(m)) return "Die Datenbank ist noch nicht auf dem neuesten Stand. Tristan muss supabase/02-sozial.sql in Supabase ausführen.";
+    if (/Payload too large|exceeded the maximum allowed size/i.test(m)) return "Das Bild ist zu groß. Nimm ein kleineres.";
     if (/Zu schnell/.test(m)) return "Zwischen zwei Runden müssen 20 Sekunden liegen. Warte kurz und speichere dann nochmal.";
     if (/Invalid login credentials/i.test(m)) return "E-Mail oder Passwort stimmt nicht.";
     if (/Kursliste|Database error saving new user/i.test(m)) return "Diese E-Mail steht nicht auf der Kursliste. Lass dich eintragen und versuch es dann nochmal.";
@@ -141,12 +150,16 @@
   async function ladeOnline() {
     ladeFehler = null;
     const [p, t] = await Promise.all([
-      sb.from("profile").select("name, xp").eq("id", nutzer.id).maybeSingle(),
+      sb.from("profile").select("*").eq("id", nutzer.id).maybeSingle(),
       sb.from("themen_stand").select("thema, runden, richtig, gesamt, beste")
     ]);
     if (p.error || t.error) { ladeFehler = p.error || t.error; return; }
     if (!p.data) { ladeFehler = { message: "Zu deinem Konto gibt es kein Profil." }; return; }
-    stand = { name: p.data.name, xp: p.data.xp, themen: {} };
+    stand = {
+      name: p.data.name, xp: p.data.xp, themen: {},
+      streak: p.data.streak || 0, laengsteStreak: p.data.laengste_streak || 0,
+      letzterTag: p.data.letzter_lerntag || null, avatarPfad: p.data.avatar_pfad || null
+    };
     (t.data || []).forEach(function (r) {
       stand.themen[r.thema] = { runden: r.runden, richtig: r.richtig, gesamt: r.gesamt, beste: r.beste };
     });
@@ -191,7 +204,7 @@
         if (!antwort.data.session) throw { message: "Email not confirmed" };
         nutzer = antwort.data.session.user;
         await ladeOnline();
-        location.hash = "#themen";
+        location.hash = "#lernen";
         route();
       } catch (f) {
         meldung.textContent = fehlerText(f);
@@ -316,7 +329,7 @@
       el("p", { class: "sheet__fuss", text: "Die markierte Zeile ist dein schwächstes oder noch offenes Thema." })
     ]);
 
-    const teile = [speicherHinweis(), kopf];
+    const teile = [speicherHinweis(), window.MatheSozial ? window.MatheSozial.streakHinweis() : null, kopf];
     if (!online && !stand.name) teile.push(namensFormular());
     teile.push(tabelle);
     seite(teile.filter(Boolean), "Themen");
@@ -420,6 +433,10 @@
           if (index < aufgaben.length) zeigeAufgabe(); else zeigeAuswertung();
         } });
         aktionen.replaceChildren(weiter);
+        if (window.MatheSozial) {
+          const teilen = window.MatheSozial.teilenKnopf(a, thema);
+          if (teilen) aktionen.append(teilen);
+        }
         form.insertBefore(urteil, aktionen);
         form.insertBefore(weg, aktionen);
         weiter.focus();
@@ -435,7 +452,7 @@
       const xpRunde = ergebnisse.reduce(function (s, r) { return s + r.xp; }, 0);
       const vorher = level(stand.xp);
       blatt.replaceChildren(el("p", { class: "laden", role: "status", text: "Deine Runde wird gespeichert." }));
-      speichereRunde(thema.id, richtige, ergebnisse.length, xpRunde).then(function () {
+      speichereRundeMitStreak(thema.id, richtige, ergebnisse.length, xpRunde).then(function () {
         xpAktualisieren();
         zeigeErgebnis(richtige, xpRunde, vorher, level(stand.xp));
       }).catch(function (fehler) {
@@ -496,6 +513,7 @@
       el("thead", null, [el("tr", null, [
         el("th", { scope: "col", class: "num", text: "Platz" }),
         el("th", { scope: "col", text: "Name" }),
+        el("th", { scope: "col", class: "num", text: "Streak" }),
         el("th", { scope: "col", class: "num", text: "Level" }),
         el("th", { scope: "col", class: "num", text: "XP" })
       ])]),
@@ -503,12 +521,24 @@
         if (z.xp !== vorher) { platz = i + 1; vorher = z.xp; }
         return el("tr", { class: z.ich ? "ist-ich" : "" }, [
           el("td", { class: "num", "data-label": "Platz", text: String(platz) }),
-          el("th", { scope: "row", text: z.ich ? z.name + " (du)" : z.name }),
+          el("th", { scope: "row" }, [personName(z)]),
+          el("td", { class: "num", "data-label": "Streak", text: String(z.streak || 0) }),
           el("td", { class: "num", "data-label": "Level", text: String(level(z.xp)) }),
           el("td", { class: "num", "data-label": "XP", text: zahl(z.xp) })
         ]);
       }))
     ]);
+  }
+
+  // Name mit Profilbild; andere führen auf ihr Profil (js/sozial.js).
+  function personName(z) {
+    const text = z.ich ? z.name + " (du)" : z.name;
+    const S = window.MatheSozial;
+    if (!S) return text;
+    const inhalt = [S.avatar({ name: z.name, avatarPfad: z.avatarPfad, avatarDaten: z.avatarDaten }, 32), el("span", { text: text })];
+    return z.id && !z.ich
+      ? el("a", { class: "person-zeile", href: "#person-" + z.id }, inhalt)
+      : el("span", { class: "person-zeile" }, inhalt);
   }
 
   function leererZustand(text) {
@@ -533,7 +563,8 @@
 
     if (!online) {
       blatt.append(stand.xp > 0
-        ? ranglistenTabelle([{ name: stand.name || "Du", xp: stand.xp, ich: true }])
+        ? ranglistenTabelle([{ name: stand.name || "Du", xp: stand.xp, ich: true, avatarDaten: stand.avatarDaten,
+            streak: window.MatheSozial ? window.MatheSozial.streakStand().tage : 0 }])
         : leererZustand("Noch keine XP. Spiel eine Runde, dann stehst du hier."));
       return;
     }
@@ -542,14 +573,18 @@
       el("p", { class: "visually-hidden", role: "status", text: "Rangliste wird geladen." }));
 
     function laden() {
-      sb.from("profile").select("id, name, xp").order("xp", { ascending: false }).order("name").then(function (antwort) {
+      sb.from("profile").select("*").order("xp", { ascending: false }).order("name").then(function (antwort) {
         if (location.hash !== "#rangliste") return;
         if (antwort.error) {
           const knopf = el("button", { class: "btn btn--primary", type: "button", text: "Nochmal laden", onclick: function () { blatt.replaceChildren(); ansichtRangliste(); } });
           blatt.replaceChildren(el("p", { class: "hinweis hinweis--fehler", role: "alert", text: fehlerText(antwort.error) }), el("div", { class: "aktionen" }, [knopf]));
           return;
         }
-        const zeilen = (antwort.data || []).map(function (r) { return { name: r.name, xp: r.xp, ich: r.id === nutzer.id }; });
+        const S = window.MatheSozial;
+        const zeilen = (antwort.data || []).map(function (r) {
+          return { id: r.id, name: r.name, xp: r.xp, ich: r.id === nutzer.id, avatarPfad: r.avatar_pfad,
+            streak: S ? S.effektiveStreak(r.streak, r.letzter_lerntag) : 0 };
+        });
         const alleNull = zeilen.every(function (z) { return z.xp === 0; });
         blatt.replaceChildren(alleNull
           ? leererZustand("Noch hat niemand aus dem Kurs XP. Spiel die erste Runde.")
@@ -568,6 +603,23 @@
     ], "Nicht gefunden");
   }
 
+  // ---------- Schnittstelle für den Lernpfad (js/lernpfad.js) ----------
+  window.MatheApp = {
+    el: el, mathe: mathe, seite: seite, navMarkieren: navMarkieren, fehlerText: fehlerText, zahl: zahl, mischen: mischen,
+    XP: XP, XP_PRO_LEVEL: XP_PRO_LEVEL, level: level,
+    online: online, sb: sb,
+    nutzer: function () { return nutzer; },
+    stand: function () { return stand; },
+    speicherOk: function () { return speicherOk; },
+    // Nach einer Lektion: XP lokal verbuchen (lokaler Modus) oder den Wert vom Server übernehmen.
+    xpVerbuchen: function (thema, richtige, gesamt, xp, serverXp) {
+      if (gesamt > 0) rundeVerbuchen(thema, richtige, gesamt, serverXp != null ? serverXp : stand.xp + xp);
+      else stand.xp = serverXp != null ? serverXp : stand.xp + xp;
+      sichern();
+      xpAktualisieren();
+    }
+  };
+
   // ---------- Router ----------
   function route() {
     const h = location.hash.replace(/^#/, "");
@@ -575,6 +627,12 @@
     if (!window.THEMEN) return ansichtFehler("Die Aufgaben konnten nicht geladen werden. Lade die Seite neu.");
     if (online && !nutzer) return ansichtAnmelden(h === "registrieren" ? "registrieren" : "anmelden");
     if (online && ladeFehler) return ansichtLadefehler();
+    document.body.classList.remove("im-fokus");
+    if (window.MatheSozial) {
+      window.MatheSozial.angemeldet();
+      if (window.MatheSozial.route(h)) return;
+    }
+    if (window.Lernpfad && window.Lernpfad.route(h)) return;
     if (h === "" || h === "themen" || h === "anmelden" || h === "registrieren") return ansichtThemen();
     if (h === "rangliste") return ansichtRangliste();
     const m = h.match(/^runde-([a-z]+)$/);
@@ -587,6 +645,7 @@
     abmeldenKnopf.disabled = true;
     await sb.auth.signOut();
     abmeldenKnopf.disabled = false;
+    if (window.MatheSozial) window.MatheSozial.abgemeldet();
     nutzer = null;
     stand = leer();
     xpAktualisieren();
@@ -597,6 +656,14 @@
   document.getElementById("modus").textContent = online
     ? "Online-Modus. Dein Fortschritt wird für den ganzen Kurs gespeichert."
     : "Lokaler Modus. Dein Fortschritt wird nur in diesem Browser gespeichert.";
+
+  // Schnittstelle für js/sozial.js (DMs, Profilbilder, Streaks).
+  window.MatheKern = {
+    online: online, sb: sb, el: el, mathe: mathe, seite: seite, zahl: zahl, level: level,
+    navMarkieren: navMarkieren, fehlerText: fehlerText, sichern: sichern, route: route,
+    nutzer: function () { return nutzer; },
+    stand: function () { return stand; }
+  };
 
   async function start() {
     xpAktualisieren();
