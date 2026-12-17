@@ -320,13 +320,19 @@
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "nachrichten", filter: "an=eq." + uid }, function (ereignis) {
         const n = ereignis.new;
         if (chatPartner === n.von && chatAnhaengen && document.visibilityState === "visible") {
+          n.gelesen_am = new Date().toISOString();
           chatAnhaengen(n);
           k.sb.rpc("als_gelesen_markieren", { p_von: n.von });
           return;
         }
-        ungelesen++;
-        badge();
-        if (location.hash === "#nachrichten") k.route();
+        nachrichtMerken(n);
+        if (listeNeuZeichnen) listeNeuZeichnen();
+        else { ungelesen++; badge(); }
+      })
+      // Lesebestätigung: Empfänger hat eine eigene Nachricht gelesen.
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "nachrichten", filter: "von=eq." + uid }, function (ereignis) {
+        if (chatGelesen && ereignis.new && ereignis.new.an === chatPartner) chatGelesen(ereignis.new);
+        else nachrichtMerken(ereignis.new);
       })
       .subscribe();
   }
@@ -338,6 +344,7 @@
     ungelesen = 0;
     personen = new Map();
     personenGeladen = null;
+    alleNachrichten = null;
     badge();
     const z = document.getElementById("kopf-profil");
     if (z) z.replaceChildren();
@@ -466,163 +473,266 @@
     });
   }
 
-  // ---------- Ansicht: Nachrichten (Inbox) ----------
-  function ansichtNachrichten() {
-    const k = K(), el = k.el;
-    k.navMarkieren("nachrichten");
-    if (!k.online) return nurOnline("Nachrichten");
-    const ich = k.nutzer().id;
-    const auswahl = el("select", { id: "neu-an" }, [el("option", { value: "", text: "Person wählen" })]);
-    const neu = el("form", { class: "neu-form", onsubmit: function (e) {
-      e.preventDefault();
-      if (auswahl.value) location.hash = "#chat-" + auswahl.value;
-    } }, [
-      el("label", { for: "neu-an", text: "Neue Nachricht an" }),
-      el("div", { class: "feld__zeile" }, [auswahl, el("button", { class: "btn btn--quiet", type: "submit", text: "Schreiben" })])
-    ]);
-    const blatt = el("section", { class: "sheet", "aria-label": "Unterhaltungen", "aria-live": "polite" }, [
-      el("div", { class: "skelett", "aria-hidden": "true" }, [1, 2, 3].map(function () { return el("span"); }))
-    ]);
-    k.seite([
-      el("div", { class: "kopf kopf--schmal" }, [
-        el("h1", { text: "Nachrichten" }),
-        el("p", { class: "lead", text: "Schreib den anderen aus dem Kurs oder schick ihnen eine Aufgabe zum Knobeln." })
-      ]),
-      neu,
-      blatt
-    ], "Nachrichten");
+  // ---------- Ansicht: Postfach (Liste links, Chat rechts; mobil einzeln) ----------
+  // Zustand des Postfachs bleibt zwischen Routenwechseln erhalten, damit der
+  // Wechsel zwischen Chats nicht flackert.
+  let alleNachrichten = null;   // neueste zuerst, höchstens 500
+  let listeNeuZeichnen = null;
+  let chatGelesen = null;
 
-    function laden() {
-      Promise.all([
-        personenLaden(true),
-        k.sb.from("nachrichten").select("id, von, an, text, aufgabe, gesendet_am, gelesen_am").order("gesendet_am", { ascending: false }).limit(500)
-      ]).then(function (r) {
-        if (location.hash !== "#nachrichten") return;
-        const p = r[0], n = r[1];
-        if (n.error) throw n.error;
-        auswahl.replaceChildren.apply(auswahl, [el("option", { value: "", text: "Person wählen" })].concat(
-          Array.from(p.values()).filter(function (x) { return x.id !== ich; }).map(function (x) { return el("option", { value: x.id, text: x.name }); })));
-        const gespraeche = new Map();
-        n.data.forEach(function (m) {
-          const partner = m.von === ich ? m.an : m.von;
-          if (!gespraeche.has(partner)) gespraeche.set(partner, { letzte: m, neu: 0 });
-          if (m.an === ich && !m.gelesen_am) gespraeche.get(partner).neu++;
-        });
-        ungelesen = Array.from(gespraeche.values()).reduce(function (s, g) { return s + g.neu; }, 0);
-        badge();
-        if (!gespraeche.size) {
-          blatt.replaceChildren(el("div", { class: "leer" }, [el("p", { text: "Noch keine Nachrichten. Wähl oben jemanden aus oder teile eine Aufgabe aus einer Runde." })]));
-          return;
-        }
-        blatt.replaceChildren(el("ul", { class: "inbox" }, Array.from(gespraeche.entries()).map(function (e) {
-          const person = p.get(e[0]) || { name: "Unbekannt" };
-          const g = e[1];
-          return el("li", { class: g.neu ? "ist-neu" : "" }, [
-            el("a", { class: "inbox__zeile", href: "#chat-" + e[0] }, [
-              avatar(person, 44),
-              el("span", { class: "inbox__text" }, [
-                el("span", { class: "inbox__name", text: person.name }),
-                el("span", { class: "inbox__vorschau" }, [g.letzte.von === ich ? "Du: " : "", vorschau(g.letzte)])
-              ]),
-              el("span", { class: "inbox__meta" }, [
-                el("span", { class: "inbox__zeit", text: wann(g.letzte.gesendet_am) }),
-                g.neu ? el("span", { class: "badge", text: String(g.neu), "aria-label": g.neu + " ungelesen" }) : null
-              ])
-            ])
-          ]);
-        })));
-      }).catch(function (f) { blatt.replaceChildren(fehlerBlock(f, laden)); });
-    }
-    laden();
+  const SVG = "http://www.w3.org/2000/svg";
+  function icon(d, klasse) {
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", klasse || "dm__icon");
+    const p = document.createElementNS(SVG, "path");
+    p.setAttribute("d", d);
+    svg.append(p);
+    return svg;
+  }
+  const ICON_STIFT = "M4 20h4L19 9l-4-4L4 16v4Zm11-15 4 4";
+  const ICON_ZURUECK = "M15 5l-7 7 7 7";
+  const ICON_SENDEN = "M4 12 20 4l-5 16-3-7-8-1Z";
+
+  function gespraecheAus(nachrichten, ich) {
+    const g = new Map();
+    nachrichten.forEach(function (m) {
+      const partner = m.von === ich ? m.an : m.von;
+      if (!g.has(partner)) g.set(partner, { letzte: m, neu: 0 });
+      if (m.an === ich && !m.gelesen_am) g.get(partner).neu++;
+    });
+    return g;
   }
 
-  // ---------- Ansicht: Chat ----------
-  function ansichtChat(partnerId) {
+  function nachrichtMerken(n) {
+    if (!alleNachrichten) return;
+    const i = alleNachrichten.findIndex(function (m) { return m.id === n.id; });
+    if (i >= 0) alleNachrichten[i] = n; else alleNachrichten.unshift(n);
+  }
+
+  function personWaehlen(ich) {
+    const k = K(), el = k.el;
+    const liste = el("ul", { class: "dm__wahl" }, [el("li", { class: "laden", text: "Wird geladen …" })]);
+    const dlg = el("dialog", { class: "dialog dialog--wahl", "aria-labelledby": "wahl-titel" }, [
+      el("div", { class: "dialog__form" }, [
+        el("div", { class: "dm__wahlkopf" }, [
+          el("h2", { id: "wahl-titel", text: "Neue Nachricht" }),
+          el("button", { class: "btn btn--quiet btn--klein", type: "button", text: "Schließen", onclick: function () { dlg.close(); } })
+        ]),
+        liste
+      ])
+    ]);
+    dlg.addEventListener("close", function () { dlg.remove(); });
+    document.body.append(dlg);
+    dlg.showModal();
+    personenLaden().then(function (p) {
+      const andere = Array.from(p.values()).filter(function (x) { return x.id !== ich; });
+      if (!andere.length) { liste.replaceChildren(el("li", { class: "laden", text: "Noch niemand sonst aus dem Kurs hat ein Konto." })); return; }
+      liste.replaceChildren.apply(liste, andere.map(function (x) {
+        return el("li", null, [el("a", { class: "dm__wahlzeile", href: "#chat-" + x.id, onclick: function () { dlg.close(); } }, [
+          avatar(x, 44), el("span", { class: "dm__name", text: x.name })
+        ])]);
+      }));
+      const erstes = liste.querySelector("a");
+      if (erstes) erstes.focus();
+    }).catch(function (f) { liste.replaceChildren(el("li", null, [fehlerBlock(f)])); });
+  }
+
+  function ansichtPostfach(partnerId) {
     const k = K(), el = k.el;
     k.navMarkieren("nachrichten");
     if (!k.online) return nurOnline("Nachrichten");
     const ich = k.nutzer().id;
     if (partnerId === ich) { location.hash = "#profil"; return; }
     chatPartner = partnerId;
+    chatAnhaengen = null;
+    chatGelesen = null;
 
-    const titel = el("h1", { text: "Nachrichten" });
-    const kopfAvatar = el("span");
-    const liste = el("ol", { class: "chat__liste", "aria-live": "polite", "aria-label": "Verlauf" });
-    const text = el("textarea", { id: "chat-text", rows: "2", maxlength: "1000", placeholder: "Nachricht schreiben", "aria-label": "Nachricht" });
-    const senden = el("button", { class: "btn btn--primary", type: "submit", text: "Senden" });
-    const meldung = el("p", { class: "feld__hilfe ist-fehler", "aria-live": "polite" });
-    const form = el("form", { class: "chat__eingabe", novalidate: "" }, [text, senden]);
-    const blatt = el("section", { class: "sheet chat" }, [liste, meldung, form]);
-    k.seite([
-      el("div", { class: "runde__kopf" }, [
-        el("a", { class: "zurueck", href: "#nachrichten", text: "Alle Nachrichten" }),
-        el("div", { class: "chat__kopf" }, [kopfAvatar, titel])
-      ]),
-      blatt
-    ], "Nachrichten");
+    // ----- Liste -----
+    const liste = el("ul", { class: "dm__gespraeche", "aria-label": "Unterhaltungen" });
+    const neuKnopf = el("button", { class: "dm__rund", type: "button", "aria-label": "Neue Nachricht", title: "Neue Nachricht", onclick: function () { personWaehlen(ich); } }, [icon(ICON_STIFT)]);
+    const spalte = el("aside", { class: "dm__liste" }, [
+      el("div", { class: "dm__listenkopf" }, [el(partnerId ? "h2" : "h1", { class: "dm__titel", text: "Nachrichten" }), neuKnopf]),
+      liste
+    ]);
 
-    let letzterTag = null;
+    function zeichneListe() {
+      if (!alleNachrichten) {
+        liste.replaceChildren.apply(liste, [1, 2, 3].map(function () { return el("li", { class: "dm__skelett", "aria-hidden": "true" }, [el("span"), el("span")]); }));
+        return;
+      }
+      const g = gespraecheAus(alleNachrichten, ich);
+      ungelesen = Array.from(g.values()).reduce(function (s, x) { return s + x.neu; }, 0);
+      badge();
+      if (!g.size) {
+        liste.replaceChildren(el("li", { class: "dm__leer" }, [
+          el("p", { text: "Noch keine Unterhaltungen." }),
+          el("button", { class: "btn btn--primary", type: "button", text: "Nachricht schreiben", onclick: function () { personWaehlen(ich); } })
+        ]));
+        return;
+      }
+      liste.replaceChildren.apply(liste, Array.from(g.entries()).map(function (e) {
+        const person = personen.get(e[0]) || { name: "Unbekannt" };
+        const x = e[1];
+        const aktuell = e[0] === partnerId;
+        const attrs = { class: "dm__gespraech" + (x.neu ? " ist-neu" : ""), href: "#chat-" + e[0] };
+        if (aktuell) attrs["aria-current"] = "page";
+        return el("li", null, [el("a", attrs, [
+          avatar(person, 52),
+          el("span", { class: "dm__gtext" }, [
+            el("span", { class: "dm__name", text: person.name }),
+            el("span", { class: "dm__vorschau" }, [
+              el("span", { class: "dm__vorschautext" }, [x.letzte.von === ich ? "Du: " : "", vorschau(x.letzte)]),
+              el("span", { class: "dm__trenner", "aria-hidden": "true", text: "·" }),
+              el("span", { class: "dm__wann", text: wann(x.letzte.gesendet_am) })
+            ])
+          ]),
+          x.neu ? el("span", { class: "dm__punkt" }, [el("span", { class: "visually-hidden", text: x.neu + " ungelesen" })]) : null
+        ])]);
+      }));
+    }
+    listeNeuZeichnen = zeichneListe;
+
+    // ----- Chat oder Platzhalter -----
+    const chat = el("section", { class: "dm__chat", "aria-label": "Unterhaltung" });
+    const wurzel = el("div", { class: "dm", "data-modus": partnerId ? "chat" : "liste" }, [spalte, chat]);
+    k.seite([wurzel], "Nachrichten");
+
+    if (!partnerId) {
+      chat.append(el("div", { class: "dm__platzhalter" }, [
+        el("span", { class: "dm__platzhalter-icon" }, [icon(ICON_SENDEN)]),
+        el("p", { class: "dm__platzhalter-titel", text: "Deine Nachrichten" }),
+        el("p", { text: "Schreib jemandem aus dem Kurs oder schick eine Aufgabe zum Knobeln." }),
+        el("button", { class: "btn btn--primary", type: "button", text: "Nachricht schreiben", onclick: function () { personWaehlen(ich); } })
+      ]));
+    } else {
+      chatAufbauen(chat, partnerId, ich);
+    }
+
+    zeichneListe();
+    Promise.all([
+      personenLaden(true),
+      k.sb.from("nachrichten").select("id, von, an, text, aufgabe, gesendet_am, gelesen_am").order("gesendet_am", { ascending: false }).limit(500)
+    ]).then(function (r) {
+      if (r[1].error) throw r[1].error;
+      alleNachrichten = r[1].data;
+      if (listeNeuZeichnen === zeichneListe) zeichneListe();
+    }).catch(function (f) {
+      if (listeNeuZeichnen === zeichneListe) liste.replaceChildren(el("li", null, [fehlerBlock(f, function () { ansichtPostfach(partnerId); })]));
+    });
+  }
+
+  function istNurEmoji(text) {
+    try { return /^(?:\p{Extended_Pictographic}|\p{Emoji_Component}|\u200d|\ufe0f|\s){1,12}$/u.test(text) && /\p{Extended_Pictographic}/u.test(text) && [...text.replace(/\s/g, "")].length <= 8; }
+    catch (e) { return false; }
+  }
+
+  function chatAufbauen(chat, partnerId, ich) {
+    const k = K(), el = k.el;
+    const kopfPerson = el("a", { class: "dm__person", href: "#person-" + partnerId }, [
+      el("span", { class: "avatar", style: "--avatar:40px" }),
+      el("span", { class: "dm__gtext" }, [el("span", { class: "dm__name", text: " " }), el("span", { class: "dm__unter", text: " " })])
+    ]);
+    const kopf = el("header", { class: "dm__chatkopf" }, [
+      el("a", { class: "dm__rund dm__zurueck", href: "#nachrichten", "aria-label": "Zurück zu allen Nachrichten" }, [icon(ICON_ZURUECK)]),
+      kopfPerson
+    ]);
+    const verlauf = el("ol", { class: "dm__verlauf", "aria-live": "polite", "aria-label": "Verlauf" });
+    const gesehen = el("p", { class: "dm__gesehen", hidden: "", text: "Gesehen" });
+    const text = el("textarea", { id: "chat-text", rows: "1", maxlength: "1000", placeholder: "Nachricht …", "aria-label": "Nachricht" });
+    const senden = el("button", { class: "dm__senden", type: "submit", text: "Senden", disabled: "" });
+    const meldung = el("p", { class: "feld__hilfe ist-fehler dm__meldung", "aria-live": "polite" });
+    const form = el("form", { class: "dm__eingabe", novalidate: "" }, [text, senden]);
+    chat.append(kopf, verlauf, el("div", { class: "dm__fuss" }, [meldung, form]));
+
+    let letzte = null;        // letzte angezeigte Nachricht
+    let letzteZeile = null;
+    let letzteEigene = null;  // letzte eigene Nachricht
+
+    function gesehenZeigen() {
+      gesehen.hidden = !(letzteEigene && letzteEigene.gelesen_am && letzte && letzte.von === ich);
+      if (!gesehen.hidden) verlauf.append(gesehen);
+    }
+
+    function zeitTrenner(iso) {
+      const d = new Date(iso);
+      const tag = tagFormat.format(d);
+      const t = tag === heute() ? "Heute" : tag === tagPlus(heute(), -1) ? "Gestern" : datumFormat.format(d);
+      return el("li", { class: "dm__zeit" }, [el("time", { datetime: iso, text: t + ", " + zeitFormat.format(d) })]);
+    }
+
     function anhaengen(n) {
-      if (liste.querySelector('[data-id="' + n.id + '"]')) return;
-      const tag = tagFormat.format(new Date(n.gesendet_am));
-      if (tag !== letzterTag) {
-        letzterTag = tag;
-        liste.append(el("li", { class: "chat__tag", text: tag === heute() ? "Heute" : tag === tagPlus(heute(), -1) ? "Gestern" : datumFormat.format(new Date(n.gesendet_am)) }));
+      if (verlauf.querySelector('[data-id="' + n.id + '"]')) return;
+      const leer = verlauf.querySelector(".dm__chatleer");
+      if (leer) leer.remove();
+      const zeit = new Date(n.gesendet_am).getTime();
+      const vorher = letzte ? new Date(letzte.gesendet_am).getTime() : 0;
+      if (!letzte || zeit - vorher > 30 * 60 * 1000 || tagFormat.format(new Date(n.gesendet_am)) !== tagFormat.format(new Date(letzte.gesendet_am))) {
+        verlauf.append(zeitTrenner(n.gesendet_am));
+        letzteZeile = null;
       }
       const eigen = n.von === ich;
+      const fortsetzung = letzteZeile && letzte && letzte.von === n.von && zeit - vorher < 5 * 60 * 1000 && !n.aufgabe && !letzte.aufgabe;
+      if (fortsetzung) letzteZeile.classList.remove("ist-ende");
+
       const inhalt = [];
       if (n.aufgabe) inhalt.push(aufgabeKarte(n.aufgabe));
-      if (n.text) inhalt.push(el("p", { class: "nachricht__text", text: n.text }));
-      inhalt.push(el("time", { class: "nachricht__zeit", datetime: n.gesendet_am, text: zeitFormat.format(new Date(n.gesendet_am)) }));
-      liste.append(el("li", { class: "nachricht " + (eigen ? "nachricht--eigen" : "nachricht--fremd"), "data-id": String(n.id) }, [
-        el("span", { class: "visually-hidden", text: eigen ? "Du: " : (personen.get(n.von) || { name: "" }).name + ": " }),
-        el("div", { class: "nachricht__blase" }, inhalt)
-      ]));
+      if (n.text) {
+        const emoji = !n.aufgabe && istNurEmoji(n.text);
+        inhalt.push(el("p", { class: "dm__text" + (emoji ? " dm__text--emoji" : ""), text: n.text }));
+      }
+      const person = personen.get(n.von) || { name: "" };
+      const zeile = el("li", {
+        class: "dm__zeile " + (eigen ? "dm__zeile--eigen" : "dm__zeile--fremd") + (fortsetzung ? "" : " ist-anfang") + " ist-ende" + (n.aufgabe ? " hat-aufgabe" : ""),
+        "data-id": String(n.id)
+      }, [
+        eigen ? null : el("span", { class: "dm__miniavatar" }, [avatar(person, 28)]),
+        el("div", { class: "dm__blase" + (inhalt.length === 1 && inhalt[0].classList.contains("dm__text--emoji") ? " dm__blase--emoji" : ""), title: zeitFormat.format(new Date(n.gesendet_am)) }, [
+          el("span", { class: "visually-hidden", text: (eigen ? "Du" : person.name) + ", " + zeitFormat.format(new Date(n.gesendet_am)) + ": " })
+        ].concat(inhalt))
+      ]);
+      verlauf.append(zeile);
+      letzte = n;
+      letzteZeile = zeile;
+      if (eigen) letzteEigene = n;
+      gesehenZeigen();
     }
-    function nachUnten() { liste.scrollTop = liste.scrollHeight; }
-    chatAnhaengen = function (n) { anhaengen(n); nachUnten(); };
 
-    function laden() {
-      liste.replaceChildren(el("li", { class: "laden", text: "Nachrichten werden geladen." }));
-      Promise.all([
-        personenLaden(),
-        k.sb.from("nachrichten").select("id, von, an, text, aufgabe, gesendet_am, gelesen_am")
-          .or("and(von.eq." + ich + ",an.eq." + partnerId + "),and(von.eq." + partnerId + ",an.eq." + ich + ")")
-          .order("gesendet_am", { ascending: false }).limit(200)
-      ]).then(function (r) {
-        if (chatPartner !== partnerId) return;
-        const person = r[0].get(partnerId);
-        if (!person) { liste.replaceChildren(el("li", { class: "leer", text: "Diese Person gibt es im Kurs nicht." })); form.hidden = true; return; }
-        titel.textContent = person.name;
-        kopfAvatar.replaceWith(avatar(person, 40));
-        document.title = person.name + " – Mathe-Vorabi";
-        if (r[1].error) throw r[1].error;
-        liste.replaceChildren();
-        letzterTag = null;
-        const verlauf = r[1].data.slice().reverse();
-        if (!verlauf.length) liste.append(el("li", { class: "chat__leer", text: "Schreib " + person.name + " die erste Nachricht." }));
-        verlauf.forEach(anhaengen);
-        nachUnten();
-        if (verlauf.some(function (n) { return n.an === ich && !n.gelesen_am; })) {
-          k.sb.rpc("als_gelesen_markieren", { p_von: partnerId }).then(ungelesenLaden);
-        }
-        text.focus();
-      }).catch(function (f) { liste.replaceChildren(el("li", null, [fehlerBlock(f, laden)])); });
+    function nachUnten() { verlauf.scrollTop = verlauf.scrollHeight; }
+    chatAnhaengen = function (n) {
+      const unten = verlauf.scrollHeight - verlauf.scrollTop - verlauf.clientHeight < 80;
+      anhaengen(n);
+      nachrichtMerken(n);
+      if (listeNeuZeichnen) listeNeuZeichnen();
+      if (unten || n.von === ich) nachUnten();
+    };
+    chatGelesen = function (n) {
+      nachrichtMerken(n);
+      if (letzteEigene && n.id === letzteEigene.id) {
+        const unten = verlauf.scrollHeight - verlauf.scrollTop - verlauf.clientHeight < 80;
+        letzteEigene = n;
+        gesehenZeigen();
+        if (unten) nachUnten();
+      }
+    };
+
+    function groesse() {
+      text.style.height = "auto";
+      text.style.height = Math.min(text.scrollHeight, 160) + "px";
+      senden.disabled = !text.value.trim();
     }
+    text.addEventListener("input", groesse);
 
     async function abschicken() {
       const inhalt = text.value.trim();
       if (!inhalt) { text.focus(); return; }
       senden.disabled = true;
-      senden.setAttribute("aria-busy", "true");
       meldung.textContent = "";
       const a = await k.sb.from("nachrichten").insert({ an: partnerId, text: inhalt }).select().single();
-      senden.disabled = false;
-      senden.removeAttribute("aria-busy");
-      if (a.error) { meldung.textContent = k.fehlerText(a.error); return; }
+      if (a.error) { meldung.textContent = k.fehlerText(a.error); senden.disabled = false; return; }
       text.value = "";
-      const leerHinweis = liste.querySelector(".chat__leer");
-      if (leerHinweis) leerHinweis.remove();
+      groesse();
       chatAnhaengen(a.data);
       text.focus();
     }
@@ -630,7 +740,47 @@
     text.addEventListener("keydown", function (e) {
       if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); abschicken(); }
     });
-    laden();
+
+    verlauf.append(el("li", { class: "laden dm__chatleer", text: "Wird geladen …" }));
+    Promise.all([
+      personenLaden(),
+      k.sb.from("nachrichten").select("id, von, an, text, aufgabe, gesendet_am, gelesen_am")
+        .or("and(von.eq." + ich + ",an.eq." + partnerId + "),and(von.eq." + partnerId + ",an.eq." + ich + ")")
+        .order("gesendet_am", { ascending: false }).limit(200)
+    ]).then(function (r) {
+      if (chatPartner !== partnerId) return;
+      const person = r[0].get(partnerId);
+      if (!person) {
+        verlauf.replaceChildren(el("li", { class: "dm__chatleer", text: "Diese Person gibt es im Kurs nicht." }));
+        form.hidden = true;
+        return;
+      }
+      kopfPerson.replaceChildren(avatar(person, 40), el("span", { class: "dm__gtext" }, [
+        el("span", { class: "dm__name", text: person.name }),
+        el("span", { class: "dm__unter", text: "Level " + k.level(person.xp) + " · " + person.streak + (person.streak === 1 ? " Tag" : " Tage") + " Streak" })
+      ]));
+      document.title = person.name + " – Mathe-Vorabi";
+      if (r[1].error) throw r[1].error;
+      verlauf.replaceChildren();
+      const daten = r[1].data.slice().reverse();
+      if (!daten.length) {
+        verlauf.append(el("li", { class: "dm__chatleer" }, [
+          avatar(person, 88),
+          el("p", { class: "dm__name", text: person.name }),
+          el("p", { text: "Schreib " + person.name + " die erste Nachricht." })
+        ]));
+      }
+      daten.forEach(anhaengen);
+      nachUnten();
+      if (daten.some(function (n) { return n.an === ich && !n.gelesen_am; })) {
+        k.sb.rpc("als_gelesen_markieren", { p_von: partnerId }).then(function () {
+          if (alleNachrichten) alleNachrichten.forEach(function (m) { if (m.von === partnerId && m.an === ich && !m.gelesen_am) m.gelesen_am = new Date().toISOString(); });
+          if (listeNeuZeichnen) listeNeuZeichnen();
+          ungelesenLaden();
+        });
+      }
+      if (window.matchMedia("(pointer: fine)").matches) text.focus({ preventScroll: true });
+    }).catch(function (f) { verlauf.replaceChildren(el("li", null, [fehlerBlock(f, function () { ansichtPostfach(partnerId); })])); });
   }
 
   // ---------- Ansicht: eigenes Profil ----------
@@ -781,9 +931,17 @@
   const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
   function route(h) {
     let m;
-    if (!(m = h.match(new RegExp("^chat-(" + UUID + ")$")))) { chatPartner = null; chatAnhaengen = null; }
-    if (h === "nachrichten") { ansichtNachrichten(); return true; }
-    if (m) { ansichtChat(m[1]); return true; }
+    m = h.match(new RegExp("^chat-(" + UUID + ")$"));
+    const postfach = h === "nachrichten" || !!m;
+    document.body.classList.toggle("ist-postfach", postfach && K().online);
+    const leiste = document.querySelector(".topbar");
+    if (leiste) document.documentElement.style.setProperty("--kopf-h", leiste.offsetHeight + "px");
+    document.body.classList.toggle("ist-chat", !!m && K().online);
+    const nav = document.querySelector(".nav");
+    const navFest = nav && getComputedStyle(nav).position === "fixed";
+    document.documentElement.style.setProperty("--nav-h", (navFest && !m ? nav.offsetHeight : 0) + "px");
+    if (!postfach) { chatPartner = null; chatAnhaengen = null; chatGelesen = null; listeNeuZeichnen = null; }
+    if (postfach) { ansichtPostfach(m ? m[1] : null); return true; }
     if (h === "profil") { ansichtProfil(); return true; }
     if ((m = h.match(new RegExp("^person-(" + UUID + ")$")))) { ansichtPerson(m[1]); return true; }
     return false;
