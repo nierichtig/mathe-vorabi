@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lernpfad-Inhalte: Vorschau zum Korrekturlesen</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; color: #1f2328; }
+    h1 { font-size: 1.6rem; } h2 { margin-top: 3rem; border-bottom: 2px solid #ccc; }
+    h3 { margin-top: 2rem; } h4 { margin: 1.5rem 0 .5rem; }
+    .typ { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: #666; margin-left: .5rem; }
+    .karte { border: 1px solid #ddd; border-radius: 8px; padding: .75rem 1rem; margin: .5rem 0; background: #fafafa; }
+    .karte strong { display: block; margin-bottom: .25rem; }
+    .formel { margin-top: .5rem; overflow-x: auto; }
+    .aufgabe { border-left: 4px solid #58a700; padding: .25rem 1rem; margin: .75rem 0; }
+    .aufgabe ol { margin: .25rem 0; } .richtig { font-weight: 700; color: #2b7a0b; }
+    .weg { color: #444; font-size: .95rem; } .meta { color: #666; font-size: .9rem; }
+    nav a { margin-right: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Lernpfad-Inhalte aus dem Merkteil 11</h1>
+  <p class="meta">Diese Seite zeigt alle Input-Karten und Aufgaben mit Lösung, nur zum Korrekturlesen. Die eigentliche Lernpfad-Oberfläche ist die App.</p>
+  <nav id="nav"></nav>
+  <div id="inhalt"></div>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="../js/lernpfad-daten.js"></script>
+  <script>
+    (function () {
+      function mathe(text) {
+        const span = document.createElement("span");
+        text.split(/(\$[^$]+\$)/).forEach(function (t) {
+          if (/^\$[^$]+\$$/.test(t)) {
+            const s = document.createElement("span");
+            katex.render(t.slice(1, -1), s, { throwOnError: false });
+            span.append(s);
+          } else if (t) span.append(document.createTextNode(t));
+        });
+        return span;
+      }
+      function el(tag, cls, kinder) {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        (kinder || []).forEach(function (k) { n.append(typeof k === "string" ? document.createTextNode(k) : k); });
+        return n;
+      }
+      const ziel = document.getElementById("inhalt");
+      const nav = document.getElementById("nav");
+      let n = 0;
+      window.LERNPFAD.forEach(function (ab) {
+        const h2 = el("h2", null, [ab.titel]); h2.id = ab.id; ziel.append(h2);
+        const a = el("a", null, [ab.titel]); a.href = "#" + ab.id; nav.append(a);
+        ab.einheiten.forEach(function (e) {
+          ziel.append(el("h3", null, [e.titel]), el("p", "meta", [e.ziel + " (" + e.quelle + ", XP-Thema " + e.thema + ")"]));
+          e.lektionen.forEach(function (l) {
+            ziel.append(el("h4", null, [l.titel, el("span", "typ", [l.typ + " · " + l.id])]));
+            (l.karten || []).forEach(function (k) {
+              const box = el("div", "karte", [el("strong", null, [mathe(k.titel)]), mathe(k.text)]);
+              if (k.formel) { const f = el("div", "formel"); katex.render(k.formel, f, { displayMode: true, throwOnError: false }); box.append(f); }
+              ziel.append(box);
+            });
+            (l.aufgaben || []).forEach(function (x) {
+              n++;
+              const box = el("div", "aufgabe", [el("p", null, [el("strong", null, [n + ". "]), mathe(x.frage)])]);
+              if (x.typ === "mc") {
+                const ol = el("ol");
+                x.optionen.forEach(function (o, i) { ol.append(el("li", i === x.richtig ? "richtig" : null, [mathe(o)])); });
+                box.append(ol);
+              } else {
+                box.append(el("p", "richtig", ["Lösung: " + x.loesung.toLocaleString("de-DE", { maximumFractionDigits: 4 }) + " (± " + x.toleranz.toLocaleString("de-DE") + ")"]));
+              }
+              box.append(el("p", "weg", [mathe(x.weg)]));
+              ziel.append(box);
+            });
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
