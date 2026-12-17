@@ -1,7 +1,7 @@
 /* Lernpfad: Abschnitte, Einheiten-Bänder, Knotenpfad, Seitenleiste, Lektion. Tokens aus tokens.css (Hum). */
 
 [data-abschnitt="analysis"] { --f: var(--color-pfad-analysis); --f-deep: var(--color-pfad-analysis-deep); --f-ink: var(--color-pfad-analysis-ink); }
-[data-abschnitt="integral"] { --f: var(--color-pfad-integral); --f-deep: var(--color-pfad-integral-deep); --f-ink: var(--color-pfad-integral-ink); }
+[data-abschnitt="integral"], [data-abschnitt="integralrechnung"] { --f: var(--color-pfad-integral); --f-deep: var(--color-pfad-integral-deep); --f-ink: var(--color-pfad-integral-ink); }
 [data-abschnitt="geometrie"] { --f: var(--color-pfad-geometrie); --f-deep: var(--color-pfad-geometrie-deep); --f-ink: var(--color-pfad-geometrie-ink); }
 [data-abschnitt="stochastik"] { --f: var(--color-pfad-stochastik); --f-deep: var(--color-pfad-stochastik-deep); --f-ink: var(--color-pfad-stochastik-ink); }
 

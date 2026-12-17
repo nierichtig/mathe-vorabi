@@ -370,7 +370,7 @@
       el("div", { class: "merk", "data-abschnitt": x.abschnitt.id }, [
         el("a", { class: "zurueck", href: "#lernen", text: "Lernpfad" }),
         el("h1", { text: x.einheit.titel }),
-        el("p", { class: "lead", text: [x.einheit.ziel, x.einheit.quelle].filter(Boolean).join(". ") + "." }),
+        el("p", { class: "lead", text: [x.einheit.ziel, x.einheit.quelle].filter(Boolean).map(function (t) { return t.replace(/\.\s*$/, ""); }).join(". ") + "." }),
         inhalt
       ])
     ], "Merkteil " + x.einheit.titel);
