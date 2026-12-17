@@ -36,14 +36,14 @@
   function onlineHolen() {
     if (!A().online || !A().nutzer() || onlineStand || onlineLaden) return onlineLaden;
     onlineFehler = null;
-    onlineLaden = A().sb.from("lektionen_stand").select("lektion, versuche, beste, gesamt").then(function (a) {
+    onlineLaden = A().sb.from("lektionen_stand").select("*").then(function (a) {
       onlineLaden = null;
       if (a.error) {
         if (/lektionen_stand|does not exist|schema cache/i.test(a.error.message || "")) { ohneTabelle = true; onlineStand = {}; return; }
         onlineFehler = a.error; return;
       }
       onlineStand = {};
-      (a.data || []).forEach(function (r) { onlineStand[r.lektion] = { versuche: r.versuche, beste: r.beste, gesamt: r.gesamt }; });
+      (a.data || []).forEach(function (r) { onlineStand[r.lektion] = { versuche: r.versuche, beste: r.beste, gesamt: r.gesamt, xpAm: r.xp_am ? Date.parse(r.xp_am) : null }; });
     }, function (f) { onlineLaden = null; onlineFehler = f; });
     return onlineLaden;
   }
@@ -445,6 +445,7 @@
     schreiben(LP_KEY, lokal);
 
     const mitLeben = lektion.typ !== "input";
+    const xpSperre = xpGesperrtBis(lektion.id);
     if (mitLeben && leben().anzahl === 0) { ohneLeben(); return true; }
 
     const schritte = [];
@@ -517,9 +518,16 @@
         lesen = function () { const c = form_.querySelector("input:checked"); return c ? Number(c.value) : null; };
       } else {
         const input = el("input", { id: "antwort", name: "antwort", type: "text", inputmode: "decimal", autocomplete: "off", "aria-describedby": "aufgabe-hilfe" });
-        form_.append(el("div", { class: "feld" }, [el("label", { for: "antwort", text: "Deine Antwort" }), input]));
+        // Viele Handy-Zahlentastaturen haben kein Minus: eigene Taste, die das Vorzeichen wechselt.
+        const vorzeichen = el("button", { class: "btn btn--klein vorzeichen", type: "button", "aria-label": "Vorzeichen wechseln", text: "±", onclick: function () {
+          if (input.disabled) return;
+          const v = input.value.trim();
+          input.value = /^[-−–]/.test(v) ? v.replace(/^[-−–]\s*/, "") : "-" + v;
+          input.focus();
+        } });
+        form_.append(el("div", { class: "feld" }, [el("label", { for: "antwort", text: "Deine Antwort" }), el("div", { class: "feld__zeile" }, [vorzeichen, input])]));
         lesen = function () {
-          const v = input.value.trim().replace(/\s/g, "").replace(",", ".");
+          const v = input.value.trim().replace(/\s/g, "").replace(/[−–]/g, "-").replace(",", ".");
           if (v === "" || isNaN(Number(v))) return null;
           return Number(v);
         };
@@ -546,7 +554,7 @@
         const richtig = a.typ === "mc" ? wert === a.richtig : Math.abs(wert - a.loesung) <= (a.toleranz || 0.001);
         const xp = richtig ? M.XP[a.typ] || 10 : 0;
         ergebnisse.push({ richtig: richtig, xp: xp });
-        form_.querySelectorAll("input").forEach(function (i) { i.disabled = true; });
+        form_.querySelectorAll("input, .vorzeichen").forEach(function (i) { i.disabled = true; });
         pruefen.disabled = true;
         if (a.typ === "mc") {
           form_.querySelectorAll(".kachel").forEach(function (k) {
@@ -573,7 +581,7 @@
         if (ende) return ohneLeben();
         pos++; zeige();
       } });
-      const text = [el("p", { class: "urteil", role: "status", text: richtig ? "Richtig" + (xp ? ", +" + xp + " XP" : "") : ende ? "Keine Leben mehr" : "Nicht ganz" })];
+      const text = [el("p", { class: "urteil", role: "status", text: richtig ? "Richtig" + (xp && !xpSperre ? ", +" + xp + " XP" : "") : ende ? "Keine Leben mehr" : "Nicht ganz" })];
       if (!richtig) text.push(el("p", { class: "urteil__loesung" }, ["Richtig ist ", M.mathe(a.typ === "mc" ? loesung : "$" + loesung + "$")]));
       if (a.weg) {
         const det = el("details", { class: "weg" }, [el("summary", { text: "Lösungsweg" })].concat(textBlock(a.weg)));
@@ -594,7 +602,7 @@
       const nochmal = el("a", { class: "btn", href: "#lektion-" + lektion.id, text: "Nochmal", onclick: function (e) { e.preventDefault(); ansichtLektion(lektion.id); } });
 
       const zahlen = el("dl", { class: "bilanz" }, [
-        el("div", { class: "bilanz__wert bilanz__wert--xp" }, [el("dt", { text: "XP" }), el("dd", { class: "num", text: "+" + xpLektion })]),
+        el("div", { class: "bilanz__wert bilanz__wert--xp" }, [el("dt", { text: "XP" }), el("dd", { class: "num", text: "+" + (xpSperre ? 0 : xpLektion) })]),
         anzahlAufgaben ? el("div", { class: "bilanz__wert" }, [el("dt", { text: "Richtig" }), el("dd", { class: "num", text: richtige + " von " + anzahlAufgaben })]) : null,
         anzahlAufgaben ? el("div", { class: "bilanz__wert" }, [el("dt", { text: "Quote" }), el("dd", { class: "num", text: Math.round(quote * 100) + " %" })]) : null
       ]);
@@ -609,9 +617,13 @@
       fortschritt();
       const h = buehne.querySelector("h1"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
 
-      speichern(einheit, lektion, richtige, anzahlAufgaben, xpLektion, bestanden).then(function (text) {
-        meldung.textContent = text || "";
-        document.dispatchEvent(new CustomEvent("mv:lektion-fertig", { detail: { lektionId: lektion.id, einheitId: einheit.id, xp: xpLektion, richtige: richtige, gesamt: anzahlAufgaben, bestanden: bestanden } }));
+      speichern(einheit, lektion, richtige, anzahlAufgaben, xpLektion, bestanden).then(function (gut) {
+        zahlen.querySelector(".bilanz__wert--xp dd").textContent = "+" + gut;
+        if (xpLektion > 0 && gut === 0) {
+          const bis = xpGesperrtBis(lektion.id) || xpSperre;
+          meldung.textContent = bis ? "XP für diese Lektion wieder ab " + new Date(bis).toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }) : "";
+        }
+        document.dispatchEvent(new CustomEvent("mv:lektion-fertig", { detail: { lektionId: lektion.id, einheitId: einheit.id, xp: gut, richtige: richtige, gesamt: anzahlAufgaben, bestanden: bestanden } }));
         kopfAktualisieren();
       }, function (f) {
         meldung.classList.add("ist-fehler");
@@ -624,36 +636,50 @@
     return true;
   }
 
+  // XP gibt es pro Lektion höchstens einmal in 7 Tagen (online prüft das die Datenbank).
+  const XP_SPERRE_MS = 7 * 24 * 60 * 60 * 1000;
+  function letzteXp(z, id) {
+    const zeiten = [z[id], z[id + "-versuch"]].map(function (e) { return e && e.xpAm; }).filter(Boolean);
+    return zeiten.length ? Math.max.apply(null, zeiten) : null;
+  }
+  function xpGesperrtBis(lektionId) {
+    const t = letzteXp(stand(), lektionId);
+    return t && Date.now() - t < XP_SPERRE_MS ? t + XP_SPERRE_MS : null;
+  }
+
+  // Liefert die tatsächlich gutgeschriebenen XP.
   async function speichern(einheit, lektion, richtige, gesamt, xp, bestanden) {
     const M = A();
-    const eintrag = function (z) {
-      const alt = z[lektion.id];
-      if (!bestanden && !alt) return;
-      z[lektion.id] = { versuche: (alt ? alt.versuche : 0) + 1, beste: Math.max(alt ? alt.beste : 0, richtige), gesamt: gesamt };
+    const schluessel = bestanden ? lektion.id : lektion.id + "-versuch";
+    const eintrag = function (z, gutgeschrieben) {
+      const alt = z[schluessel];
+      z[schluessel] = {
+        versuche: (alt ? alt.versuche : 0) + 1, beste: Math.max(alt ? alt.beste : 0, richtige), gesamt: gesamt,
+        xpAm: gutgeschrieben > 0 ? Date.now() : (alt ? alt.xpAm : null)
+      };
     };
-    if (!M.online) {
-      eintrag(lokal.lektionen); schreiben(LP_KEY, lokal);
-      M.xpVerbuchen(einheit.thema, richtige, gesamt, xp, null);
-      return "";
-    }
-    if (ohneTabelle) {
-      eintrag(lokal.lektionen); schreiben(LP_KEY, lokal);
-      return "";
+    if (!M.online || ohneTabelle) {
+      const gut = xpGesperrtBis(lektion.id) ? 0 : xp;
+      eintrag(lokal.lektionen, gut); schreiben(LP_KEY, lokal);
+      if (!M.online) M.xpVerbuchen(einheit.thema, gut ? richtige : 0, gut ? gesamt : 0, gut, null);
+      return gut;
     }
     // Ein nicht bestandener Test bringt XP und zählt online als Versuch (eigene ID), im Pfad bleibt er offen.
-    const a = await M.sb.rpc("lektion_abschliessen", { p_lektion: bestanden ? lektion.id : (lektion.id + "-versuch").slice(0, 64), p_thema: einheit.thema, p_richtig: richtige, p_gesamt: gesamt, p_xp: xp });
+    const vorher = M.stand().xp;
+    const a = await M.sb.rpc("lektion_abschliessen", { p_lektion: schluessel.slice(0, 64), p_thema: einheit.thema, p_richtig: richtige, p_gesamt: gesamt, p_xp: xp });
     if (a.error) {
       if (/lektion_abschliessen|schema cache|Could not find/i.test(a.error.message || "")) {
         ohneTabelle = true;
-        eintrag(lokal.lektionen); schreiben(LP_KEY, lokal);
-        return "";
+        return speichern(einheit, lektion, richtige, gesamt, xp, bestanden);
       }
       throw a.error;
     }
     const zeile = Array.isArray(a.data) ? a.data[0] : a.data;
-    if (onlineStand) eintrag(onlineStand);
-    M.xpVerbuchen(einheit.thema, richtige, gesamt, xp, zeile ? zeile.xp : null);
-    return "";
+    const nachher = zeile ? zeile.xp : vorher;
+    const gut = Math.max(0, nachher - vorher);
+    if (onlineStand) eintrag(onlineStand, gut);
+    M.xpVerbuchen(einheit.thema, richtige, gesamt, gut, nachher);
+    return gut;
   }
 
   function ohneLeben() {

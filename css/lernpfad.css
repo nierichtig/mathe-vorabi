@@ -203,3 +203,7 @@ body.im-fokus .main { padding-block: 0; }
 .lektion .weg .schritte { margin-top: var(--space-xs); }
 .lektion .weg .schritte li { font-size: var(--text-md); }
 .lektion .weg .schritte li::before { background: color-mix(in oklab, var(--color-card) 60%, transparent); }
+
+/* Vorzeichen-Taste neben der Zahleneingabe */
+.lektion .feld .feld__zeile { align-items: flex-start; }
+.vorzeichen.btn { flex: none; width: 52px; min-height: 52px; padding: 0; font-size: var(--text-xl); }
