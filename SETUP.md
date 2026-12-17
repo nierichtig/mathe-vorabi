@@ -10,6 +10,12 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 1. Links **SQL Editor** öffnen, dann **New query**.
 2. Den kompletten Inhalt von `supabase/schema.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
 
+## 2b. Nachrichten, Profilbilder und Streaks
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/02-sozial.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Das Skript legt die Tabellen `nachrichten` und `lerntage` an, ergänzt `profile` um Streak und Profilbild
+   und richtet den Speicher `profilbilder` ein. Es löscht nichts und darf mehrfach laufen.
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.
@@ -45,4 +51,9 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 - Passwort vergessen: In **Authentication > Users** den Nutzer auswählen und ein neues Passwort setzen
   oder das Konto löschen, damit er sich neu registriert.
 - Jemanden entfernen: E-Mail aus `kurs_mitglieder` löschen und das Konto unter **Authentication > Users** löschen.
+- Streak: Jeder Tag (deutsche Zeit) mit mindestens einer gespeicherten Runde zählt. Das zählt die Datenbank
+  selbst per Trigger, man kann den Streak also nicht von Hand hochsetzen.
+- Nachrichten sieht nur, wer sie geschickt oder bekommen hat. Höchstens 20 Nachrichten pro Minute und Person.
+- Profilbilder werden im Browser auf 256 × 256 Pixel verkleinert (das entfernt auch Fotodaten wie den Ort)
+  und liegen unter einer zufälligen, öffentlichen Adresse im Speicher `profilbilder`.
 - Ohne Einträge in `js/config.js` läuft die App wie bisher im lokalen Modus.
