@@ -1,0 +1,83 @@
+/* Quizduell mit Elo (js/duell.js). Nutzt die Tokens aus tokens.css. */
+
+.duell-seite { display: grid; gap: var(--space-lg); max-width: 52rem; }
+.duell-gruppe h2 { font-size: var(--text-xl); margin-bottom: var(--space-sm); }
+.duell-bilanz { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 52rem; }
+.duell-stand { font: 600 var(--text-lg)/1 var(--font-display); color: var(--color-ink); white-space: nowrap; }
+.duell-gegner .btn { margin-bottom: 3px; }
+
+/* Abschnittsfarben wie im Lernpfad */
+.duell-farbe--analysis { --duell-farbe: var(--color-pfad-analysis); --duell-tief: var(--color-pfad-analysis-deep); --duell-ink: var(--color-pfad-analysis-ink); }
+.duell-farbe--integral { --duell-farbe: var(--color-pfad-integral); --duell-tief: var(--color-pfad-integral-deep); --duell-ink: var(--color-pfad-integral-ink); }
+.duell-farbe--geometrie { --duell-farbe: var(--color-pfad-geometrie); --duell-tief: var(--color-pfad-geometrie-deep); --duell-ink: var(--color-pfad-geometrie-ink); }
+.duell-farbe--stochastik { --duell-farbe: var(--color-pfad-stochastik); --duell-tief: var(--color-pfad-stochastik-deep); --duell-ink: var(--color-pfad-stochastik-ink); }
+
+/* ---------- Kategorie wählen ---------- */
+.duell-blatt { display: grid; gap: var(--space-md); }
+.duell-blatt h2 { font-size: var(--text-xl); }
+.duell-kategorien { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-md); padding-top: var(--space-xs); }
+.duell-kategorie {
+  --edge: 6px;
+  display: grid; gap: var(--space-2xs); align-content: start; text-align: left;
+  min-height: 7rem; padding: var(--space-md) var(--space-lg); margin-bottom: var(--edge);
+  border: 0; border-radius: var(--radius-stock); cursor: pointer;
+  background: var(--grain), var(--duell-farbe); color: var(--duell-ink);
+  box-shadow: 0 var(--edge) 0 0 var(--duell-tief);
+  transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap);
+}
+.duell-kategorie:hover { --edge: 8px; translate: 0 -2px; }
+.duell-kategorie:active { --edge: 1px; translate: 0 5px; }
+.duell-kategorie:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.duell-kategorie:disabled { opacity: 0.6; cursor: progress; translate: none; }
+.duell-kategorie__abschnitt { font-size: var(--text-sm); opacity: 0.85; }
+.duell-kategorie__titel { font: 600 var(--text-lg)/1.2 var(--font-display); letter-spacing: var(--tracking-display); }
+
+/* ---------- Spielstand ---------- */
+.duell-tafel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-lg); }
+.duell-tafel__spieler { display: grid; justify-items: center; gap: var(--space-2xs); text-align: center; min-width: 0; }
+.duell-tafel__name { font: 600 var(--text-lg)/1.2 var(--font-display); color: var(--color-ink); overflow-wrap: anywhere; }
+.duell-tafel__elo { font-size: var(--text-sm); color: var(--color-muted); }
+.duell-tafel__stand { font: 600 var(--text-3xl)/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+
+.duell-runden { list-style: none; margin: 0; padding: 0; display: grid; }
+.duell-runde { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-md); padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.duell-runde:first-child { border-top: 0; }
+.duell-runde__titel { display: grid; justify-items: center; text-align: center; gap: var(--space-3xs); color: var(--color-ink); font-weight: 500; }
+.duell-runde__nr { font-size: var(--text-xs); color: var(--color-muted); }
+.duell-runde:not(.ist-leer) .duell-runde__nr { color: var(--duell-tief); font-weight: 600; }
+.duell-runde.ist-leer .duell-runde__titel > span:last-child { color: var(--color-muted); font-weight: 400; }
+.duell-punkte { display: inline-flex; gap: var(--space-2xs); }
+.duell-punkt { width: 22px; height: 22px; border-radius: 6px; background: var(--color-paper-3); box-shadow: inset 0 0 0 1px var(--color-rule-2); }
+.duell-punkt.ist-richtig { background: var(--color-success); box-shadow: none; }
+.duell-punkt.ist-falsch { background: var(--color-error); box-shadow: none; }
+.duell-punkt.ist-verdeckt { background: var(--color-muted); box-shadow: none; }
+
+/* ---------- Frage mit Uhr ---------- */
+.duell-frage { display: grid; gap: var(--space-md); box-shadow: inset 0 6px 0 var(--duell-farbe, transparent), var(--shadow-card); }
+.duell-uhr__zeile { display: flex; align-items: center; gap: var(--space-sm); }
+.duell-uhr { flex: 1; height: 10px; border-radius: var(--radius-pill); background: var(--color-paper-3); overflow: hidden; }
+.duell-uhr__rest { display: block; height: 100%; background: var(--duell-farbe, var(--color-accent)); transform-origin: left center; transition: transform 250ms linear, background-color var(--dur-short) var(--ease-out); }
+.duell-uhr.ist-knapp .duell-uhr__rest { background: var(--color-error); }
+.duell-uhr__zahl { min-width: 2ch; text-align: right; font: 600 var(--text-md)/1 var(--font-display); color: var(--color-ink); }
+
+/* ---------- Rangliste-Tabs ---------- */
+.duell-tabs { display: inline-flex; gap: var(--space-2xs); padding: var(--space-2xs); border-radius: var(--radius-stock); background: var(--color-paper-2); justify-self: start; }
+.duell-tabs a { font: 600 var(--text-md)/1 var(--font-display); color: var(--color-muted); text-decoration: none; padding: var(--space-sm) var(--space-lg); border-radius: 12px; }
+.duell-tabs a:hover { color: var(--color-ink); }
+.duell-tabs a[aria-current="page"] { background: var(--color-card); color: var(--color-ink); box-shadow: 0 1px 2px oklch(20% 0.014 255 / 0.12); }
+.duell-tabs a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  /* Mit dem Duelle-Link hat die untere Leiste vier Einträge. */
+  .nav { gap: 0; padding-inline: var(--space-2xs); }
+  .nav a { flex: 1 1 0; min-width: 0; justify-content: center; padding-inline: var(--space-2xs); font-size: var(--text-sm); }
+  .duell-bilanz { grid-template-columns: 1fr 1fr; }
+  .duell-tafel { gap: var(--space-sm); }
+  .duell-tafel__stand { font-size: var(--text-2xl); }
+  .duell-runde { gap: var(--space-xs); }
+  .duell-punkt { width: 16px; height: 16px; border-radius: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duell-kategorie, .duell-uhr__rest { transition: none; }
+}

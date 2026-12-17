@@ -18,6 +18,13 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
    Das Skript legt die Tabellen `nachrichten` und `lerntage` an, ergänzt `profile` um Streak und Profilbild
    und richtet den Speicher `profilbilder` ein. Es löscht nichts und darf mehrfach laufen.
 
+## 2c. Quizduell mit Elo
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/03-duell.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Das Skript ergänzt `profile` um Elo (Start 1000) und Duell-Bilanz, legt die Tabelle `duelle` an
+   und richtet die Funktionen für Herausfordern, Spielen, Aufgeben und Auswerten ein. Es löscht nichts und darf mehrfach laufen.
+3. Prüfen: Links **Table Editor** öffnen. Dort muss jetzt die Tabelle **duelle** stehen, und in **profile** gibt es die Spalte **elo**.
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.
@@ -58,4 +65,7 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 - Nachrichten sieht nur, wer sie geschickt oder bekommen hat. Höchstens 20 Nachrichten pro Minute und Person.
 - Profilbilder werden im Browser auf 256 × 256 Pixel verkleinert (das entfernt auch Fotodaten wie den Ort)
   und liegen unter einer zufälligen, öffentlichen Adresse im Speicher `profilbilder`.
+- Duelle: 4 Runden à 3 Fragen, abwechselnd. Elo-Faktor 40 in den ersten 10 Duellen, danach 20.
+  Jede richtige Duellfrage gibt 5 XP, ein Sieg 20 XP, ein Unentschieden 10 XP. Wer 3 Tage nicht zieht,
+  kann vom Gegner den Sieg abgefordert bekommen. Lehnt jemand ab, bevor er gespielt hat, zählt das Duell nicht.
 - Ohne Einträge in `js/config.js` läuft die App wie bisher im lokalen Modus.
