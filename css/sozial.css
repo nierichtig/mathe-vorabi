@@ -1,0 +1,94 @@
+/* Streaks, Profilbilder, Nachrichten (js/sozial.js). Nutzt die Tokens aus tokens.css. */
+
+/* ---------- Kopfzeile ---------- */
+.streak-chip { display: inline-flex; align-items: center; gap: var(--space-2xs); white-space: nowrap; font: 500 var(--text-sm)/1 var(--font-display); color: var(--color-accent); }
+.streak-chip:empty { display: none; }
+.streak-chip .num { font-family: var(--font-outlier); font-size: var(--text-md); }
+.streak-chip.ist-offen { color: var(--color-muted); }
+.flamme { fill: currentColor; flex: none; }
+.kopf-profil { display: block; border-radius: 50%; }
+.kopf-profil:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.nav { align-items: center; }
+.nav a { display: inline-flex; align-items: center; gap: var(--space-2xs); }
+.badge { display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; padding: 0 0.3rem; border-radius: 999px; background: var(--color-accent); color: var(--color-accent-ink); font: 500 var(--text-xs)/1 var(--font-outlier); }
+
+/* ---------- Avatar ---------- */
+.avatar { position: relative; display: inline-block; flex: none; width: var(--avatar); height: var(--avatar); border-radius: 50%; overflow: hidden; background: var(--color-paper-3); }
+.avatar__initiale { position: absolute; inset: 0; display: grid; place-items: center; background: oklch(70% 0.09 var(--hue)); color: oklch(20% 0.04 var(--hue)); font: 600 calc(var(--avatar) * 0.42)/1 var(--font-display); }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.person-zeile { vertical-align: middle; display: inline-flex; align-items: center; gap: var(--space-sm); color: inherit; text-decoration: none; }
+a.person-zeile:hover span:last-child { text-decoration: underline; text-decoration-color: var(--color-accent); }
+
+/* ---------- Streak ---------- */
+.streak-hinweis { display: flex; align-items: center; gap: var(--space-sm); border-top-color: var(--color-accent); color: var(--color-ink); }
+.streak-hinweis .flamme { color: var(--color-accent); width: 20px; height: 20px; }
+.stand--streak { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: var(--space-lg); }
+.stand--streak dd { display: flex; align-items: center; gap: var(--space-2xs); }
+.stand--streak .flamme { color: var(--color-accent); width: 22px; height: 22px; }
+.tage { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: var(--space-2xs); }
+.tage__zelle { display: grid; justify-items: center; gap: var(--space-2xs); font-size: var(--text-xs); color: var(--color-muted); }
+.tage__punkt { width: 100%; max-width: 28px; aspect-ratio: 1; border: 1px solid var(--color-rule-2); border-radius: 50%; }
+.ist-gelernt .tage__punkt { background: var(--color-accent); border-color: var(--color-accent); }
+.ist-heute .tage__wt { color: var(--color-ink); font-weight: 600; }
+
+/* ---------- Profil ---------- */
+.profil { display: grid; gap: var(--space-lg); max-width: 52rem; }
+.profil__oben { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
+.profil__knoepfe { display: grid; gap: var(--space-xs); }
+.profil__oben .stand { flex: 1; min-width: 16rem; margin: 0; }
+.name-form--profil { margin-top: 0; }
+
+/* ---------- Inbox ---------- */
+.neu-form { display: grid; gap: var(--space-xs); max-width: 32rem; }
+.neu-form label { font-size: var(--text-sm); color: var(--color-muted); }
+.neu-form select, .dialog select, .dialog textarea, .chat__eingabe textarea { min-height: 44px; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-muted); border-radius: 0; background: var(--color-sheet); color: var(--color-ink); width: 100%; }
+.neu-form select:focus-visible, .dialog select:focus-visible, .dialog textarea:focus-visible, .chat__eingabe textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.inbox { list-style: none; margin: 0; padding: 0; }
+.inbox li + li { border-top: var(--rule-hair) solid var(--color-rule); }
+.inbox__zeile { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-xs); color: inherit; text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out); }
+.inbox__zeile:hover { background: var(--color-paper-2); }
+.inbox__zeile:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.inbox__text { flex: 1; min-width: 0; display: grid; gap: var(--space-3xs); }
+.inbox__name { font: 600 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); }
+.inbox__vorschau { font-size: var(--text-sm); color: var(--color-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ist-neu .inbox__vorschau { color: var(--color-ink); }
+.inbox__meta { display: grid; justify-items: end; gap: var(--space-2xs); font-size: var(--text-xs); color: var(--color-muted); }
+
+/* ---------- Chat ---------- */
+.chat__kopf { display: flex; align-items: center; gap: var(--space-sm); }
+.chat { display: grid; gap: var(--space-sm); max-width: 52rem; padding-bottom: var(--space-lg); }
+.chat__liste { list-style: none; margin: 0; padding: 0 0 var(--space-sm); display: flex; flex-direction: column; gap: var(--space-xs); max-height: min(60vh, 36rem); overflow-y: auto; overscroll-behavior: contain; }
+.chat__tag { align-self: center; padding: var(--space-xs) 0; font-size: var(--text-xs); color: var(--color-muted); }
+.chat__leer { color: var(--color-muted); padding-block: var(--space-lg); }
+.nachricht { display: flex; }
+.nachricht--eigen { justify-content: flex-end; }
+.nachricht__blase { max-width: min(36rem, 85%); display: grid; gap: var(--space-xs); padding: var(--space-sm) var(--space-md); background: var(--color-paper-2); border-radius: 14px 14px 14px 4px; }
+.nachricht--eigen .nachricht__blase { background: color-mix(in oklab, var(--color-accent) 14%, var(--color-sheet)); border-radius: 14px 14px 4px 14px; }
+.nachricht__text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--color-ink); }
+.nachricht__zeit { justify-self: end; font: 400 var(--text-xs)/1 var(--font-outlier); color: var(--color-muted); }
+.chat__eingabe { display: flex; gap: var(--space-sm); align-items: end; border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-sm); }
+.chat__eingabe textarea { flex: 1; resize: vertical; max-height: 12rem; font-family: var(--font-body); }
+.chat__eingabe .btn { min-height: 44px; }
+
+/* ---------- Geteilte Aufgabe ---------- */
+.geteilt { display: grid; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-sheet); border-left: 3px solid var(--color-accent); }
+.geteilt__thema { font: 500 var(--text-xs)/1.2 var(--font-display); color: var(--color-accent); }
+.geteilt__frage { font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink); }
+.geteilt .option { font-size: var(--text-md); min-height: 44px; }
+.nachricht__hinweis { font-style: italic; color: var(--color-muted); }
+
+/* ---------- Dialog ---------- */
+.dialog { width: min(36rem, calc(100vw - 2 * var(--space-md))); max-height: calc(100dvh - 2 * var(--space-md)); padding: var(--space-lg); border: 0; border-top: var(--rule-bar) solid var(--color-ink); background: var(--color-sheet); color: var(--color-ink-2); }
+.dialog::backdrop { background: color-mix(in oklab, var(--color-ink) 45%, transparent); }
+.dialog__form { display: grid; gap: var(--space-md); }
+.dialog textarea { font-family: var(--font-body); resize: vertical; }
+
+@media (prefers-reduced-motion: reduce) { .inbox__zeile { transition: none; } }
+@media (max-width: 40rem) {
+  .topbar__inner { flex-wrap: wrap; row-gap: 0; padding-block: var(--space-xs) 0; }
+  .topbar__inner .wordmark { margin-right: auto; }
+  .nav { order: 10; width: 100%; margin-right: 0; }
+  .stand--streak { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tage { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: var(--space-sm); }
+  .tabelle--rang td[data-label="Streak"] { display: flex; }
+}
