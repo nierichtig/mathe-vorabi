@@ -391,8 +391,15 @@
       lies = function () { const r = form.querySelector("input:checked"); return r ? Number(r.value) : null; };
     } else {
       const inp = el("input", { type: "text", inputmode: "decimal", id: nr + "-z", autocomplete: "off" });
-      form.append(el("div", { class: "feld" }, [el("label", { for: nr + "-z", text: "Dein Ergebnis" }), inp]));
-      lies = function () { const v = inp.value.trim().replace(/\s/g, "").replace(",", "."); return v === "" || isNaN(Number(v)) ? null : Number(v); };
+      // Viele Handy-Zahlentastaturen haben kein Minus: eigene Taste, die das Vorzeichen wechselt.
+      const vorzeichen = el("button", { class: "btn btn--klein vorzeichen", type: "button", "aria-label": "Vorzeichen wechseln", text: "±", onclick: function () {
+        if (inp.disabled) return;
+        const v = inp.value.trim();
+        inp.value = /^[-−–]/.test(v) ? v.replace(/^[-−–]\s*/, "") : "-" + v;
+        inp.focus();
+      } });
+      form.append(el("div", { class: "feld" }, [el("label", { for: nr + "-z", text: "Dein Ergebnis" }), el("div", { class: "feld__zeile" }, [vorzeichen, inp])]));
+      lies = function () { const v = inp.value.trim().replace(/\s/g, "").replace(/[−–]/g, "-").replace(",", "."); return v === "" || isNaN(Number(v)) ? null : Number(v); };
     }
     const knopf = el("button", { class: "btn btn--primary", type: "submit", text: "Prüfen" });
     form.append(hilfe, el("div", { class: "aktionen" }, [knopf]));
@@ -401,7 +408,7 @@
       const antwort = lies();
       if (antwort === null) { hilfe.textContent = a.typ === "mc" ? "Wähle zuerst eine Antwort." : "Gib eine Zahl ein, zum Beispiel 1,61."; hilfe.classList.add("ist-fehler"); return; }
       const richtig = a.typ === "mc" ? antwort === a.richtig : Math.abs(antwort - a.loesung) <= a.toleranz + 1e-9;
-      form.querySelectorAll("input").forEach(function (i) { i.disabled = true; });
+      form.querySelectorAll("input, .vorzeichen").forEach(function (i) { i.disabled = true; });
       if (a.typ === "mc") form.querySelectorAll(".option").forEach(function (l) {
         const v = Number(l.querySelector("input").value);
         if (v === a.richtig) l.classList.add("ist-richtig"); else if (v === antwort) l.classList.add("ist-falsch");

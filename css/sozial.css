@@ -159,6 +159,8 @@ body.ist-postfach .footer { display: none; }
 .geteilt__thema { font: 500 var(--text-xs)/1.2 var(--font-display); color: var(--color-accent); }
 .geteilt__frage { font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink); }
 .geteilt .option { font-size: var(--text-md); min-height: 44px; }
+.geteilt .feld__zeile { display: flex; gap: var(--space-xs); align-items: stretch; }
+.geteilt .vorzeichen.btn { flex: none; width: 48px; min-height: 44px; padding: 0; font-size: var(--text-xl); }
 .nachricht__hinweis { font-style: italic; color: var(--color-muted); }
 
 /* ---------- Dialog ---------- */
