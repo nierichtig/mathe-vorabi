@@ -10,6 +10,7 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 1. Links **SQL Editor** öffnen, dann **New query**.
 2. Den kompletten Inhalt von `supabase/schema.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
    Danach genauso `supabase/lernpfad.sql` ausführen (Lernpfad: welche Lektion jemand geschafft hat). Ohne diesen Schritt speichert der Lernpfad nur auf dem jeweiligen Gerät und Lektionen geben online keine XP.
+   Danach `supabase/03-xp-sperre.sql` ausführen: XP gibt es pro Lektion im Lernpfad nur einmal in 7 Tagen. Wiederholen geht weiter, zählt für den Streak, bringt aber keine XP.
 
 ## 2b. Nachrichten, Profilbilder und Streaks
 1. Wieder **SQL Editor > New query**.
