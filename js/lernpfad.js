@@ -1,0 +1,675 @@
+// Lernpfad: Einheiten als Knotenpfad, Lektionen mit Erklärkarten und Aufgaben, Leben.
+// Daten: window.LERNPFAD aus js/lernpfad-daten.js. Kern-Hilfen: window.MatheApp aus js/app.js.
+// Streak: window.MV_STREAK.stand() -> { tage, heuteErledigt } (vom Sozial-Strang), Ereignis "mv:status".
+(function () {
+  "use strict";
+
+  const LP_KEY = "mathe-vorabi-lernpfad-v1";
+  const LEBEN_KEY = "mathe-vorabi-leben-v1";
+  const LEBEN_MAX = 5;
+  const LEBEN_MS = 30 * 60 * 1000;
+  const TEST_GRENZE = 0.6;
+  const VERSATZ = [0, 1, 2, 1, 0, -1, -2, -1];
+
+  function A() { return window.MatheApp; }
+
+  // ---------- Speicher: Lektionsstand ----------
+  let lokal = lesen(LP_KEY, { lektionen: {}, zuletzt: null });
+  let onlineStand = null;      // { lektionId: {...} } sobald geladen
+  let onlineLaden = null;      // Promise
+  let onlineFehler = null;
+  let ohneTabelle = false;     // lernpfad.sql noch nicht ausgeführt
+
+  function lesen(key, leer) {
+    try { const r = localStorage.getItem(key); return r ? Object.assign(leer, JSON.parse(r)) : leer; }
+    catch (e) { return leer; }
+  }
+  function schreiben(key, wert) {
+    try { localStorage.setItem(key, JSON.stringify(wert)); } catch (e) { /* privater Modus */ }
+  }
+
+  function stand() {
+    if (A().online && A().nutzer() && onlineStand && !ohneTabelle) return onlineStand;
+    return lokal.lektionen;
+  }
+
+  function onlineHolen() {
+    if (!A().online || !A().nutzer() || onlineStand || onlineLaden) return onlineLaden;
+    onlineFehler = null;
+    onlineLaden = A().sb.from("lektionen_stand").select("lektion, versuche, beste, gesamt").then(function (a) {
+      onlineLaden = null;
+      if (a.error) {
+        if (/lektionen_stand|does not exist|schema cache/i.test(a.error.message || "")) { ohneTabelle = true; onlineStand = {}; return; }
+        onlineFehler = a.error; return;
+      }
+      onlineStand = {};
+      (a.data || []).forEach(function (r) { onlineStand[r.lektion] = { versuche: r.versuche, beste: r.beste, gesamt: r.gesamt }; });
+    }, function (f) { onlineLaden = null; onlineFehler = f; });
+    return onlineLaden;
+  }
+
+  // ---------- Leben ----------
+  function leben() {
+    const l = lesen(LEBEN_KEY, { anzahl: LEBEN_MAX, seit: Date.now() });
+    if (l.anzahl < LEBEN_MAX) {
+      const dazu = Math.floor((Date.now() - l.seit) / LEBEN_MS);
+      if (dazu > 0) {
+        l.anzahl = Math.min(LEBEN_MAX, l.anzahl + dazu);
+        l.seit = l.anzahl === LEBEN_MAX ? Date.now() : l.seit + dazu * LEBEN_MS;
+        schreiben(LEBEN_KEY, l);
+      }
+    }
+    return { anzahl: l.anzahl, naechstesIn: l.anzahl < LEBEN_MAX ? Math.max(0, l.seit + LEBEN_MS - Date.now()) : 0 };
+  }
+  function lebenAbziehen() {
+    const jetzt = leben();
+    const l = { anzahl: Math.max(0, jetzt.anzahl - 1), seit: jetzt.anzahl === LEBEN_MAX ? Date.now() : lesen(LEBEN_KEY, { seit: Date.now() }).seit };
+    schreiben(LEBEN_KEY, l);
+    kopfAktualisieren();
+    return l.anzahl;
+  }
+  function minuten(ms) { const m = Math.ceil(ms / 60000); return m === 1 ? "1 Minute" : m + " Minuten"; }
+
+  // ---------- Kopfzeile ----------
+  function streak() {
+    try { if (window.MV_STREAK && window.MV_STREAK.stand) return window.MV_STREAK.stand() || null; } catch (e) { /* noch nicht bereit */ }
+    return null;
+  }
+  function kopfAktualisieren() {
+    const s = streak();
+    const t = document.getElementById("streak-tage");
+    if (t) {
+      t.textContent = s ? String(s.tage || 0) : "0";
+      t.closest(".status__eintrag").classList.toggle("ist-aktiv", !!(s && s.heuteErledigt));
+    }
+    const l = document.getElementById("leben-anzahl");
+    if (l) {
+      const jetzt = leben();
+      l.textContent = String(jetzt.anzahl);
+      l.closest(".status__eintrag").classList.toggle("ist-leer", jetzt.anzahl === 0);
+    }
+  }
+  document.addEventListener("mv:status", kopfAktualisieren);
+  document.addEventListener("DOMContentLoaded", kopfAktualisieren);
+  setInterval(kopfAktualisieren, 60000);
+
+  // ---------- Struktur ----------
+  function abschnitte() { return Array.isArray(window.LERNPFAD) ? window.LERNPFAD : []; }
+  function einheiten() {
+    const liste = [];
+    abschnitte().forEach(function (a) { (a.einheiten || []).forEach(function (e) { liste.push({ abschnitt: a, einheit: e }); }); });
+    return liste;
+  }
+  function finden(lektionId) {
+    let treffer = null;
+    einheiten().some(function (x) {
+      const i = (x.einheit.lektionen || []).findIndex(function (l) { return l.id === lektionId; });
+      if (i >= 0) treffer = { abschnitt: x.abschnitt, einheit: x.einheit, lektion: x.einheit.lektionen[i], index: i };
+      return !!treffer;
+    });
+    return treffer;
+  }
+  function hatInhalt(l) { return (l.karten && l.karten.length) || (l.aufgaben && l.aufgaben.length); }
+  function istFertig(l) { return !!stand()[l.id]; }
+
+  // Status jeder Lektion einer Einheit: fertig, aktuell, gesperrt, leer.
+  function status(einheit) {
+    let offen = true, aktuellGesetzt = false;
+    return (einheit.lektionen || []).map(function (l) {
+      if (!hatInhalt(l)) return "leer";
+      if (istFertig(l)) return "fertig";
+      if (offen && !aktuellGesetzt) { aktuellGesetzt = true; offen = false; return "aktuell"; }
+      return "gesperrt";
+    });
+  }
+  function anteil(einheit) {
+    const mitInhalt = (einheit.lektionen || []).filter(hatInhalt);
+    const fertig = mitInhalt.filter(istFertig).length;
+    return { fertig: fertig, gesamt: mitInhalt.length };
+  }
+  function naechsteLektion() {
+    const alle = einheiten();
+    const zuerst = alle.filter(function (x) { return x.einheit.id === lokal.zuletzt; }).concat(alle);
+    for (const x of zuerst) {
+      const st = status(x.einheit);
+      const i = st.indexOf("aktuell");
+      if (i >= 0) return { einheit: x.einheit, lektion: x.einheit.lektionen[i] };
+    }
+    return null;
+  }
+
+  // ---------- Bausteine ----------
+  const SVG = "http://www.w3.org/2000/svg";
+  const FORMEN = {
+    input: "M4 5.5c2.6-.9 5.2-.6 7.6 1v12.4c-2.4-1.4-5-1.7-7.6-.9Zm16 0c-2.6-.9-5.2-.6-7.6 1v12.4c2.4-1.4 5-1.7 7.6-.9Z",
+    uebung: "M15.6 3.6l4.8 4.8L9.2 19.6 3.5 20.5l.9-5.7Z",
+    test: "M6 3.5h12v3.2c0 3.4-2.4 6-6 6s-6-2.6-6-6Zm4 9.6h4v3.4h3v4H7v-4h3Z",
+    fertig: "M4.5 12.6l4.6 4.6L19.6 6.7l-2.2-2.2-8.3 8.3-2.4-2.4Z",
+    gesperrt: "M7 10V8a5 5 0 0 1 10 0v2h1.5v10.5h-13V10Zm2.6 0h4.8V8a2.4 2.4 0 0 0-4.8 0Z",
+    leer: "M5 13.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Zm7 0a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Zm7 0a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Z",
+    schliessen: "M6.3 4.2L12 9.9l5.7-5.7 2.1 2.1-5.7 5.7 5.7 5.7-2.1 2.1-5.7-5.7-5.7 5.7-2.1-2.1 5.7-5.7-5.7-5.7Z",
+    herz: "M12 20.6s-8.4-4.9-8.4-11a4.7 4.7 0 0 1 8.4-2.9 4.7 4.7 0 0 1 8.4 2.9c0 6.1-8.4 11-8.4 11Z"
+  };
+  function form(name, klasse) {
+    const s = document.createElementNS(SVG, "svg");
+    s.setAttribute("viewBox", "0 0 24 24");
+    s.setAttribute("aria-hidden", "true");
+    s.setAttribute("class", klasse || "form");
+    const p = document.createElementNS(SVG, "path");
+    p.setAttribute("d", FORMEN[name]);
+    s.append(p);
+    return s;
+  }
+  // Fortschrittsring: Kreisbogen um einen Knoten oder eine Zahl.
+  function ring(wert, klasse) {
+    const s = document.createElementNS(SVG, "svg");
+    s.setAttribute("viewBox", "0 0 100 100");
+    s.setAttribute("aria-hidden", "true");
+    s.setAttribute("class", "ring " + (klasse || ""));
+    const bahn = document.createElementNS(SVG, "circle");
+    bahn.setAttribute("cx", "50"); bahn.setAttribute("cy", "50"); bahn.setAttribute("r", "44");
+    bahn.setAttribute("class", "ring__bahn");
+    const bogen = document.createElementNS(SVG, "circle");
+    bogen.setAttribute("cx", "50"); bogen.setAttribute("cy", "50"); bogen.setAttribute("r", "44");
+    bogen.setAttribute("class", "ring__bogen");
+    bogen.setAttribute("pathLength", "100");
+    bogen.style.strokeDasharray = Math.round(Math.max(0, Math.min(1, wert)) * 100) + " 100";
+    s.append(bahn, bogen);
+    return s;
+  }
+  // Gerissene Unterkante als clip-path, aus der Einheiten-Nummer gesät.
+  function riss(saat) {
+    const punkte = ["0% 0%", "100% 0%"];
+    let x = saat * 9301 + 49297;
+    const zufall = function () { x = (x * 9301 + 49297) % 233280; return x / 233280; };
+    for (let i = 24; i >= 0; i--) {
+      const px = (i / 24) * 100;
+      punkte.push(px.toFixed(2) + "% calc(100% - " + (zufall() * 9).toFixed(1) + "px)");
+    }
+    return "polygon(" + punkte.join(", ") + ")";
+  }
+  function typName(typ) { return typ === "input" ? "Erklärung" : typ === "test" ? "Einheitstest" : "Übung"; }
+
+  // ---------- Ansicht: Lernpfad ----------
+  function ansichtPfad() {
+    const M = A(), el = M.el;
+    M.navMarkieren("lernen");
+    kopfAktualisieren();
+
+    if (!abschnitte().length) {
+      M.seite([
+        el("h1", { text: "Der Lernpfad fehlt" }),
+        el("p", { class: "lead", text: "Die Lektionen konnten nicht geladen werden. Lade die Seite neu." }),
+        el("div", { class: "aktionen" }, [el("button", { class: "btn btn--primary", type: "button", text: "Neu laden", onclick: function () { location.reload(); } })])
+      ], "Lernpfad");
+      return;
+    }
+
+    const warten = onlineHolen();
+    if (warten && !onlineStand) {
+      M.seite([el("div", { class: "pfad-layout" }, [
+        el("div", { class: "pfad", "aria-busy": "true" }, [
+          el("h1", { class: "visually-hidden", text: "Dein Lernpfad" }),
+          el("p", { class: "laden", role: "status", text: "Dein Lernpfad wird geladen." }),
+          el("div", { class: "pfad-skelett", "aria-hidden": "true" }, [0, 1, 2, 1, 0].map(function (v) { return el("span", { style: "--versatz:" + v }); }))
+        ])
+      ])], "Lernpfad");
+      warten.then(function () { if (aktuelleRoute() === "lernen") ansichtPfad(); });
+      return;
+    }
+
+    const naechste = naechsteLektion();
+    let einheitNr = 0;
+    const pfad = el("div", { class: "pfad" }, [el("h1", { class: "visually-hidden", text: "Dein Lernpfad" })]);
+
+    if (onlineFehler) {
+      pfad.append(el("div", { class: "hinweis hinweis--fehler", role: "alert" }, [
+        el("p", { text: "Dein Lernstand konnte nicht vom Server geladen werden. Angezeigt wird der Stand dieses Geräts. " + M.fehlerText(onlineFehler) }),
+        el("button", { class: "btn btn--klein", type: "button", text: "Nochmal laden", onclick: function () { onlineFehler = null; ansichtPfad(); } })
+      ]));
+    }
+
+    abschnitte().forEach(function (a) {
+      const bereich = el("section", { class: "abschnitt", "data-abschnitt": a.id, "aria-labelledby": "abschnitt-" + a.id }, [
+        el("h2", { class: "abschnitt__titel", id: "abschnitt-" + a.id, text: a.titel })
+      ]);
+      (a.einheiten || []).forEach(function (e) {
+        einheitNr++;
+        bereich.append(einheitBlock(a, e, einheitNr, naechste));
+      });
+      pfad.append(bereich);
+    });
+
+    M.seite([el("div", { class: "pfad-layout" }, [pfad, seitenleiste(naechste)])], "Lernpfad");
+
+    const ziel = document.querySelector(".knoten--aktuell.ist-weiter") || document.querySelector(".knoten--aktuell");
+    if (ziel && (lokal.zuletzt || Object.keys(stand()).length)) {
+      const block = ziel.closest(".einheit");
+      const oben = block.getBoundingClientRect().top + window.scrollY;
+      const knoten = ziel.getBoundingClientRect().top + window.scrollY;
+      // Band der Einheit zeigen, solange der Knoten dann noch im Bild ist; sonst den Knoten mittig.
+      if (knoten - oben < window.innerHeight * 0.6) block.scrollIntoView({ block: "start" });
+      else ziel.scrollIntoView({ block: "center" });
+    }
+  }
+
+  function einheitBlock(a, e, nr, naechste) {
+    const el = A().el;
+    const st = status(e);
+    const an = anteil(e);
+    const kopf = el("header", { class: "einheit__kopf", style: "clip-path:" + riss(nr) }, [
+      el("div", { class: "einheit__text" }, [
+        el("p", { class: "einheit__nr", text: "Einheit " + nr }),
+        el("h3", { class: "einheit__titel", text: e.titel }),
+        e.ziel ? el("p", { class: "einheit__ziel", text: e.ziel }) : null
+      ]),
+      el("a", { class: "einheit__merk", href: "#merkteil-" + e.id, "aria-label": "Merkteil zur Einheit " + e.titel + (e.quelle ? ", " + e.quelle : "") }, [
+        form("input", "form"),
+        el("span", { text: "Merkteil" })
+      ])
+    ]);
+
+    const liste = el("ol", { class: "knoten-liste" });
+    (e.lektionen || []).forEach(function (l, i) {
+      const s = st[i];
+      const istWeiter = naechste && naechste.lektion.id === l.id;
+      const label = "Lektion " + (i + 1) + ": " + l.titel + ", " + typName(l.typ) + ", " +
+        { fertig: "geschafft", aktuell: "als Nächstes dran", gesperrt: "noch gesperrt", leer: "kommt bald" }[s];
+      const glyph = s === "fertig" ? "fertig" : s === "gesperrt" ? "gesperrt" : s === "leer" ? "leer" : l.typ === "test" ? "test" : l.typ === "input" ? "input" : "uebung";
+      const knopfInhalt = [form(glyph, "knoten__form")];
+      const knopf = (s === "fertig" || s === "aktuell")
+        ? el("a", { class: "knoten__knopf", href: "#lektion-" + l.id, "aria-label": label }, knopfInhalt)
+        : el("span", { class: "knoten__knopf", role: "img", "aria-label": label }, knopfInhalt);
+      const teile = [];
+      if (s === "aktuell") teile.push(ring(an.gesamt ? an.fertig / an.gesamt : 0, "knoten__ring"));
+      teile.push(knopf);
+      if (s === "aktuell") teile.push(el("span", { class: "knoten__blase", "aria-hidden": "true", text: an.fertig ? "Weiter" : "Start" }));
+      teile.push(el("span", { class: "knoten__titel", "aria-hidden": "true", text: l.titel }));
+      liste.append(el("li", {
+        class: "knoten knoten--" + s + " knoten--" + (l.typ || "uebung") + (istWeiter ? " ist-weiter" : ""),
+        style: "--versatz:" + VERSATZ[i % VERSATZ.length]
+      }, teile));
+    });
+
+    return el("section", {
+      class: "einheit", id: "einheit-" + e.id, "data-abschnitt": a.id,
+      "aria-label": "Einheit " + nr + ": " + e.titel + ", " + an.fertig + " von " + an.gesamt + " Lektionen geschafft"
+    }, [kopf, liste]);
+  }
+
+  function seitenleiste(naechste) {
+    const M = A(), el = M.el;
+    const s = M.stand();
+    const lv = M.level(s.xp);
+    const imLevel = s.xp % M.XP_PRO_LEVEL;
+    const st = streak();
+    const lb = leben();
+
+    const levelKarte = el("section", { class: "karte karte--level", "aria-labelledby": "karte-level" }, [
+      el("div", { class: "level-ring" }, [
+        ring(imLevel / M.XP_PRO_LEVEL, "level-ring__svg"),
+        el("p", { class: "level-ring__zahl" }, [el("span", { class: "visually-hidden", text: "Level " }), el("span", { class: "num", text: String(lv) })])
+      ]),
+      el("div", null, [
+        el("h2", { id: "karte-level", class: "karte__titel", text: "Level " + lv }),
+        el("p", { class: "karte__text" }, [el("span", { class: "num", text: String(M.XP_PRO_LEVEL - imLevel) }), " XP bis Level " + (lv + 1)])
+      ])
+    ]);
+
+    const weiter = naechste
+      ? el("a", { class: "btn btn--primary btn--breit", href: "#lektion-" + naechste.lektion.id }, [
+          el("span", { text: "Weiterlernen" })
+        ])
+      : null;
+    const weiterText = naechste
+      ? el("p", { class: "karte__text" }, [naechste.einheit.titel + ": " + naechste.lektion.titel])
+      : el("p", { class: "karte__text", text: "Alles mit Inhalt ist geschafft. Neue Lektionen kommen dazu." });
+
+    const streakKarte = el("section", { class: "karte karte--streak" + (st && st.heuteErledigt ? " ist-aktiv" : ""), "aria-labelledby": "karte-streak" }, [
+      el("h2", { id: "karte-streak", class: "karte__titel" }, [
+        el("span", { class: "num", text: String(st ? st.tage || 0 : 0) }), st && st.tage === 1 ? " Tag Streak" : " Tage Streak"
+      ]),
+      el("p", { class: "karte__text", text: !st ? "Der Streak startet mit deiner ersten Lektion."
+        : st.heuteErledigt ? "Heute geschafft. Morgen geht es weiter." : "Mach heute eine Lektion, damit er weiterläuft." })
+    ]);
+
+    const herzen = el("p", { class: "herzen", "aria-label": lb.anzahl + " von " + LEBEN_MAX + " Leben" });
+    for (let i = 0; i < LEBEN_MAX; i++) herzen.append(form("herz", "herz" + (i < lb.anzahl ? " ist-voll" : "")));
+    const lebenKarte = el("section", { class: "karte karte--leben", "aria-labelledby": "karte-leben" }, [
+      el("h2", { id: "karte-leben", class: "karte__titel", text: "Leben" }),
+      herzen,
+      el("p", { class: "karte__text", text: lb.anzahl === LEBEN_MAX ? "Alle Leben voll. Jeder Fehler in einer Übung kostet eins."
+        : "Nächstes Leben in " + minuten(lb.naechstesIn) + "." })
+    ]);
+
+    const hinweis = ohneTabelle && A().online
+      ? el("p", { class: "karte__fuss", text: "Lernstand wird nur auf diesem Gerät gespeichert, bis supabase/lernpfad.sql im Supabase-Projekt ausgeführt ist." })
+      : null;
+
+    return el("aside", { class: "seitenleiste", "aria-label": "Dein Stand" }, [
+      el("section", { class: "karte karte--weiter", "aria-label": "Als Nächstes" }, [weiterText, weiter]),
+      levelKarte, streakKarte, lebenKarte, hinweis
+    ]);
+  }
+
+  // ---------- Ansicht: Merkteil einer Einheit ----------
+  function ansichtMerkteil(einheitId) {
+    const M = A(), el = M.el;
+    const x = einheiten().find(function (y) { return y.einheit.id === einheitId; });
+    if (!x) return false;
+    M.navMarkieren("lernen");
+    const karten = [];
+    (x.einheit.lektionen || []).forEach(function (l) { (l.karten || []).forEach(function (k) { karten.push(k); }); });
+    const inhalt = karten.length
+      ? el("ol", { class: "merk-liste" }, karten.map(function (k) { return el("li", { class: "merk-karte" }, kartenInhalt(k, "h2")); }))
+      : el("div", { class: "leer" }, [
+          el("p", { text: "Für diese Einheit gibt es noch keine Erklärkarten. Sie kommen mit den nächsten Lektionen." }),
+          el("a", { class: "btn btn--primary", href: "#lernen", text: "Zum Lernpfad" })
+        ]);
+    M.seite([
+      el("div", { class: "merk", "data-abschnitt": x.abschnitt.id }, [
+        el("a", { class: "zurueck", href: "#lernen", text: "Lernpfad" }),
+        el("h1", { text: x.einheit.titel }),
+        el("p", { class: "lead", text: [x.einheit.ziel, x.einheit.quelle].filter(Boolean).join(". ") + "." }),
+        inhalt
+      ])
+    ], "Merkteil " + x.einheit.titel);
+    return true;
+  }
+
+  function kartenInhalt(k, kopfTag) {
+    const M = A(), el = M.el;
+    const teile = [el(kopfTag || "h2", { class: "karte-inhalt__titel", text: k.titel || "" })];
+    if (k.text) teile.push(M.mathe(k.text, "p"));
+    if (k.formel) {
+      const f = el("div", { class: "merkkasten" });
+      if (window.katex) {
+        try { window.katex.render(k.formel, f, { displayMode: true, throwOnError: false }); }
+        catch (e) { f.textContent = k.formel; }
+      } else f.textContent = k.formel;
+      teile.push(f);
+    }
+    return teile;
+  }
+
+  // ---------- Ansicht: Lektion ----------
+  function ansichtLektion(id) {
+    const M = A(), el = M.el;
+    const f = finden(id);
+    if (!f) return false;
+    const { einheit, lektion, abschnitt } = f;
+    const st = status(einheit)[f.index];
+    M.navMarkieren("");
+
+    if (st === "leer" || st === "gesperrt") {
+      M.seite([
+        el("a", { class: "zurueck", href: "#lernen", text: "Lernpfad" }),
+        el("h1", { text: lektion.titel }),
+        el("p", { class: "lead", text: st === "leer" ? "Diese Lektion ist noch in Arbeit." : "Schließ zuerst die Lektionen davor ab." }),
+        el("div", { class: "aktionen" }, [el("a", { class: "btn btn--primary", href: "#lernen", text: "Zum Lernpfad" })])
+      ], lektion.titel);
+      return true;
+    }
+
+    lokal.zuletzt = einheit.id;
+    schreiben(LP_KEY, lokal);
+
+    const mitLeben = lektion.typ !== "input";
+    if (mitLeben && leben().anzahl === 0) { ohneLeben(); return true; }
+
+    const schritte = [];
+    (lektion.karten || []).forEach(function (k) { schritte.push({ art: "karte", karte: k }); });
+    (lektion.aufgaben || []).forEach(function (a) { schritte.push({ art: "aufgabe", aufgabe: a }); });
+    const anzahlAufgaben = (lektion.aufgaben || []).length;
+    const ergebnisse = [];
+    let pos = 0;
+
+    document.body.classList.add("im-fokus");
+    const balken = el("span", { class: "lektion__balken-wert" });
+    const lebenZahl = el("span", { class: "num", text: String(leben().anzahl) });
+    const leiste = el("div", { class: "lektion__leiste" }, [
+      el("a", { class: "lektion__schliessen", href: "#lernen", "aria-label": "Lektion beenden, zurück zum Lernpfad" }, [form("schliessen", "form")]),
+      el("div", { class: "lektion__balken", role: "progressbar", "aria-label": "Fortschritt in der Lektion", "aria-valuemin": "0", "aria-valuemax": String(schritte.length), "aria-valuenow": "0" }, [balken]),
+      mitLeben ? el("p", { class: "lektion__leben", "aria-label": "Leben" }, [form("herz", "form"), lebenZahl]) : null
+    ]);
+    const buehne = el("div", { class: "lektion__buehne" });
+    const fuss = el("div", { class: "lektion__fuss" });
+    const wurzel = el("div", { class: "lektion", "data-abschnitt": abschnitt.id, "data-typ": lektion.typ }, [leiste, buehne, fuss]);
+
+    function fortschritt() {
+      balken.style.transform = "scaleX(" + (schritte.length ? pos / schritte.length : 1) + ")";
+      balken.parentNode.setAttribute("aria-valuenow", String(pos));
+    }
+
+    function zeige() {
+      fortschritt();
+      if (pos >= schritte.length) return abschluss();
+      const s = schritte[pos];
+      if (s.art === "karte") zeigeKarte(s.karte); else zeigeAufgabe(s.aufgabe);
+      const h = buehne.querySelector("h1");
+      if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+    }
+
+    function fussSetzen(kinder, art) {
+      fuss.className = "lektion__fuss" + (art ? " lektion__fuss--" + art : "");
+      fuss.replaceChildren.apply(fuss, kinder);
+    }
+
+    function zeigeKarte(k) {
+      const nr = schritte.slice(0, pos + 1).filter(function (x) { return x.art === "karte"; }).length;
+      const gesamt = (lektion.karten || []).length;
+      buehne.replaceChildren(
+        el("p", { class: "lektion__art", text: "Erklärung " + nr + " von " + gesamt }),
+        el("article", { class: "erklaer-karte" }, kartenInhalt(k, "h1"))
+      );
+      const knopf = el("button", { class: "btn btn--primary", type: "button", text: "Weiter", onclick: function () { pos++; zeige(); } });
+      fussSetzen([el("div", { class: "lektion__fuss-innen" }, [el("span"), knopf])]);
+    }
+
+    function zeigeAufgabe(a) {
+      const nr = ergebnisse.length + 1;
+      let lesen;
+      const form_ = el("form", { class: "aufgabe", novalidate: "" });
+      const hilfe = el("p", { class: "feld__hilfe", id: "aufgabe-hilfe", "aria-live": "polite" });
+      const kopf = [
+        el("p", { class: "lektion__art", text: (lektion.typ === "test" ? "Testaufgabe " : "Aufgabe ") + nr + " von " + anzahlAufgaben }),
+        M.mathe(a.frage, "h1")
+      ];
+      kopf[1].className = "aufgabe__frage";
+
+      if (a.typ === "mc") {
+        const reihenfolge = M.mischen(a.optionen.map(function (_, i) { return i; }));
+        const feld = el("fieldset", { class: "kacheln" }, [el("legend", { class: "visually-hidden", text: "Antwort wählen" })].concat(reihenfolge.map(function (i, p) {
+          const r = el("input", { type: "radio", name: "antwort", value: String(i), id: "opt-" + p });
+          return el("label", { class: "kachel", for: "opt-" + p }, [r, el("span", { class: "kachel__taste", "aria-hidden": "true", text: String(p + 1) }), M.mathe(a.optionen[i], "span")]);
+        })));
+        form_.append(feld);
+        lesen = function () { const c = form_.querySelector("input:checked"); return c ? Number(c.value) : null; };
+      } else {
+        const input = el("input", { id: "antwort", name: "antwort", type: "text", inputmode: "decimal", autocomplete: "off", "aria-describedby": "aufgabe-hilfe" });
+        form_.append(el("div", { class: "feld" }, [el("label", { for: "antwort", text: "Deine Antwort" }), input]));
+        lesen = function () {
+          const v = input.value.trim().replace(/\s/g, "").replace(",", ".");
+          if (v === "" || isNaN(Number(v))) return null;
+          return Number(v);
+        };
+      }
+      form_.append(hilfe);
+      buehne.replaceChildren.apply(buehne, kopf.concat([form_]));
+
+      const pruefen = el("button", { class: "btn btn--primary", type: "submit", text: "Prüfen" });
+      pruefen.setAttribute("form", "aufgabe-form");
+      form_.id = "aufgabe-form";
+      fussSetzen([el("div", { class: "lektion__fuss-innen" }, [el("span"), pruefen])]);
+
+      form_.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (pruefen.disabled) return;
+        const wert = lesen();
+        if (wert == null) {
+          hilfe.textContent = a.typ === "mc" ? "Wähl eine Antwort aus." : "Gib eine Zahl ein, zum Beispiel 1,61.";
+          hilfe.classList.add("ist-fehler");
+          const erst = form_.querySelector("input"); if (erst) erst.focus();
+          return;
+        }
+        hilfe.textContent = "";
+        const richtig = a.typ === "mc" ? wert === a.richtig : Math.abs(wert - a.loesung) <= (a.toleranz || 0.001);
+        const xp = richtig ? M.XP[a.typ] || 10 : 0;
+        ergebnisse.push({ richtig: richtig, xp: xp });
+        form_.querySelectorAll("input").forEach(function (i) { i.disabled = true; });
+        pruefen.disabled = true;
+        if (a.typ === "mc") {
+          form_.querySelectorAll(".kachel").forEach(function (k) {
+            const v = Number(k.querySelector("input").value);
+            if (v === a.richtig) k.classList.add("ist-richtig");
+            else if (v === wert) k.classList.add("ist-falsch");
+          });
+        } else {
+          form_.querySelector("input").setAttribute("aria-invalid", richtig ? "false" : "true");
+        }
+        let restLeben = leben().anzahl;
+        if (!richtig && mitLeben) { restLeben = lebenAbziehen(); lebenZahl.textContent = String(restLeben); }
+        rueckmeldung(a, richtig, xp, restLeben);
+      });
+
+      const erst = form_.querySelector("input");
+      if (erst && a.typ !== "mc") erst.focus({ preventScroll: true });
+    }
+
+    function rueckmeldung(a, richtig, xp, restLeben) {
+      const loesung = a.typ === "mc" ? a.optionen[a.richtig] : String(Math.round(a.loesung * 100) / 100).replace(".", ",");
+      const ende = mitLeben && restLeben === 0;
+      const knopf = el("button", { class: "btn btn--primary", type: "button", text: ende ? "Lektion beenden" : "Weiter", onclick: function () {
+        if (ende) return ohneLeben();
+        pos++; zeige();
+      } });
+      const text = [el("p", { class: "urteil", role: "status", text: richtig ? "Richtig" + (xp ? ", +" + xp + " XP" : "") : ende ? "Keine Leben mehr" : "Nicht ganz" })];
+      if (!richtig) text.push(el("p", { class: "urteil__loesung" }, ["Richtig ist ", M.mathe(a.typ === "mc" ? loesung : "$" + loesung + "$")]));
+      if (a.weg) {
+        const det = el("details", { class: "weg" }, [el("summary", { text: "Lösungsweg" }), M.mathe(a.weg, "p")]);
+        if (!richtig) det.open = true;
+        text.push(det);
+      }
+      fussSetzen([el("div", { class: "lektion__fuss-innen" }, [el("div", { class: "urteil__text" }, text), knopf])], richtig ? "richtig" : "falsch");
+      knopf.focus({ preventScroll: true });
+    }
+
+    function abschluss() {
+      const richtige = ergebnisse.filter(function (r) { return r.richtig; }).length;
+      const xpLektion = ergebnisse.reduce(function (s, r) { return s + r.xp; }, 0);
+      const quote = anzahlAufgaben ? richtige / anzahlAufgaben : 1;
+      const bestanden = lektion.typ !== "test" || quote >= TEST_GRENZE;
+      const meldung = el("p", { class: "feld__hilfe", role: "status", text: "Wird gespeichert." });
+      const weiterKnopf = el("a", { class: "btn btn--primary", href: "#lernen", text: "Weiter" });
+      const nochmal = el("a", { class: "btn", href: "#lektion-" + lektion.id, text: "Nochmal", onclick: function (e) { e.preventDefault(); ansichtLektion(lektion.id); } });
+
+      const zahlen = el("dl", { class: "bilanz" }, [
+        el("div", { class: "bilanz__wert bilanz__wert--xp" }, [el("dt", { text: "XP" }), el("dd", { class: "num", text: "+" + xpLektion })]),
+        anzahlAufgaben ? el("div", { class: "bilanz__wert" }, [el("dt", { text: "Richtig" }), el("dd", { class: "num", text: richtige + " von " + anzahlAufgaben })]) : null,
+        anzahlAufgaben ? el("div", { class: "bilanz__wert" }, [el("dt", { text: "Quote" }), el("dd", { class: "num", text: Math.round(quote * 100) + " %" })]) : null
+      ]);
+      buehne.replaceChildren(
+        el("div", { class: "ende" }, [
+          el("h1", { class: "ende__titel", text: bestanden ? (lektion.typ === "test" ? "Einheit geschafft" : "Lektion geschafft") : "Fast geschafft" }),
+          el("p", { class: "lead", text: bestanden
+            ? (lektion.typ === "input" ? "Die Erklärungen hast du durch. Als Nächstes wird geübt." : einheit.titel + ", " + lektion.titel + ".")
+            : "Ab " + Math.round(TEST_GRENZE * 100) + " % richtig ist der Test bestanden. Die XP bekommst du trotzdem." }),
+          zahlen
+        ])
+      );
+      fussSetzen([el("div", { class: "lektion__fuss-innen" }, [meldung, el("div", { class: "aktionen" }, bestanden ? [weiterKnopf] : [nochmal, weiterKnopf])])]);
+      fortschritt();
+      const h = buehne.querySelector("h1"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
+
+      speichern(einheit, lektion, richtige, anzahlAufgaben, xpLektion, bestanden).then(function (text) {
+        meldung.textContent = text || "";
+        document.dispatchEvent(new CustomEvent("mv:lektion-fertig", { detail: { lektionId: lektion.id, einheitId: einheit.id, xp: xpLektion, richtige: richtige, gesamt: anzahlAufgaben, bestanden: bestanden } }));
+        kopfAktualisieren();
+      }, function (f) {
+        meldung.classList.add("ist-fehler");
+        meldung.replaceChildren(M.fehlerText(f) + " ", el("button", { class: "btn btn--klein", type: "button", text: "Nochmal speichern", onclick: function () { abschluss(); } }));
+      });
+    }
+
+    M.seite([wurzel], lektion.titel);
+    zeige();
+    return true;
+  }
+
+  async function speichern(einheit, lektion, richtige, gesamt, xp, bestanden) {
+    const M = A();
+    const eintrag = function (z) {
+      const alt = z[lektion.id];
+      if (!bestanden && !alt) return;
+      z[lektion.id] = { versuche: (alt ? alt.versuche : 0) + 1, beste: Math.max(alt ? alt.beste : 0, richtige), gesamt: gesamt };
+    };
+    if (!M.online) {
+      eintrag(lokal.lektionen); schreiben(LP_KEY, lokal);
+      M.xpVerbuchen(einheit.thema, richtige, gesamt, xp, null);
+      return "Gespeichert auf diesem Gerät.";
+    }
+    if (ohneTabelle) {
+      eintrag(lokal.lektionen); schreiben(LP_KEY, lokal);
+      return "Gespeichert auf diesem Gerät. XP zählen erst, wenn supabase/lernpfad.sql ausgeführt ist.";
+    }
+    // Ein nicht bestandener Test bringt XP und zählt online als Versuch (eigene ID), im Pfad bleibt er offen.
+    const a = await M.sb.rpc("lektion_abschliessen", { p_lektion: bestanden ? lektion.id : (lektion.id + "-versuch").slice(0, 64), p_thema: einheit.thema, p_richtig: richtige, p_gesamt: gesamt, p_xp: xp });
+    if (a.error) {
+      if (/lektion_abschliessen|schema cache|Could not find/i.test(a.error.message || "")) {
+        ohneTabelle = true;
+        eintrag(lokal.lektionen); schreiben(LP_KEY, lokal);
+        return "Gespeichert auf diesem Gerät. XP zählen erst, wenn supabase/lernpfad.sql ausgeführt ist.";
+      }
+      throw a.error;
+    }
+    const zeile = Array.isArray(a.data) ? a.data[0] : a.data;
+    if (onlineStand) eintrag(onlineStand);
+    M.xpVerbuchen(einheit.thema, richtige, gesamt, xp, zeile ? zeile.xp : null);
+    return "Gespeichert.";
+  }
+
+  function ohneLeben() {
+    const M = A(), el = M.el;
+    const lb = leben();
+    document.body.classList.add("im-fokus");
+    const ersteErklaerung = (function () {
+      const n = naechsteLektion();
+      if (!n) return null;
+      const input = (n.einheit.lektionen || []).find(function (l) { return l.typ === "input" && hatInhalt(l); });
+      return input ? "#lektion-" + input.id : null;
+    })();
+    M.seite([
+      el("div", { class: "lektion lektion--leer" }, [
+        el("div", { class: "ende" }, [
+          el("h1", { class: "ende__titel", text: "Keine Leben mehr" }),
+          el("p", { class: "lead", text: "Das nächste Leben kommt in " + minuten(lb.naechstesIn) + ". Erklärungen kannst du ohne Leben wiederholen." }),
+          el("div", { class: "aktionen" }, [
+            ersteErklaerung ? el("a", { class: "btn btn--primary", href: ersteErklaerung, text: "Erklärung wiederholen" }) : null,
+            el("a", { class: "btn", href: "#lernen", text: "Zum Lernpfad" })
+          ])
+        ])
+      ])
+    ], "Keine Leben mehr");
+  }
+
+  // ---------- Router ----------
+  function aktuelleRoute() {
+    const h = location.hash.replace(/^#/, "");
+    return (h === "" || h === "anmelden" || h === "registrieren") ? "lernen" : h;
+  }
+
+  window.Lernpfad = {
+    route: function (h) {
+      if (!A()) return false;
+      if (h === "" || h === "lernen" || h === "anmelden" || h === "registrieren") { ansichtPfad(); return true; }
+      let m = h.match(/^lektion-([a-z0-9-]+)$/);
+      if (m) return ansichtLektion(m[1]);
+      m = h.match(/^merkteil-([a-z0-9-]+)$/);
+      if (m) return ansichtMerkteil(m[1]);
+      return false;
+    },
+    status: status,
+    leben: leben,
+    kopfAktualisieren: kopfAktualisieren
+  };
+})();

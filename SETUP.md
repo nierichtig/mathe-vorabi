@@ -9,6 +9,7 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 ## 2. Datenbank-Skript ausführen
 1. Links **SQL Editor** öffnen, dann **New query**.
 2. Den kompletten Inhalt von `supabase/schema.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Danach genauso `supabase/lernpfad.sql` ausführen (Lernpfad: welche Lektion jemand geschafft hat). Ohne diesen Schritt speichert der Lernpfad nur auf dem jeweiligen Gerät und Lektionen geben online keine XP.
 
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
