@@ -92,7 +92,7 @@
   }
 
   function seite(knoten, titel) {
-    app.replaceChildren.apply(app, knoten);
+    app.replaceChildren.apply(app, knoten.filter(Boolean));
     document.title = titel + " – Mathe-Vorabi";
     const h = app.querySelector("h1");
     if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
@@ -558,6 +558,7 @@
           ? "Alle aus eurem Kurs, sortiert nach XP."
           : "Lokaler Modus: Hier steht nur dieses Gerät. Mit Supabase siehst du den ganzen Kurs." })
       ]),
+      window.MatheDuell ? window.MatheDuell.ranglistenTabs("xp") : null,
       blatt
     ], "Rangliste");
 
@@ -632,6 +633,10 @@
       window.MatheSozial.angemeldet();
       if (window.MatheSozial.route(h)) return;
     }
+    if (window.MatheDuell) {
+      window.MatheDuell.angemeldet();
+      if (window.MatheDuell.route(h)) return;
+    }
     if (window.Lernpfad && window.Lernpfad.route(h)) return;
     if (h === "" || h === "themen" || h === "anmelden" || h === "registrieren") return ansichtThemen();
     if (h === "rangliste") return ansichtRangliste();
@@ -646,6 +651,7 @@
     await sb.auth.signOut();
     abmeldenKnopf.disabled = false;
     if (window.MatheSozial) window.MatheSozial.abgemeldet();
+    if (window.MatheDuell) window.MatheDuell.abgemeldet();
     nutzer = null;
     stand = leer();
     xpAktualisieren();

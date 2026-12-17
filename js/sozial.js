@@ -772,7 +772,8 @@
             el("div", null, [el("dt", { text: "XP" }), el("dd", { class: "num", text: k.zahl(x.xp) })])
           ])
         ]),
-        el("div", { class: "aktionen" }, [el("a", { class: "btn btn--primary", href: "#chat-" + x.id, text: "Nachricht schreiben" })])
+        el("div", { class: "aktionen" }, [el("a", { class: "btn btn--primary", href: "#chat-" + x.id, text: "Nachricht schreiben" }),
+          window.MatheDuell ? el("a", { class: "btn", href: "#duell-neu-" + x.id, text: "Zum Duell herausfordern" }) : null])
       );
     }).catch(function (f) { blatt.replaceChildren(fehlerBlock(f, function () { ansichtPerson(id); })); });
   }
