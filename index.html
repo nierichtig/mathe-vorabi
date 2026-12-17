@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mathe-Vorabi: Themen üben, XP sammeln</title>
-  <meta name="claude:search" content="Eine Lernseite für Mathe im Abitur mit vier Themen als Tabelle, je mit Leitformel und Fortschritt. Man spielt Übungsrunden mit Multiple Choice und Zahleneingabe, sieht danach den Lösungsweg und sammelt XP für Level und Rangliste. Gestaltet wie eine gedruckte Formelsammlung auf schiefergrauem Papier.">
+  <title>Mathe-Vorabi: Lernpfad, XP und Streak</title>
+  <meta name="claude:search" content="Eine Lernseite für Mathe im Abitur mit einem Lernpfad aus dem Merkteil der 11. Klasse: Einheiten als farbige Papierbänder, Lektionen als runde Kartonknöpfe in einer Schlangenlinie, Erklärkarten und Aufgaben mit Leben, Streak und XP. Gestaltet aus Karton und Papier auf cremefarbenem Grund.">
   <meta name="description" content="Übungsrunden zu e-Funktion, Kurvendiskussion, analytischer Geometrie und Stochastik für den Mathe-Vorabi-Kurs.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/lernpfad.css">
   <link rel="stylesheet" href="css/sozial.css">
 </head>
 <body>
@@ -18,16 +18,28 @@
 
   <header class="topbar">
     <div class="container topbar__inner">
-      <a class="wordmark" href="#themen" aria-label="Mathe-Vorabi, zur Themenübersicht">Mathe-Vorabi</a>
+      <a class="wordmark" href="#lernen" aria-label="Mathe-Vorabi, zum Lernpfad">Mathe-Vorabi</a>
       <nav class="nav" aria-label="Hauptnavigation">
-        <a href="#themen" data-nav="themen">Themen</a>
+        <a href="#lernen" data-nav="lernen">Lernen</a>
         <a href="#rangliste" data-nav="rangliste">Rangliste</a>
-        <a href="#nachrichten" data-nav="nachrichten">Nachrichten <span class="badge" id="ungelesen-badge" hidden></span></a>
+        <a href="#nachrichten" data-nav="nachrichten" hidden>Nachrichten <span id="ungelesen-badge" class="badge" hidden></span></a>
       </nav>
-      <p class="streak-chip" id="kopf-streak"></p>
-      <p class="xp-chip" aria-live="polite"><span class="num" id="xp-gesamt">0</span> XP</p>
-      <span id="kopf-profil"></span>
-      <button class="btn btn--quiet" type="button" id="abmelden" hidden>Abmelden</button>
+      <ul class="status" aria-label="Dein Stand">
+        <li class="status__eintrag status--streak" title="Streak: Tage in Folge gelernt">
+          <svg class="status__form" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.6 2.2c.4 3-1.6 4.6-3 6.4C8.2 10.3 7 12 7 14.6 7 18.2 9.4 21 12.3 21c3.1 0 5.7-2.6 5.7-6.2 0-2.5-1.1-4.2-2.2-5.4-.2 1.6-.9 2.6-1.9 3 .5-3.9-.4-7.6-1.3-10.2Z"/></svg>
+          <span class="num" id="streak-tage">0</span><span class="visually-hidden"> Tage Streak</span>
+        </li>
+        <li class="status__eintrag status--xp" title="Erfahrungspunkte">
+          <svg class="status__form" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.7 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.8 3.4 1.5-6.5-5-4.4 6.6-.6Z"/></svg>
+          <span class="num" id="xp-gesamt" aria-live="polite">0</span><span class="visually-hidden"> XP</span>
+        </li>
+        <li class="status__eintrag status--leben" title="Leben: eins weniger pro Fehler, eins zurück alle 30 Minuten">
+          <svg class="status__form" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6s-8.4-4.9-8.4-11a4.7 4.7 0 0 1 8.4-2.9 4.7 4.7 0 0 1 8.4 2.9c0 6.1-8.4 11-8.4 11Z"/></svg>
+          <span class="num" id="leben-anzahl">5</span><span class="visually-hidden"> Leben</span>
+        </li>
+      </ul>
+      <div id="kopf-profil" class="kopf-profil"></div>
+      <button class="btn btn--quiet btn--klein" type="button" id="abmelden" hidden>Abmelden</button>
     </div>
   </header>
 
@@ -46,6 +58,8 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
   <script src="js/config.js" defer></script>
   <script src="js/aufgaben.js" defer></script>
+  <script src="js/lernpfad-daten.js" defer></script>
+  <script src="js/lernpfad.js" defer></script>
   <script src="js/sozial.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>

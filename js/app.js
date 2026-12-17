@@ -204,7 +204,7 @@
         if (!antwort.data.session) throw { message: "Email not confirmed" };
         nutzer = antwort.data.session.user;
         await ladeOnline();
-        location.hash = "#themen";
+        location.hash = "#lernen";
         route();
       } catch (f) {
         meldung.textContent = fehlerText(f);
@@ -603,6 +603,23 @@
     ], "Nicht gefunden");
   }
 
+  // ---------- Schnittstelle für den Lernpfad (js/lernpfad.js) ----------
+  window.MatheApp = {
+    el: el, mathe: mathe, seite: seite, navMarkieren: navMarkieren, fehlerText: fehlerText, zahl: zahl, mischen: mischen,
+    XP: XP, XP_PRO_LEVEL: XP_PRO_LEVEL, level: level,
+    online: online, sb: sb,
+    nutzer: function () { return nutzer; },
+    stand: function () { return stand; },
+    speicherOk: function () { return speicherOk; },
+    // Nach einer Lektion: XP lokal verbuchen (lokaler Modus) oder den Wert vom Server übernehmen.
+    xpVerbuchen: function (thema, richtige, gesamt, xp, serverXp) {
+      if (gesamt > 0) rundeVerbuchen(thema, richtige, gesamt, serverXp != null ? serverXp : stand.xp + xp);
+      else stand.xp = serverXp != null ? serverXp : stand.xp + xp;
+      sichern();
+      xpAktualisieren();
+    }
+  };
+
   // ---------- Router ----------
   function route() {
     const h = location.hash.replace(/^#/, "");
@@ -610,10 +627,12 @@
     if (!window.THEMEN) return ansichtFehler("Die Aufgaben konnten nicht geladen werden. Lade die Seite neu.");
     if (online && !nutzer) return ansichtAnmelden(h === "registrieren" ? "registrieren" : "anmelden");
     if (online && ladeFehler) return ansichtLadefehler();
+    document.body.classList.remove("im-fokus");
     if (window.MatheSozial) {
       window.MatheSozial.angemeldet();
       if (window.MatheSozial.route(h)) return;
     }
+    if (window.Lernpfad && window.Lernpfad.route(h)) return;
     if (h === "" || h === "themen" || h === "anmelden" || h === "registrieren") return ansichtThemen();
     if (h === "rangliste") return ansichtRangliste();
     const m = h.match(/^runde-([a-z]+)$/);
