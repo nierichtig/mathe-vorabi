@@ -217,9 +217,7 @@
     seite([
       el("div", { class: "kopf kopf--schmal" }, [
         el("h1", { text: registrieren ? "Konto anlegen" : "Anmelden" }),
-        el("p", { class: "lead", text: registrieren
-          ? "Das klappt nur mit einer E-Mail, die auf der Kursliste steht."
-          : "Melde dich an, um XP zu sammeln und in der Kurs-Rangliste zu stehen." })
+        registrieren ? el("p", { class: "lead", text: "Nur mit einer E-Mail von der Kursliste." }) : null
       ]),
       el("section", { class: "sheet sheet--schmal", "aria-label": registrieren ? "Konto anlegen" : "Anmelden" }, [
         form,
@@ -281,7 +279,7 @@
     const kopf = el("div", { class: "kopf" }, [
       el("div", null, [
         el("h1", { text: stand.name ? "Hallo " + stand.name + ", was übst du heute?" : "Was übst du heute?" }),
-        el("p", { class: "lead", text: "Eine Runde hat fünf Aufgaben. Richtig gelöst gibt es 10 XP für Ankreuzen und 15 XP für selbst Rechnen." })
+        el("p", { class: "lead", text: "5 Aufgaben pro Runde. 10 XP fürs Ankreuzen, 15 XP fürs Rechnen." })
       ]),
       el("dl", { class: "stand" }, [
         el("div", null, [el("dt", { text: "Level" }), el("dd", { class: "num", text: String(lv) })]),
@@ -326,7 +324,7 @@
         ])]),
         el("tbody", null, zeilen)
       ]),
-      el("p", { class: "sheet__fuss", text: "Die markierte Zeile ist dein schwächstes oder noch offenes Thema." })
+      null
     ]);
 
     const teile = [speicherHinweis(), window.MatheSozial ? window.MatheSozial.streakHinweis() : null, kopf];
@@ -451,7 +449,7 @@
       const richtige = ergebnisse.filter(function (r) { return r.richtig; }).length;
       const xpRunde = ergebnisse.reduce(function (s, r) { return s + r.xp; }, 0);
       const vorher = level(stand.xp);
-      blatt.replaceChildren(el("p", { class: "laden", role: "status", text: "Deine Runde wird gespeichert." }));
+      blatt.replaceChildren(el("p", { class: "laden", role: "status", text: "Speichert …" }));
       speichereRundeMitStreak(thema.id, richtige, ergebnisse.length, xpRunde).then(function () {
         xpAktualisieren();
         zeigeErgebnis(richtige, xpRunde, vorher, level(stand.xp));
@@ -555,8 +553,8 @@
       el("div", { class: "kopf kopf--schmal" }, [
         el("h1", { text: "Rangliste" }),
         el("p", { class: "lead", text: online
-          ? "Alle aus eurem Kurs, sortiert nach XP."
-          : "Lokaler Modus: Hier steht nur dieses Gerät. Mit Supabase siehst du den ganzen Kurs." })
+          ? "Sortiert nach XP."
+          : "Nur dieses Gerät." })
       ]),
       blatt
     ], "Rangliste");
@@ -565,7 +563,7 @@
       blatt.append(stand.xp > 0
         ? ranglistenTabelle([{ name: stand.name || "Du", xp: stand.xp, ich: true, avatarDaten: stand.avatarDaten,
             streak: window.MatheSozial ? window.MatheSozial.streakStand().tage : 0 }])
-        : leererZustand("Noch keine XP. Spiel eine Runde, dann stehst du hier."));
+        : leererZustand("Noch keine XP."));
       return;
     }
 
@@ -587,7 +585,7 @@
         });
         const alleNull = zeilen.every(function (z) { return z.xp === 0; });
         blatt.replaceChildren(alleNull
-          ? leererZustand("Noch hat niemand aus dem Kurs XP. Spiel die erste Runde.")
+          ? leererZustand("Noch hat niemand XP.")
           : ranglistenTabelle(zeilen));
       });
     }
@@ -653,9 +651,6 @@
     route();
   });
 
-  document.getElementById("modus").textContent = online
-    ? "Online-Modus. Dein Fortschritt wird für den ganzen Kurs gespeichert."
-    : "Lokaler Modus. Dein Fortschritt wird nur in diesem Browser gespeichert.";
 
   // Schnittstelle für js/sozial.js (DMs, Profilbilder, Streaks).
   window.MatheKern = {
