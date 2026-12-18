@@ -541,7 +541,10 @@
     const text = z.ich ? z.name + " (du)" : z.name;
     const S = window.MatheSozial;
     if (!S) return text;
-    const inhalt = [S.avatar({ name: z.name, avatarPfad: z.avatarPfad, avatarDaten: z.avatarDaten }, 32), el("span", { text: text })];
+    const Sh = window.MatheShop;
+    const bildchen = S.avatar({ name: z.name, avatarPfad: z.avatarPfad, avatarDaten: z.avatarDaten }, 32);
+    const deko = z.ich && Sh && Sh.konto() ? { ausgeruestet: Sh.konto().ausgeruestet } : z;
+    const inhalt = Sh ? [Sh.rahmen(deko, bildchen), Sh.nameKnoten(deko, text)] : [bildchen, el("span", { text: text })];
     return z.id && !z.ich
       ? el("a", { class: "person-zeile", href: "#person-" + z.id }, inhalt)
       : el("span", { class: "person-zeile" }, inhalt);
@@ -590,7 +593,7 @@
         const S = window.MatheSozial;
         const zeilen = (antwort.data || []).map(function (r) {
           return { id: r.id, name: r.name, xp: r.xp, ich: r.id === nutzer.id, avatarPfad: r.avatar_pfad,
-            streak: S ? S.effektiveStreak(r.streak, r.letzter_lerntag) : 0 };
+            ausgeruestet: r.ausgeruestet, streak: S ? S.effektiveStreak(r.streak, r.letzter_lerntag, r.streak_schutz) : 0 };
         });
         const alleNull = zeilen.every(function (z) { return z.xp === 0; });
         blatt.replaceChildren(alleNull
@@ -643,6 +646,11 @@
       window.MatheDuell.angemeldet();
       if (window.MatheDuell.route(h)) return;
     }
+    if (window.MatheShop) {
+      window.MatheShop.angemeldet();
+      if (window.MatheShop.route(h)) return;
+    }
+    if (window.MatheVideos && window.MatheVideos.route(h)) return;
     if (window.MatheMenue && window.MatheMenue.route(h)) return;
     if (window.MatheFeed && window.MatheFeed.route(h)) return;
     if (window.MatheRechner && window.MatheRechner.route(h)) return;
@@ -664,6 +672,7 @@
     if (window.MatheMenue) window.MatheMenue.abgemeldet();
     if (window.MatheStatistik) window.MatheStatistik.abgemeldet();
     if (window.MatheFeed) window.MatheFeed.abgemeldet();
+    if (window.MatheShop) window.MatheShop.abgemeldet();
     nutzer = null;
     stand = leer();
     xpAktualisieren();

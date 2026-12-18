@@ -46,6 +46,12 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 2. Den kompletten Inhalt von `supabase/06-memes.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
    Danach lassen sich auch die Memes im Feed liken und kommentieren. Es löscht nichts und darf mehrfach laufen.
 
+## 2g. Gedankenstriche, Shop, Sammelkarten und Videos
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/08-gedankenstriche.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Das Skript legt Konto, Shop-Artikel, Sammelkarten, Tausch und die Videoliste an. Alle bekommen 50 Gedankenstriche Startguthaben. Es löscht nichts und darf mehrfach laufen.
+3. Neue Videos oder Artikel: in `js/videos-daten.js` bzw. `js/shop-daten.js` eintragen, `node werkzeuge/shop-sql.js` ausführen, die Zeilen im Skript ersetzen und es erneut ausführen.
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.
