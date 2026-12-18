@@ -661,6 +661,7 @@
     if (window.MatheSozial) window.MatheSozial.abgemeldet();
     if (window.MatheDuell) window.MatheDuell.abgemeldet();
     if (window.MatheMenue) window.MatheMenue.abgemeldet();
+    if (window.MatheFeed) window.MatheFeed.abgemeldet();
     nutzer = null;
     stand = leer();
     xpAktualisieren();

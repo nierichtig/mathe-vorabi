@@ -59,7 +59,7 @@
     if (document.visibilityState === "visible") zeitStart = Date.now();
     else zeitMelden();
   });
-  function imFeed() { return location.hash === "#feed"; }
+  function imFeed() { return /^#feed/.test(location.hash); }
 
   // ---------- Inhalte sammeln ----------
   function mischen(a) { return A().mischen(a); }
@@ -69,16 +69,28 @@
     (L && L.einheiten ? L.einheiten() : []).forEach(function (x) {
       aufgaben[x.einheit.id] = [];
       (x.einheit.lektionen || []).forEach(function (l) {
-        if (l.typ === "input" && l.karten && l.karten.length) slides.push({ art: "slides", abschnitt: x.abschnitt, einheit: x.einheit, lektion: l });
+        if (l.typ === "input" && l.karten && l.karten.length) slides.push({ art: "slides", key: "s:" + l.id, abschnitt: x.abschnitt, einheit: x.einheit, lektion: l });
         (l.aufgaben || []).forEach(function (a, i) {
           if (a.typ !== "mc" && a.typ !== "zahl") return;
-          const eintrag = { art: "aufgabe", abschnitt: x.abschnitt, einheit: x.einheit, lektion: l, aufgabe: a, id: l.id + ":" + i };
+          const eintrag = { art: "aufgabe", key: "a:" + l.id + ":" + i, abschnitt: x.abschnitt, einheit: x.einheit, lektion: l, aufgabe: a, id: l.id + ":" + i };
           aufgaben[x.einheit.id].push(eintrag);
           alleAufgaben.push(eintrag);
         });
       });
     });
     return { slides: slides, aufgaben: aufgaben, alle: alleAufgaben };
+  }
+
+  function interaktivEintrag(typ) {
+    const d = INTERAKTIV[typ];
+    return { art: "interaktiv", key: "i:" + typ, typ: typ, abschnitt: { id: d.abschnitt, titel: d.oben }, titel: d.titel };
+  }
+  // Beitrag zu einem Schlüssel wiederfinden (für die Liste "Gelikt").
+  function nachKey(key) {
+    if (/^i:/.test(key)) return INTERAKTIV[key.slice(2)] ? interaktivEintrag(key.slice(2)) : null;
+    const p = pools();
+    if (/^s:/.test(key)) return p.slides.find(function (x) { return x.key === key; }) || null;
+    return p.alle.find(function (x) { return x.key === key; }) || null;
   }
 
   // Reihenfolge: Slideshow, eine Aufgabe zur selben Einheit, eine beliebige Aufgabe; jede zweite Runde eine interaktive Seite.
@@ -97,7 +109,7 @@
       if (a) benutzt.add(a.id);
       return a;
     }
-    function naechsteInteraktiv() { if (!inter.length) inter = mischen(Object.keys(INTERAKTIV)); return { art: "interaktiv", typ: inter.pop() }; }
+    function naechsteInteraktiv() { if (!inter.length) inter = mischen(Object.keys(INTERAKTIV)); return interaktivEintrag(inter.pop()); }
     return function () {
       const block = [];
       const s = naechsteSlide();
@@ -111,18 +123,6 @@
       runde++;
       return block;
     };
-  }
-
-  // ---------- Karten-Kopf ----------
-  function kopf(abschnittId, oben, titel, rechts) {
-    const el = K().el;
-    return el("header", { class: "feed-karte__kopf" }, [
-      el("div", { class: "feed-karte__marke" }, [
-        el("p", { class: "feed-karte__oben", text: oben }),
-        el("h2", { class: "feed-karte__titel", text: titel })
-      ]),
-      rechts || null
-    ]);
   }
 
   // ---------- Slideshow ----------
@@ -153,14 +153,7 @@
       if (e.key === "ArrowRight") { e.preventDefault(); gehe(index() + 1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); gehe(index() - 1); }
     });
-    return el("article", { class: "feed-karte feed-karte--slides", "data-abschnitt": x.abschnitt.id }, [
-      kopf(x.abschnitt.id, x.einheit.titel, x.lektion.titel, zaehler),
-      el("div", { class: "feed-slides-rahmen" }, [spur, zurueck, weiter]),
-      el("footer", { class: "feed-karte__fuss" }, [
-        punkte,
-        el("a", { class: "btn btn--klein", href: "#lektion-" + x.lektion.id, text: "Lektion öffnen" })
-      ])
-    ]);
+    return { klasse: "slides", inhalt: el("div", { class: "feed-slides-rahmen" }, [spur, zurueck, weiter]), unten: [punkte, zaehler] };
   }
   function pfeil() {
     const s = document.createElementNS(SVG, "svg");
@@ -249,10 +242,7 @@
       verbuchen(x.id, richtig, xpText);
     });
 
-    return el("article", { class: "feed-karte feed-karte--aufgabe", "data-abschnitt": x.abschnitt.id, "data-aufgabe": x.id }, [
-      kopf(x.abschnitt.id, x.einheit.titel, "Kurze Aufgabe", el("span", { class: "feed-chip", text: "+" + XP_FEED + " XP" })),
-      el("div", { class: "feed-karte__inhalt" }, [frage, form])
-    ]);
+    return { klasse: "aufgabe", inhalt: el("div", { class: "feed-aufgabe-rahmen", "data-aufgabe": x.id }, [frage, form]), chip: "+" + XP_FEED + " XP" };
   }
 
   function verbuchen(id, richtig, xpText) {
@@ -489,72 +479,442 @@
     const formel = el("div", { class: "feed-formel", "aria-live": "polite" });
     const werte = el("dl", { class: "feed-werte" });
     const teil = def.bauen(buehne, formel, werte);
-    const karte = el("article", { class: "feed-karte feed-karte--interaktiv", "data-abschnitt": def.abschnitt }, [
-      kopf(def.abschnitt, def.oben, def.titel, el("span", { class: "feed-chip", text: "Interaktiv" })),
-      el("div", { class: "feed-karte__inhalt" }, [
-        el("p", { class: "feed-karte__text", text: def.text }),
-        buehne, formel,
-        el("div", { class: "feed-regler" }, teil.regler.map(function (r) { return r.knoten; })),
-        werte
-      ])
-    ]);
     teil.zeichnen();
-    return karte;
+    return { klasse: "interaktiv", inhalt: el("div", { class: "feed-interaktiv" }, [
+      el("p", { class: "feed-karte__text", text: def.text }),
+      buehne, formel,
+      el("div", { class: "feed-regler" }, teil.regler.map(function (r) { return r.knoten; })),
+      werte
+    ]), chip: "Interaktiv" };
   }
 
-  // ---------- Ansicht ----------
-  function ansicht() {
+  // ---------- Likes und Kommentare ----------
+  const LIKES_KEY = "mathe-vorabi-feed-likes-v1";
+  const KOMM_KEY = "mathe-vorabi-feed-kommentare-v1";
+  let meineLikes = null;      // Map: Beitrag -> Zeitpunkt
+  const zahlen = {};          // Beitrag -> { likes, kommentare }
+  let ohneTabellen = false;   // 05-feed-sozial.sql noch nicht ausgeführt
+
+  function uid() { const n = K().nutzer(); return n && n.id; }
+  function online() { return K().online && !!uid() && !ohneTabellen; }
+  function fehltTabelle(f) { return /feed_likes|feed_kommentare|schema cache|does not exist|relation/i.test((f && f.message) || ""); }
+  function lokaleLikes() { return new Map(Object.entries(lesen(LIKES_KEY) || {})); }
+  function lokaleLikesSichern() { const o = {}; meineLikes.forEach(function (v, k) { o[k] = v; }); schreiben(LIKES_KEY, o); }
+  function lokaleKommentare() { return lesen(KOMM_KEY) || {}; }
+
+  function likesLaden() {
+    if (meineLikes) return Promise.resolve(meineLikes);
+    if (!online()) { meineLikes = lokaleLikes(); return Promise.resolve(meineLikes); }
+    return K().sb.from("feed_likes").select("beitrag, erstellt_am").eq("user_id", uid()).then(function (a) {
+      if (a.error) { if (fehltTabelle(a.error)) ohneTabellen = true; meineLikes = lokaleLikes(); return meineLikes; }
+      meineLikes = new Map((a.data || []).map(function (r) { return [r.beitrag, Date.parse(r.erstellt_am)]; }));
+      return meineLikes;
+    }, function () { meineLikes = lokaleLikes(); return meineLikes; });
+  }
+
+  function zahlenLaden(keys) {
+    keys = keys.filter(function (k, i) { return keys.indexOf(k) === i; });
+    if (!keys.length) return;
+    if (!online()) {
+      const komm = lokaleKommentare();
+      keys.forEach(function (k) { zahlen[k] = { likes: meineLikes && meineLikes.has(k) ? 1 : 0, kommentare: (komm[k] || []).length }; anzeigen(k); });
+      return;
+    }
+    const sb = K().sb;
+    Promise.all([
+      sb.from("feed_likes").select("beitrag").in("beitrag", keys),
+      sb.from("feed_kommentare").select("beitrag").in("beitrag", keys)
+    ]).then(function (r) {
+      if (r[0].error || r[1].error) return;
+      keys.forEach(function (k) { zahlen[k] = { likes: 0, kommentare: 0 }; });
+      r[0].data.forEach(function (z) { zahlen[z.beitrag].likes++; });
+      r[1].data.forEach(function (z) { zahlen[z.beitrag].kommentare++; });
+      keys.forEach(anzeigen);
+    });
+  }
+
+  function kurzZahl(n) { return n >= 1000 ? komma(n / 1000, 1) + "K" : String(n); }
+  function anzeigen(key) {
+    const z = zahlen[key] || { likes: 0, kommentare: 0 };
+    const geliked = !!(meineLikes && meineLikes.has(key));
+    document.querySelectorAll('.feed-karte[data-key="' + key + '"]').forEach(function (k) {
+      const like = k.querySelector(".feed-aktion--like");
+      like.setAttribute("aria-pressed", geliked ? "true" : "false");
+      like.querySelector(".feed-aktion__zahl").textContent = kurzZahl(z.likes);
+      k.querySelector(".feed-aktion--kommentar .feed-aktion__zahl").textContent = kurzZahl(z.kommentare);
+    });
+  }
+
+  function likeUmschalten(key) {
+    if (!meineLikes) return;
+    const an = !meineLikes.has(key);
+    const z = zahlen[key] || (zahlen[key] = { likes: 0, kommentare: 0 });
+    if (an) { meineLikes.set(key, Date.now()); z.likes++; } else { meineLikes.delete(key); z.likes = Math.max(0, z.likes - 1); }
+    anzeigen(key);
+    if (!online()) { lokaleLikesSichern(); return; }
+    const sb = K().sb;
+    const anfrage = an ? sb.from("feed_likes").insert({ beitrag: key }) : sb.from("feed_likes").delete().eq("user_id", uid()).eq("beitrag", key);
+    anfrage.then(function (a) {
+      if (!a.error || (an && /duplicate|23505/.test(a.error.message + a.error.code))) return;
+      // Zurückdrehen, wenn der Server ablehnt.
+      if (an) { meineLikes.delete(key); z.likes = Math.max(0, z.likes - 1); } else { meineLikes.set(key, Date.now()); z.likes++; }
+      anzeigen(key);
+    });
+  }
+
+  function kommentareLaden(key) {
+    if (!online()) {
+      const s = K().stand();
+      return Promise.resolve((lokaleKommentare()[key] || []).map(function (c) { return { id: c.id, ich: true, name: s.name || "Du", text: c.text, zeit: c.zeit }; }));
+    }
+    return K().sb.from("feed_kommentare").select("id, user_id, text, erstellt_am, profile(name, avatar_pfad)").eq("beitrag", key).order("erstellt_am").then(function (a) {
+      if (a.error) throw a.error;
+      return (a.data || []).map(function (r) {
+        return { id: r.id, ich: r.user_id === uid(), personId: r.user_id, name: r.profile ? r.profile.name : "?", avatarPfad: r.profile ? r.profile.avatar_pfad : null, text: r.text, zeit: Date.parse(r.erstellt_am) };
+      });
+    });
+  }
+  function kommentarSenden(key, text) {
+    if (!online()) {
+      const alle = lokaleKommentare();
+      (alle[key] = alle[key] || []).push({ id: Date.now(), text: text, zeit: Date.now() });
+      schreiben(KOMM_KEY, alle);
+      return Promise.resolve();
+    }
+    return K().sb.from("feed_kommentare").insert({ beitrag: key, text: text }).then(function (a) { if (a.error) throw a.error; });
+  }
+  function kommentarLoeschen(key, id) {
+    if (!online()) {
+      const alle = lokaleKommentare();
+      alle[key] = (alle[key] || []).filter(function (c) { return c.id !== id; });
+      schreiben(KOMM_KEY, alle);
+      return Promise.resolve();
+    }
+    return K().sb.from("feed_kommentare").delete().eq("id", id).then(function (a) { if (a.error) throw a.error; });
+  }
+
+  function wannText(t) {
+    const s = Math.max(0, (Date.now() - t) / 1000);
+    if (s < 60) return "gerade eben";
+    if (s < 3600) return "vor " + Math.floor(s / 60) + " min";
+    if (s < 86400) return "vor " + Math.floor(s / 3600) + " h";
+    const d = Math.floor(s / 86400);
+    return d === 1 ? "vor 1 Tag" : "vor " + d + " Tagen";
+  }
+
+  // ---------- Kommentar-Blatt (von unten) ----------
+  let offenesBlatt = null;
+  function kommentarBlatt(x, ausloeser) {
+    const k = K(), el = k.el, S = window.MatheSozial;
+    if (offenesBlatt) offenesBlatt.schliessen();
+    const titel = el("h2", { id: "kommentare-titel", class: "feed-blatt__titel", text: "Kommentare" });
+    const liste = el("ol", { class: "feed-kommentare", "aria-live": "polite" }, [el("li", { class: "laden", text: "Wird geladen." })]);
+    const eingabe = el("input", { type: "text", maxlength: "500", autocomplete: "off", placeholder: "Kommentar schreiben", "aria-label": "Kommentar schreiben" });
+    const senden = el("button", { class: "btn btn--primary btn--klein", type: "submit", text: "Senden" });
+    const meldung = el("p", { class: "feld__hilfe", "aria-live": "polite" });
+    const form = el("form", { class: "feed-blatt__form" }, [eingabe, senden]);
+    const zu = el("button", { class: "feed-blatt__zu", type: "button", "aria-label": "Kommentare schließen" }, [symbolPfad("M6.3 4.2L12 9.9l5.7-5.7 2.1 2.1-5.7 5.7 5.7 5.7-2.1 2.1-5.7-5.7-5.7 5.7-2.1-2.1 5.7-5.7-5.7-5.7Z")]);
+    const blatt = el("section", { class: "feed-blatt", role: "dialog", "aria-modal": "true", "aria-labelledby": "kommentare-titel" }, [
+      el("header", { class: "feed-blatt__kopf" }, [titel, zu]), liste, el("div", { class: "feed-blatt__fuss" }, [meldung, form])
+    ]);
+    const huelle = el("div", { class: "feed-blatt-huelle" }, [blatt]);
+
+    function zeichnen(eintraege) {
+      titel.textContent = eintraege.length === 1 ? "1 Kommentar" : eintraege.length + " Kommentare";
+      const z = zahlen[x.key] || (zahlen[x.key] = { likes: 0, kommentare: 0 });
+      z.kommentare = eintraege.length; anzeigen(x.key);
+      if (!eintraege.length) { liste.replaceChildren(el("li", { class: "feed-kommentare__leer", text: "Noch keine Kommentare. Schreib den ersten." })); return; }
+      liste.replaceChildren.apply(liste, eintraege.map(function (c) {
+        const name = el("span", { class: "feed-kommentar__name", text: c.ich ? c.name + " (du)" : c.name });
+        return el("li", { class: "feed-kommentar" }, [
+          S ? S.avatar({ name: c.name, avatarPfad: c.avatarPfad }, 32) : null,
+          el("div", { class: "feed-kommentar__inhalt" }, [
+            el("p", { class: "feed-kommentar__kopf" }, [name, el("span", { class: "feed-kommentar__zeit", text: wannText(c.zeit) })]),
+            el("p", { class: "feed-kommentar__text", text: c.text })
+          ]),
+          c.ich ? el("button", { class: "feed-kommentar__weg", type: "button", "aria-label": "Kommentar löschen", onclick: function () {
+            kommentarLoeschen(x.key, c.id).then(laden, function (f) { meldung.textContent = k.fehlerText(f); });
+          } }, [symbolPfad("M9 3h6l1 2h4v2H4V5h4Zm-3 6h12l-1 12H7Z")]) : null
+        ]);
+      }));
+      liste.scrollTop = liste.scrollHeight;
+    }
+    function laden() {
+      return kommentareLaden(x.key).then(zeichnen, function (f) {
+        liste.replaceChildren(el("li", { class: "hinweis hinweis--fehler", text: fehltTabelle(f) ? "Die Datenbank ist noch nicht auf dem neuesten Stand. Tristan muss supabase/05-feed-sozial.sql in Supabase ausführen." : k.fehlerText(f) }));
+      });
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const t = eingabe.value.trim();
+      if (!t) return;
+      senden.disabled = true; meldung.textContent = "";
+      kommentarSenden(x.key, t).then(function () { eingabe.value = ""; return laden(); }, function (f) {
+        meldung.textContent = /Zu viele Kommentare/.test((f && f.message) || "") ? "Du hast gerade sehr viele Kommentare geschrieben. Warte eine Minute." : k.fehlerText(f);
+      }).then(function () { senden.disabled = false; });
+    });
+    function schliessen() {
+      huelle.remove();
+      document.removeEventListener("keydown", taste, true);
+      offenesBlatt = null;
+      if (ausloeser && ausloeser.isConnected) ausloeser.focus({ preventScroll: true });
+    }
+    function taste(e) { if (e.key === "Escape") { e.preventDefault(); schliessen(); } }
+    huelle.addEventListener("click", function (e) { if (e.target === huelle) schliessen(); });
+    zu.addEventListener("click", schliessen);
+    document.addEventListener("keydown", taste, true);
+    document.body.append(huelle);
+    offenesBlatt = { schliessen: schliessen };
+    eingabe.focus({ preventScroll: true });
+    laden();
+  }
+
+  function symbolPfad(d) {
+    const s = document.createElementNS(SVG, "svg");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+    const p = document.createElementNS(SVG, "path"); p.setAttribute("d", d); s.append(p);
+    return s;
+  }
+  const HERZ = "M12 20.6s-8.4-4.9-8.4-11a4.7 4.7 0 0 1 8.4-2.9 4.7 4.7 0 0 1 8.4 2.9c0 6.1-8.4 11-8.4 11Z";
+  const BLASE = "M12 3.5c5 0 9 3.3 9 7.6s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L4.5 20.5l1.4-4c-1.8-1.4-2.9-3.3-2.9-5.4 0-4.3 4-7.6 9-7.6Z";
+  const BUCH = "M4 5.5c2.6-.9 5.2-.6 7.6 1v12.4c-2.4-1.4-5-1.7-7.6-.9Zm16 0c-2.6-.9-5.2-.6-7.6 1v12.4c2.4-1.4 5-1.7 7.6-.9Z";
+
+  // ---------- Karte im Vollbild ----------
+  function karte(x) {
+    const el = K().el;
+    const teil = x.art === "slides" ? slideshow(x) : x.art === "aufgabe" ? aufgabe(x) : interaktiv(x);
+    const oben = x.art === "interaktiv" ? x.abschnitt.titel : x.einheit.titel;
+    const titel = x.art === "slides" ? x.lektion.titel : x.art === "aufgabe" ? "Kurze Aufgabe" : x.titel;
+    const like = el("button", { class: "feed-aktion feed-aktion--like", type: "button", "aria-pressed": "false", "aria-label": "Gefällt mir", onclick: function () {
+      likeUmschalten(x.key);
+      if (like.getAttribute("aria-pressed") === "true") { like.classList.remove("ist-neu"); void like.offsetWidth; like.classList.add("ist-neu"); }
+    } }, [el("span", { class: "feed-aktion__knopf" }, [symbolPfad(HERZ)]), el("span", { class: "feed-aktion__zahl num", text: "0" })]);
+    const komm = el("button", { class: "feed-aktion feed-aktion--kommentar", type: "button", "aria-label": "Kommentare", onclick: function () { kommentarBlatt(x, komm); } },
+      [el("span", { class: "feed-aktion__knopf" }, [symbolPfad(BLASE)]), el("span", { class: "feed-aktion__zahl num", text: "0" })]);
+    const lektion = x.lektion ? el("a", { class: "feed-aktion feed-aktion--lektion", href: "#lektion-" + x.lektion.id, "aria-label": "Lektion öffnen" },
+      [el("span", { class: "feed-aktion__knopf" }, [symbolPfad(BUCH)]), el("span", { class: "feed-aktion__zahl", text: "Lektion" })]) : null;
+
+    return el("article", { class: "feed-karte feed-karte--" + teil.klasse, "data-abschnitt": x.abschnitt.id, "data-key": x.key, "aria-label": titel }, [
+      el("div", { class: "feed-karte__buehne" }, [teil.inhalt]),
+      el("div", { class: "feed-karte__unten" }, [
+        el("div", { class: "feed-karte__text" }, [
+          el("p", { class: "feed-karte__oben" }, [el("span", { class: "feed-karte__marke", text: x.abschnitt.titel }), x.art === "interaktiv" ? null : " · " + oben]),
+          el("h2", { class: "feed-karte__titel", text: titel }),
+          teil.unten ? el("div", { class: "feed-karte__extra" }, teil.unten) : teil.chip ? el("span", { class: "feed-chip", text: teil.chip }) : null
+        ])
+      ]),
+      el("div", { class: "feed-aktionen" }, [like, komm, lektion])
+    ]);
+  }
+
+  // ---------- Blättern: Wischen, Pfeiltasten, Mausrad ----------
+  // Wie weit man wischen muss (Pixel). Höher = unempfindlicher.
+  const WISCH_SCHWELLE = 80;
+  const WISCH_SCHNELL = 0.6; // px pro ms: ein schneller kurzer Wisch reicht auch
+  let blaettern = null; // aktueller Blätterer der offenen Ansicht
+
+  function kannScrollen(ziel, wurzel, richtung) {
+    for (let n = ziel; n && n !== wurzel; n = n.parentElement) {
+      if (n.scrollHeight > n.clientHeight + 1) {
+        const st = getComputedStyle(n).overflowY;
+        if (st === "auto" || st === "scroll") {
+          if (richtung > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1) return true;
+          if (richtung < 0 && n.scrollTop > 0) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function blaetterer(fenster, spur, beiWechsel) {
+    let index = 0;
+    function plaetze() { return spur.children; }
+    function setzen(sofort) {
+      spur.classList.toggle("ohne-uebergang", !!sofort);
+      spur.style.transform = "translate3d(0," + (-index * fenster.clientHeight) + "px,0)";
+      Array.prototype.forEach.call(plaetze(), function (p, i) {
+        const aktiv = i === index;
+        p.classList.toggle("ist-aktiv", aktiv);
+        if (aktiv) p.removeAttribute("inert"); else p.setAttribute("inert", "");
+      });
+    }
+    function gehe(i) {
+      const n = plaetze().length;
+      const neu = Math.max(0, Math.min(n - 1, i));
+      const wechsel = neu !== index;
+      index = neu;
+      setzen(false);
+      if (wechsel) beiWechsel(index);
+      return wechsel;
+    }
+
+    // Touch
+    let start = null;
+    fenster.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1 || offenesBlatt) { start = null; return; }
+      const t = e.touches[0];
+      start = { x: t.clientX, y: t.clientY, zeit: Date.now(), achse: null, ziel: e.target, dy: 0 };
+      if (e.target.closest('input[type="range"]')) start = null;
+    }, { passive: true });
+    fenster.addEventListener("touchmove", function (e) {
+      if (!start) return;
+      const t = e.touches[0];
+      const dx = t.clientX - start.x, dy = t.clientY - start.y;
+      if (!start.achse) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        start.achse = Math.abs(dx) > Math.abs(dy) ? "x" : (kannScrollen(start.ziel, fenster, -dy) ? "innen" : "y");
+      }
+      if (start.achse !== "y") return;
+      e.preventDefault();
+      start.dy = dy;
+      const n = plaetze().length;
+      const bremse = (index === 0 && dy > 0) || (index === n - 1 && dy < 0) ? 0.25 : 0.6;
+      spur.classList.add("ohne-uebergang");
+      spur.style.transform = "translate3d(0," + (-index * fenster.clientHeight + dy * bremse) + "px,0)";
+    }, { passive: false });
+    fenster.addEventListener("touchend", function () {
+      if (!start) return;
+      const s = start; start = null;
+      if (s.achse !== "y") return;
+      const tempo = Math.abs(s.dy) / Math.max(1, Date.now() - s.zeit);
+      if (Math.abs(s.dy) > WISCH_SCHWELLE || (Math.abs(s.dy) > 30 && tempo > WISCH_SCHNELL)) gehe(index + (s.dy < 0 ? 1 : -1));
+      else setzen(false);
+    });
+    fenster.addEventListener("touchcancel", function () { start = null; setzen(false); });
+
+    // Mausrad / Touchpad: eine Karte pro Geste
+    let rad = 0, radSperre = 0;
+    fenster.addEventListener("wheel", function (e) {
+      if (offenesBlatt) return;
+      if (kannScrollen(e.target, fenster, e.deltaY)) return;
+      e.preventDefault();
+      if (Date.now() < radSperre) return;
+      rad += e.deltaY;
+      if (Math.abs(rad) > 60) { gehe(index + (rad > 0 ? 1 : -1)); rad = 0; radSperre = Date.now() + 650; }
+    }, { passive: false });
+
+    window.addEventListener("resize", function () { setzen(true); });
+    setzen(true);
+    return { gehe: gehe, index: function () { return index; }, neu: function () { setzen(true); } };
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (!blaettern || !imFeed() || offenesBlatt || e.altKey || e.ctrlKey || e.metaKey) return;
+    const z = e.target;
+    const tippt = z && (z.tagName === "TEXTAREA" || (z.tagName === "INPUT" && z.type !== "range" && z.type !== "radio"));
+    if (tippt) return;
+    if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); blaettern.gehe(blaettern.index() + 1); }
+    else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); blaettern.gehe(blaettern.index() - 1); }
+  });
+
+  // ---------- Ansicht: Feed ----------
+  function tabs(aktiv) {
+    const el = K().el;
+    return el("nav", { class: "feed-tabs", "aria-label": "Feed" }, [
+      el("a", { href: "#feed", "aria-current": aktiv === "alle" ? "page" : null, text: "Für dich", onclick: function () { if (location.hash === "#feed") ansicht(); } }),
+      el("a", { href: "#feed-likes", "aria-current": aktiv === "likes" ? "page" : null, text: "Gelikt", onclick: function () { if (location.hash === "#feed-likes") ansichtLikes(); } })
+    ]);
+  }
+
+  function pfeilKnopf(richtung, beiKlick) {
+    const el = K().el;
+    const b = el("button", { class: "feed-navi__knopf feed-navi__knopf--" + richtung, type: "button", "aria-label": richtung === "hoch" ? "Vorheriger Beitrag" : "Nächster Beitrag", onclick: beiKlick }, [pfeil()]);
+    return b;
+  }
+
+  // eintraege: feste Liste (Gelikt) oder null für den endlosen Feed.
+  function ansicht(eintraege, start) {
     const k = K(), el = k.el;
     k.navMarkieren("feed");
     document.body.classList.add("im-feed");
-    const naechster = quelle();
-    const liste = el("div", { class: "feed", tabindex: "-1" });
-    let beobachter = null;
+    if (offenesBlatt) offenesBlatt.schliessen();
+    const endlos = !eintraege;
+    const naechster = endlos ? quelle() : null;
+    const spur = el("div", { class: "feed-spur" });
+    const fenster = el("div", { class: "feed" }, [spur]);
+    const hoch = pfeilKnopf("hoch", function () { blaettern.gehe(blaettern.index() - 1); });
+    const runter = pfeilKnopf("runter", function () { blaettern.gehe(blaettern.index() + 1); });
+    const navi = el("div", { class: "feed-navi" }, [hoch, runter]);
 
-    function anhaengen() {
+    function anhaengen(liste) {
+      const keys = [];
+      liste.forEach(function (x) {
+        let kk;
+        try { kk = karte(x); } catch (e) { return; }
+        spur.append(el("div", { class: "feed-platz" }, [kk]));
+        keys.push(x.key);
+      });
+      likesLaden().then(function () { zahlenLaden(keys); });
+    }
+    function nachladen() {
       const neu = [];
       while (neu.length < PAKET) {
         const block = naechster();
         if (!block.length) break;
         block.forEach(function (x) { neu.push(x); });
       }
-      neu.forEach(function (x) {
-        let karte;
-        try {
-          karte = x.art === "slides" ? slideshow(x) : x.art === "aufgabe" ? aufgabe(x) : interaktiv(x);
-        } catch (e) { return; }
-        liste.append(el("div", { class: "feed-platz" }, [karte]));
-      });
-      const plaetze = liste.querySelectorAll(".feed-platz");
-      const marke = plaetze[Math.max(0, plaetze.length - 3)];
-      if (beobachter && marke) { beobachter.disconnect(); beobachter.observe(marke); }
+      anhaengen(neu);
+    }
+    function knoepfe(i) {
+      hoch.disabled = i === 0;
+      runter.disabled = !endlos && i >= spur.children.length - 1;
     }
 
-    if ("IntersectionObserver" in window) {
-      beobachter = new IntersectionObserver(function (eintraege) {
-        if (eintraege.some(function (e) { return e.isIntersecting; })) anhaengen();
-      }, { root: liste, rootMargin: "0px 0px 200% 0px" });
-    }
-
-    k.seite([el("h1", { class: "visually-hidden", text: "Feed" }), liste], "Feed");
-    anhaengen();
-    if (!beobachter) liste.addEventListener("scroll", function () {
-      if (liste.scrollTop + liste.clientHeight * 3 > liste.scrollHeight) anhaengen();
-    }, { passive: true });
+    k.seite([el("h1", { class: "visually-hidden", text: "Feed" }), el("div", { class: "feed-seite" }, [tabs(endlos ? "alle" : "likes"), fenster, navi])], "Feed");
+    if (endlos) nachladen(); else anhaengen(eintraege);
+    blaettern = blaetterer(fenster, spur, function (i) {
+      if (endlos && i >= spur.children.length - 3) { nachladen(); blaettern.neu(); }
+      knoepfe(i);
+    });
+    if (start) blaettern.gehe(start);
+    knoepfe(blaettern.index());
     zeitLaeuft();
+  }
+
+  // ---------- Ansicht: Gelikt ----------
+  function ansichtLikes() {
+    const k = K(), el = k.el;
+    k.navMarkieren("feed");
+    document.body.classList.add("im-feed");
+    blaettern = null;
+    const raster = el("div", { class: "feed-likes", "aria-live": "polite" }, [el("p", { class: "laden", text: "Wird geladen." })]);
+    k.seite([el("h1", { class: "visually-hidden", text: "Gelikt" }), el("div", { class: "feed-seite feed-seite--likes" }, [tabs("likes"), raster])], "Gelikt");
+    likesLaden().then(function (likes) {
+      if (location.hash !== "#feed-likes") return;
+      const liste = Array.from(likes.entries()).sort(function (a, b) { return b[1] - a[1]; })
+        .map(function (e) { return nachKey(e[0]); }).filter(Boolean);
+      if (!liste.length) {
+        raster.replaceChildren(el("div", { class: "leer feed-likes__leer" }, [
+          el("p", { text: "Noch nichts gelikt. Tipp im Feed auf das Herz, dann landet der Beitrag hier." }),
+          el("a", { class: "btn btn--primary", href: "#feed", text: "Zum Feed" })
+        ]));
+        return;
+      }
+      raster.replaceChildren(el("ul", { class: "feed-likes__liste" }, liste.map(function (x, i) {
+        const art = x.art === "slides" ? "Slideshow" : x.art === "aufgabe" ? "Aufgabe" : "Interaktiv";
+        const titel = x.art === "slides" ? x.lektion.titel : x.art === "aufgabe" ? A().mathe(x.aufgabe.frage, "span") : x.titel;
+        return el("li", null, [el("button", { class: "feed-kachel", type: "button", "data-abschnitt": x.abschnitt.id, onclick: function () { ansicht(liste, i); } }, [
+          el("span", { class: "feed-kachel__art", text: art }),
+          el("span", { class: "feed-kachel__titel" }, [titel]),
+          el("span", { class: "feed-kachel__einheit", text: x.einheit ? x.einheit.titel : x.abschnitt.titel })
+        ])]);
+      })));
+    });
   }
 
   // Feed verlassen: Klasse weg, Zeit melden.
   window.addEventListener("hashchange", function () {
-    if (!imFeed()) { document.body.classList.remove("im-feed"); zeitStopp(); }
+    if (!imFeed()) { document.body.classList.remove("im-feed"); blaettern = null; if (offenesBlatt) offenesBlatt.schliessen(); zeitStopp(); }
   });
   window.addEventListener("pagehide", zeitMelden);
 
   window.MatheFeed = {
     route: function (h) {
       if (h === "feed") { ansicht(); return true; }
+      if (h === "feed-likes") { ansichtLikes(); return true; }
       return false;
     },
-    heuteSekunden: heuteSekunden
+    heuteSekunden: heuteSekunden,
+    abgemeldet: function () { meineLikes = null; ohneTabellen = false; }
   };
 })();
