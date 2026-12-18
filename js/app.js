@@ -645,6 +645,7 @@
     }
     if (window.MatheMenue && window.MatheMenue.route(h)) return;
     if (window.MatheFeed && window.MatheFeed.route(h)) return;
+    if (window.MatheRechner && window.MatheRechner.route(h)) return;
     if (window.Lernpfad && window.Lernpfad.route(h)) return;
     if (h === "" || h === "themen" || h === "anmelden" || h === "registrieren") return ansichtThemen();
     if (h === "rangliste") return ansichtRangliste();
