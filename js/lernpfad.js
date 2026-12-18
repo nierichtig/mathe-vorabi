@@ -253,6 +253,15 @@
     }
   }
 
+  function videoForm() {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "form"); s.setAttribute("aria-hidden", "true");
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", "M5 4h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm5 4.5v7l6-3.5Z");
+    s.append(p);
+    return s;
+  }
+
   function einheitBlock(a, e, nr, naechste) {
     const el = A().el;
     const st = status(e);
@@ -263,9 +272,15 @@
         el("h3", { class: "einheit__titel", text: e.titel }),
         e.ziel ? el("p", { class: "einheit__ziel", text: e.ziel }) : null
       ]),
-      el("a", { class: "einheit__merk", href: "#merkteil-" + e.id, "aria-label": "Merkteil zur Einheit " + e.titel + (e.quelle ? ", " + e.quelle : "") }, [
-        form("input", "form"),
-        el("span", { text: "Merkteil" })
+      el("div", { class: "einheit__links" }, [
+        el("a", { class: "einheit__merk", href: "#merkteil-" + e.id, "aria-label": "Merkteil zur Einheit " + e.titel + (e.quelle ? ", " + e.quelle : "") }, [
+          form("input", "form"),
+          el("span", { text: "Merkteil" })
+        ]),
+        (window.VIDEOS || {})[e.id] ? el("a", { class: "einheit__merk", href: "#videos-" + e.id, "aria-label": "Videos zur Einheit " + e.titel }, [
+          videoForm(),
+          el("span", { text: "Videos" })
+        ]) : null
       ])
     ]);
 
@@ -497,6 +512,15 @@
       fussSetzen([el("div", { class: "lektion__fuss-innen" }, [el("span"), knopf])]);
     }
 
+    function ersterSatz(t) {
+      let inMathe = false;
+      for (let i = 0; i < t.length; i++) {
+        if (t[i] === "$") inMathe = !inMathe;
+        else if (!inMathe && (t[i] === "." || t[i] === ":") && (i === t.length - 1 || t[i + 1] === " ")) return t.slice(0, i + 1);
+      }
+      return t;
+    }
+
     function zeigeAufgabe(a) {
       const nr = ergebnisse.length + 1;
       let lesen;
@@ -538,7 +562,12 @@
       const pruefen = el("button", { class: "btn btn--primary", type: "submit", text: "Prüfen" });
       pruefen.setAttribute("form", "aufgabe-form");
       form_.id = "aufgabe-form";
-      fussSetzen([el("div", { class: "lektion__fuss-innen" }, [el("span"), pruefen])]);
+      // Tipp für Gedankenstriche (js/shop.js): erster Satz des Lösungswegs.
+      const tipp = window.MatheShop && a.weg ? window.MatheShop.tippKnopf(function (fehler) {
+        if (fehler) { hilfe.textContent = fehler; hilfe.classList.add("ist-fehler"); return; }
+        kopf[1].after(el("div", { class: "lektion__tipp", role: "status" }, [el("strong", { text: "Tipp: " }), M.mathe(ersterSatz(a.weg))]));
+      }) : el("span");
+      fussSetzen([el("div", { class: "lektion__fuss-innen" }, [tipp, pruefen])]);
 
       form_.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -556,6 +585,7 @@
         ergebnisse.push({ richtig: richtig, xp: xp });
         form_.querySelectorAll("input, .vorzeichen").forEach(function (i) { i.disabled = true; });
         pruefen.disabled = true;
+        if (tipp.disabled === false) tipp.disabled = true;
         if (a.typ === "mc") {
           form_.querySelectorAll(".kachel").forEach(function (k) {
             const v = Number(k.querySelector("input").value);
@@ -700,7 +730,8 @@
           el("div", { class: "aktionen" }, [
             ersteErklaerung ? el("a", { class: "btn btn--primary", href: ersteErklaerung, text: "Erklärung wiederholen" }) : null,
             el("a", { class: "btn", href: "#lernen", text: "Zum Lernpfad" })
-          ])
+          ]),
+          window.MatheShop ? window.MatheShop.lebenKnopf(function () { A().route(); }) : null
         ])
       ])
     ], "Keine Leben mehr");
@@ -724,6 +755,7 @@
     },
     status: status,
     leben: leben,
+    lebenAuffuellen: function () { schreiben(LEBEN_KEY, { anzahl: LEBEN_MAX, seit: Date.now() }); kopfAktualisieren(); },
     kopfAktualisieren: kopfAktualisieren,
     // Für Hauptmenü und Feed (js/menue.js, js/feed.js)
     einheiten: einheiten,

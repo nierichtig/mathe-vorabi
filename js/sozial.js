@@ -19,15 +19,15 @@
 
   // ---------- Streak ----------
   // Eine Serie zählt, solange am heutigen oder gestrigen Tag gelernt wurde.
-  function effektiveStreak(streak, letzterTag) {
+  // Mit Streak-Schutz (supabase/08-gedankenstriche.sql) überbrückt jeder Schutz einen verpassten Tag.
+  function effektiveStreak(streak, letzterTag, schutz) {
     if (!streak || !letzterTag) return 0;
-    const h = heute();
-    return letzterTag === h || letzterTag === tagPlus(h, -1) ? streak : 0;
+    return letzterTag >= tagPlus(heute(), -1 - Math.max(0, Math.min(2, schutz || 0))) ? streak : 0;
   }
 
   function streakStand() {
     const s = K() ? K().stand() : {};
-    return { tage: effektiveStreak(s.streak, s.letzterTag), heuteErledigt: s.letzterTag === heute(), laengste: s.laengsteStreak || 0 };
+    return { tage: effektiveStreak(s.streak, s.letzterTag, s.streakSchutz), heuteErledigt: s.letzterTag === heute(), laengste: s.laengsteStreak || 0 };
   }
 
   function statusMelden() {
@@ -154,7 +154,7 @@
   }
 
   function personAusZeile(r) {
-    return { id: r.id, name: r.name, xp: r.xp, avatarPfad: r.avatar_pfad, streak: effektiveStreak(r.streak, r.letzter_lerntag), laengste: r.laengste_streak || 0 };
+    return { id: r.id, name: r.name, xp: r.xp, avatarPfad: r.avatar_pfad, ausgeruestet: r.ausgeruestet, streak: effektiveStreak(r.streak, r.letzter_lerntag, r.streak_schutz), laengste: r.laengste_streak || 0 };
   }
 
   function personenLaden(neu) {
@@ -817,7 +817,9 @@
 
     const bildHuelle = el("div", { class: "profil__bild" });
     function bildZeichnen() {
-      bildHuelle.replaceChildren(avatar({ name: s.name || "Du", avatarPfad: s.avatarPfad, avatarDaten: s.avatarDaten }, 112));
+      const bildchen = avatar({ name: s.name || "Du", avatarPfad: s.avatarPfad, avatarDaten: s.avatarDaten }, 112);
+      const Sh = window.MatheShop, ko = Sh && Sh.konto();
+      bildHuelle.replaceChildren(ko ? Sh.rahmen({ ausgeruestet: ko.ausgeruestet }, bildchen) : bildchen);
       entfernen.hidden = !(s.avatarPfad || s.avatarDaten);
       kopfProfil();
     }
@@ -892,7 +894,8 @@
         ]),
         tageHuelle,
         el("p", { class: "sheet__fuss", text: "Jeder Tag mit mindestens einer gespeicherten Runde zählt. Der Tag endet um Mitternacht deutscher Zeit." })
-      ])
+      ]),
+      window.MatheShop ? window.MatheShop.profilSektion(k.online ? k.nutzer().id : null, null, true) : null
     ], "Profil");
     bildZeichnen();
 
@@ -932,6 +935,13 @@
         el("div", { class: "aktionen" }, [el("a", { class: "btn btn--primary", href: "#chat-" + x.id, text: "Nachricht schreiben" }),
           window.MatheDuell ? el("a", { class: "btn", href: "#duell-neu-" + x.id, text: "Zum Duell herausfordern" }) : null])
       );
+      const Sh = window.MatheShop;
+      if (Sh) {
+        const bild = blatt.querySelector(".profil__bild");
+        if (bild) bild.replaceChildren(Sh.rahmen(x, avatar(x, 112)));
+        titel.replaceChildren(Sh.nameKnoten(x, x.name));
+        if (!blatt.nextElementSibling || !blatt.nextElementSibling.classList.contains("profil-sammlung")) blatt.after(Sh.profilSektion(x.id, x, false));
+      }
     }).catch(function (f) { blatt.replaceChildren(fehlerBlock(f, function () { ansichtPerson(id); })); });
   }
 

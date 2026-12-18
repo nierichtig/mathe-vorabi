@@ -59,7 +59,7 @@
       const S = window.MatheSozial;
       const daten = {
         tage: letzteSiebenTage(nachTag), xp: d.xp || 0,
-        streak: S && S.effektiveStreak ? S.effektiveStreak(d.streak, d.letzter_lerntag) : d.streak || 0,
+        streak: S && S.effektiveStreak ? S.effektiveStreak(d.streak, d.letzter_lerntag, d.streak_schutz) : d.streak || 0,
         erstellt_am: d.erstellt_am, liga: d.liga || 0, liga_wochen: d.liga_wochen || 1, top3: d.top3 || 0
       };
       cache = { zeit: Date.now(), daten: daten };

@@ -10,7 +10,8 @@
   // ---------- Leiste: welcher Tab zu welcher Seite gehört ----------
   const TAB_VON = {
     start: "start", lernen: "lernen", feed: "feed", duelle: "duelle",
-    statistik: "start", rangliste: "mehr", liga: "mehr", boss: "mehr", nachrichten: "mehr", profil: "mehr", themen: "mehr", mehr: "mehr", rechner: "mehr"
+    statistik: "start", rangliste: "mehr", liga: "mehr", boss: "mehr", nachrichten: "mehr", profil: "mehr", themen: "mehr", mehr: "mehr", rechner: "mehr",
+    shop: "mehr", sammlung: "mehr", tausch: "mehr", videos: "lernen"
   };
   function tabMarkieren(name) {
     const tab = TAB_VON[name] || "";
@@ -231,6 +232,12 @@
   }
 
   // Große Karte wie im Hauptmenü: Bild links, Text rechts.
+  function shopBild() {
+    return window.MatheShop ? window.MatheShop.strich("symbol") : null;
+  }
+  function kartenBild() {
+    return svg("svg", { viewBox: "0 0 24 24", class: "symbol", "aria-hidden": "true" }, [svg("path", { d: "M8 2h9a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm4.5 4.5-1.1 2.3-2.5.3 1.9 1.7-.5 2.5 2.2-1.2 2.2 1.2-.5-2.5 1.9-1.7-2.5-.3ZM4 6v13a3 3 0 0 0 3 3h9v-1.5H7A1.5 1.5 0 0 1 5.5 19V6Z" })]);
+  }
   function menueKarte(o) {
     const el = K().el;
     const bild = o.bild || el("span", { class: "menue-karte__symbol" }, [symbol(o.symbol)]);
@@ -359,6 +366,8 @@
     const ungelesen = document.getElementById("ungelesen-badge");
     const n = ungelesen && !ungelesen.hidden ? Number(ungelesen.textContent) || 0 : 0;
     const eintraege = [
+      { href: "#shop", bild: shopBild(), titel: "Shop", unter: (function () { const ko = window.MatheShop && window.MatheShop.konto(); return ko ? k.zahl(ko.gs) + " Gedankenstriche" : "Fraktale, Titel, Designs"; })() },
+      { href: "#sammlung", bild: kartenBild(), titel: "Sammelkarten", unter: (function () { const ko = window.MatheShop && window.MatheShop.konto(); return ko && ko.tauschOffen ? (ko.tauschOffen === 1 ? "1 offenes Tauschangebot" : ko.tauschOffen + " offene Tauschangebote") : "Formeln, Sätze, Mathematiker"; })() },
       { href: "#rechner", symbol: "rechner", titel: "Taschenrechner", unter: "TI-Nspire-Befehle üben" },
       { href: "#rangliste", symbol: "rangliste", titel: "Rangliste", unter: "XP und Elo im ganzen Kurs" },
       { href: "#liga", symbol: "liga", titel: "Liga", unter: "Wochen-XP, Auf- und Abstieg" },
