@@ -10,7 +10,7 @@
   // ---------- Leiste: welcher Tab zu welcher Seite gehört ----------
   const TAB_VON = {
     start: "start", lernen: "lernen", feed: "feed", duelle: "duelle",
-    rangliste: "mehr", liga: "mehr", boss: "mehr", nachrichten: "mehr", profil: "mehr", themen: "mehr", mehr: "mehr", rechner: "mehr"
+    statistik: "start", rangliste: "mehr", liga: "mehr", boss: "mehr", nachrichten: "mehr", profil: "mehr", themen: "mehr", mehr: "mehr", rechner: "mehr"
   };
   function tabMarkieren(name) {
     const tab = TAB_VON[name] || "";
@@ -244,6 +244,15 @@
     ]);
   }
 
+  // Reiter oben auf der Startseite: Übersicht und Statistik.
+  function startTabs(aktiv) {
+    const el = K().el;
+    function tab(href, text, name) {
+      return el("a", { href: href, text: text, "aria-current": aktiv === name ? "page" : null });
+    }
+    return el("nav", { class: "start-tabs", "aria-label": "Startseite" }, [tab("#start", "Übersicht", "start"), tab("#statistik", "Statistik", "statistik")]);
+  }
+
   // ---------- Ansicht: Hauptmenü ----------
   function ansichtStart() {
     const k = K(), el = k.el, L = window.Lernpfad;
@@ -270,6 +279,7 @@
           el("h1", { text: s.name ? "Hallo, " + s.name : "Hallo" }),
           zaehler
         ]),
+        startTabs("start"),
         weiterPlatz,
         bossPlatz,
         el("div", { class: "start__raster" }, [
@@ -508,6 +518,7 @@
     if (h === "mehr") { ansichtMehr(); return true; }
     if (h === "boss") { ansichtBoss(); return true; }
     if (h === "liga") { ansichtLiga(); return true; }
+    if (h === "statistik" && window.MatheStatistik) { window.MatheStatistik.ansicht(); return true; }
     return false;
   }
 
@@ -516,6 +527,12 @@
     tabMarkieren: tabMarkieren,
     symbol: symbol,
     berlinHeute: berlinHeute,
+    tagPlus: tagPlus,
+    wochenStart: wochenStart,
+    wocheLokal: wocheLokal,
+    startTabs: startTabs,
+    ligaSchild: ligaSchild,
+    LIGEN: LIGEN,
     abgemeldet: function () { bossCache = null; ligaCache = null; }
   };
 })();

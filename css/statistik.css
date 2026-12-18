@@ -1,0 +1,56 @@
+/* Statistik-Tab der Startseite (#statistik). Karton-Sprache wie Hauptmenü und Liga. */
+
+/* ---------- Reiter Übersicht / Statistik ---------- */
+.start-tabs { display: inline-flex; gap: var(--space-2xs); padding: var(--space-2xs); border-radius: 999px; background: var(--color-paper-2); box-shadow: inset 0 0 0 2px var(--color-rule); justify-self: start; }
+.start-tabs a { padding: var(--space-xs) var(--space-lg); border-radius: 999px; font: 600 var(--text-md)/1.2 var(--font-display); color: var(--color-muted); text-decoration: none; transition: color var(--dur-micro) var(--ease-snap); }
+.start-tabs a:hover { color: var(--color-ink); }
+.start-tabs a[aria-current="page"] { background: var(--grain), var(--color-accent); color: var(--color-ink); box-shadow: 0 3px 0 var(--color-accent-deep); }
+.start-tabs a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* ---------- Seite ---------- */
+.statistik { display: grid; gap: var(--space-xl); max-width: 40rem; }
+.stat-block { display: grid; gap: var(--space-md); }
+.stat-block h2 { font-size: var(--text-2xl); }
+
+/* Profilkopf: Name und "Dabei seit" links, Bild rechts */
+.stat-profil { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-lg); padding-bottom: var(--space-lg); border-bottom: 2px solid var(--color-rule); }
+.stat-profil__text { display: grid; gap: var(--space-2xs); min-width: 0; }
+.stat-profil__name { font-size: var(--text-3xl); overflow-wrap: anywhere; }
+.stat-profil__seit { color: var(--color-muted); }
+.stat-profil__bild { display: block; border-radius: 50%; padding: 6px; box-shadow: inset 0 0 0 2px var(--color-rule-2); text-decoration: none; }
+.stat-profil__bild:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+
+/* ---------- XP-Karte mit Liniendiagramm ---------- */
+.xp-karte { --edge: 5px; display: grid; gap: var(--space-sm); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--grain), var(--color-card); box-shadow: inset 0 0 0 2px var(--color-rule), 0 var(--edge) 0 0 var(--color-edge); margin-bottom: var(--edge); }
+.xp-karte__kopf { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); font: 600 var(--text-xl)/1.2 var(--font-display); color: var(--color-pfad-analysis); }
+.xp-karte__du { display: inline-flex; align-items: center; gap: var(--space-sm); }
+.xp-karte__punkt { width: 14px; height: 14px; border-radius: 50%; background: var(--color-pfad-analysis); }
+.xp-diagramm { display: block; width: 100%; height: auto; overflow: visible; }
+.xp-diagramm__linie { stroke: var(--color-rule); stroke-width: 2; }
+.xp-diagramm__achse { fill: var(--color-muted); font: 500 15px/1 var(--font-display); }
+.xp-diagramm__achse.ist-heute { fill: var(--color-ink); font-weight: 600; }
+.xp-diagramm__verlauf { fill: none; stroke: var(--color-pfad-analysis); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.xp-diagramm__punkt { fill: var(--color-pfad-analysis); stroke: var(--color-card); stroke-width: 2.5; }
+
+/* ---------- Kacheln ---------- */
+.stat-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
+.stat-kachel { --edge: 5px; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-sm); min-height: 84px; padding: var(--space-md); border-radius: var(--radius-stock); background: var(--grain), var(--color-card); box-shadow: inset 0 0 0 2px var(--color-rule), 0 var(--edge) 0 0 var(--color-edge); margin-bottom: var(--edge); }
+.stat-kachel__text { display: grid; gap: 2px; min-width: 0; }
+.stat-kachel__wert { font: 600 var(--text-xl)/1.1 var(--font-display); color: var(--color-ink); }
+.stat-kachel__name { font-size: var(--text-sm); color: var(--color-muted); }
+.stat-kachel__symbol { width: 32px; height: 32px; flex: none; }
+.stat-kachel__symbol--flamme .aussen { fill: oklch(72% 0.18 55); }
+.stat-kachel__symbol--flamme .innen { fill: var(--color-accent); }
+.stat-kachel__symbol--blitz path { fill: var(--color-accent); stroke: var(--color-accent-deep); stroke-width: 1.2; stroke-linejoin: round; }
+.stat-kachel__symbol--medaille .band { fill: var(--color-accent-3); }
+.stat-kachel__symbol--medaille .aussen { fill: var(--color-accent); }
+.stat-kachel__symbol--medaille .innen { fill: oklch(93% 0.11 96); stroke: var(--color-accent-deep); stroke-width: 1.4; }
+.stat-kachel .liga-schild { width: 30px; height: 35px; filter: drop-shadow(0 2px 0 var(--schild-tief)); }
+.stat-kachel__badge { position: absolute; top: -12px; right: var(--space-sm); padding: 3px var(--space-xs); border-radius: 8px; background: var(--grain), var(--color-mint); color: var(--color-ink); font: 600 var(--text-xs)/1.2 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; box-shadow: 0 2px 0 var(--color-pfad-integral-deep); }
+
+@media (max-width: 30rem) {
+  .stat-kachel { padding: var(--space-sm); gap: var(--space-xs); }
+  .stat-kachel__wert { font-size: var(--text-lg); }
+  .stat-profil__name { font-size: var(--text-2xl); }
+  .xp-karte { padding: var(--space-md); }
+}

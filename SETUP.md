@@ -97,3 +97,5 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
   und die letzten 3 ab (bei kleinen Ligen höchstens die Hälfte). Ausgewertet wird beim ersten Öffnen nach dem Wochenwechsel.
 - Feed: Jede Aufgabe gibt bei richtiger Antwort 2 XP, aber nur einmal pro Tag. Die Scrollzeit wird pro Tag gespeichert.
 - Feed-Likes und -Kommentare sehen alle im Kurs. Löschen kann jede:r nur die eigenen Kommentare, höchstens 10 Kommentare pro Minute.
+- Statistik (Start > Statistik): XP der letzten 7 Tage, Streak, Gesamt-XP, aktuelle Liga mit Wochen in Folge und Top-3-Plätze.
+  Braucht `supabase/07-statistik.sql`. Wochen in der Liga und Top-3-Plätze zählen ab der ersten Liga-Auswertung nach dem Ausführen.
