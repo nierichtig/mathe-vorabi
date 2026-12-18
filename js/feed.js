@@ -85,18 +85,23 @@
     const d = INTERAKTIV[typ];
     return { art: "interaktiv", key: "i:" + typ, typ: typ, abschnitt: { id: d.abschnitt, titel: d.oben }, titel: d.titel };
   }
+  function memes() { return window.MEMES || []; }
+  function memeEintrag(m) {
+    return { art: "meme", key: "m:" + m.id, meme: m, abschnitt: { id: m.abschnitt, titel: "Meme" }, titel: m.titel };
+  }
   // Beitrag zu einem Schlüssel wiederfinden (für die Liste "Gelikt").
   function nachKey(key) {
+    if (/^m:/.test(key)) { const m = memes().find(function (x) { return "m:" + x.id === key; }); return m ? memeEintrag(m) : null; }
     if (/^i:/.test(key)) return INTERAKTIV[key.slice(2)] ? interaktivEintrag(key.slice(2)) : null;
     const p = pools();
     if (/^s:/.test(key)) return p.slides.find(function (x) { return x.key === key; }) || null;
     return p.alle.find(function (x) { return x.key === key; }) || null;
   }
 
-  // Reihenfolge: Slideshow, eine Aufgabe zur selben Einheit, eine beliebige Aufgabe; jede zweite Runde eine interaktive Seite.
+  // Reihenfolge: Slideshow, eine Aufgabe zur selben Einheit, ein Meme, eine beliebige Aufgabe; jede zweite Runde eine interaktive Seite.
   function quelle() {
     const p = pools();
-    let slides = [], alle = [], inter = [], runde = 0;
+    let slides = [], alle = [], inter = [], mem = [], runde = 0;
     const benutzt = new Set();
     function naechsteSlide() { if (!slides.length) slides = mischen(p.slides); return slides.pop(); }
     function naechsteAufgabe(einheitId) {
@@ -110,6 +115,7 @@
       return a;
     }
     function naechsteInteraktiv() { if (!inter.length) inter = mischen(Object.keys(INTERAKTIV)); return interaktivEintrag(inter.pop()); }
+    function naechstesMeme() { if (!mem.length) mem = mischen(memes().slice()); const m = mem.pop(); return m ? memeEintrag(m) : null; }
     return function () {
       const block = [];
       const s = naechsteSlide();
@@ -117,6 +123,8 @@
       if (s) block.push(s);
       const a1 = naechsteAufgabe(s ? s.einheit.id : null);
       if (a1) block.push(a1);
+      const m = naechstesMeme();
+      if (m) block.push(m);
       if (runde % 2 === 1) block.push(naechsteInteraktiv());
       const a2 = naechsteAufgabe(null);
       if (a2) block.push(a2);
@@ -679,11 +687,18 @@
   const BLASE = "M12 3.5c5 0 9 3.3 9 7.6s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L4.5 20.5l1.4-4c-1.8-1.4-2.9-3.3-2.9-5.4 0-4.3 4-7.6 9-7.6Z";
   const BUCH = "M4 5.5c2.6-.9 5.2-.6 7.6 1v12.4c-2.4-1.4-5-1.7-7.6-.9Zm16 0c-2.6-.9-5.2-.6-7.6 1v12.4c2.4-1.4 5-1.7 7.6-.9Z";
 
+  // ---------- Meme ----------
+  function meme(x) {
+    const el = K().el, m = x.meme;
+    const bild = el("img", { class: "feed-meme__bild", src: "bilder/memes/" + m.datei, alt: m.alt, loading: "lazy", decoding: "async", draggable: "false" });
+    return { klasse: "meme", inhalt: el("figure", { class: "feed-meme" }, [bild]) };
+  }
+
   // ---------- Karte im Vollbild ----------
   function karte(x) {
     const el = K().el;
-    const teil = x.art === "slides" ? slideshow(x) : x.art === "aufgabe" ? aufgabe(x) : interaktiv(x);
-    const oben = x.art === "interaktiv" ? x.abschnitt.titel : x.einheit.titel;
+    const teil = x.art === "slides" ? slideshow(x) : x.art === "aufgabe" ? aufgabe(x) : x.art === "meme" ? meme(x) : interaktiv(x);
+    const oben = x.art === "interaktiv" ? x.abschnitt.titel : x.art === "meme" ? x.meme.thema : x.einheit.titel;
     const titel = x.art === "slides" ? x.lektion.titel : x.art === "aufgabe" ? "Kurze Aufgabe" : x.titel;
     const like = el("button", { class: "feed-aktion feed-aktion--like", type: "button", "aria-pressed": "false", "aria-label": "Gefällt mir", onclick: function () {
       likeUmschalten(x.key);
@@ -891,12 +906,12 @@
         return;
       }
       raster.replaceChildren(el("ul", { class: "feed-likes__liste" }, liste.map(function (x, i) {
-        const art = x.art === "slides" ? "Slideshow" : x.art === "aufgabe" ? "Aufgabe" : "Interaktiv";
+        const art = x.art === "slides" ? "Slideshow" : x.art === "aufgabe" ? "Aufgabe" : x.art === "meme" ? "Meme" : "Interaktiv";
         const titel = x.art === "slides" ? x.lektion.titel : x.art === "aufgabe" ? A().mathe(x.aufgabe.frage, "span") : x.titel;
         return el("li", null, [el("button", { class: "feed-kachel", type: "button", "data-abschnitt": x.abschnitt.id, onclick: function () { ansicht(liste, i); } }, [
           el("span", { class: "feed-kachel__art", text: art }),
           el("span", { class: "feed-kachel__titel" }, [titel]),
-          el("span", { class: "feed-kachel__einheit", text: x.einheit ? x.einheit.titel : x.abschnitt.titel })
+          el("span", { class: "feed-kachel__einheit", text: x.einheit ? x.einheit.titel : x.meme ? x.meme.thema : x.abschnitt.titel })
         ])]);
       })));
     });

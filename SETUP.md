@@ -41,6 +41,11 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 2. Den kompletten Inhalt von `supabase/05-feed-sozial.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
    Das Skript legt die Tabellen `feed_likes` und `feed_kommentare` an. Es löscht nichts und darf mehrfach laufen.
 
+## 2f. Memes liken und kommentieren
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/06-memes.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Danach lassen sich auch die Memes im Feed liken und kommentieren. Es löscht nichts und darf mehrfach laufen.
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.
