@@ -36,6 +36,11 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
    Das Datum durch euren Termin ersetzen. Ohne Datum gibt es keinen Endboss und keinen Countdown.
 4. Prüfen: Im **Table Editor** gibt es jetzt **kurs_einstellungen**, **feed_antworten** und **liga_stand**.
 
+## 2e. Likes und Kommentare im Feed
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/05-feed-sozial.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Das Skript legt die Tabellen `feed_likes` und `feed_kommentare` an. Es löscht nichts und darf mehrfach laufen.
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.
@@ -86,3 +91,4 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 - Ligen: Bronze, Silber, Gold nach Wochen-XP (Montag bis Sonntag, deutsche Zeit). Montags steigen die besten 3 einer Liga auf
   und die letzten 3 ab (bei kleinen Ligen höchstens die Hälfte). Ausgewertet wird beim ersten Öffnen nach dem Wochenwechsel.
 - Feed: Jede Aufgabe gibt bei richtiger Antwort 2 XP, aber nur einmal pro Tag. Die Scrollzeit wird pro Tag gespeichert.
+- Feed-Likes und -Kommentare sehen alle im Kurs. Löschen kann jede:r nur die eigenen Kommentare, höchstens 10 Kommentare pro Minute.
