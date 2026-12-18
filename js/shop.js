@@ -33,16 +33,17 @@
     return K().fehlerText(f);
   }
 
-  // Gedankenstrich-Symbol: ein kräftiger Strich
+  // Gedankenstrich-Symbol: die Banknote (bilder/symbole/). Große Stellen bekommen die scharfe Fassung.
   function strich(klasse) {
-    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    s.setAttribute("viewBox", "0 0 24 24");
-    s.setAttribute("aria-hidden", "true");
-    s.setAttribute("class", klasse || "gs-symbol");
-    const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    r.setAttribute("x", "2"); r.setAttribute("y", "9.5"); r.setAttribute("width", "20"); r.setAttribute("height", "5"); r.setAttribute("rx", "2.5");
-    s.append(r);
-    return s;
+    const k = klasse || "gs-symbol";
+    const gross = /gross|(^|\s)symbol(\s|$)/.test(k);
+    const img = document.createElement("img");
+    img.src = "bilder/symbole/gedankenstrich" + (gross ? "-gross" : "") + ".webp";
+    img.alt = "";
+    img.width = gross ? 640 : 160; img.height = gross ? 320 : 80;
+    img.setAttribute("aria-hidden", "true");
+    img.className = k + " gs-note";
+    return img;
   }
   function preis(n, klasse) {
     return K().el("span", { class: "gs-preis " + (klasse || "") }, [strich(), K().el("span", { class: "num", text: zahl(n) }), K().el("span", { class: "visually-hidden", text: " Gedankenstriche" })]);
