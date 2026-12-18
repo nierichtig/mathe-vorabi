@@ -44,6 +44,7 @@
   function el(tag, attrs, kinder) {
     const n = document.createElement(tag);
     if (attrs) for (const k in attrs) {
+      if (attrs[k] == null) continue;
       if (k === "class") n.className = attrs[k];
       else if (k === "text") n.textContent = attrs[k];
       else if (k.startsWith("on")) n.addEventListener(k.slice(2), attrs[k]);
@@ -89,6 +90,7 @@
       if (a.dataset.nav === name) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
+    if (window.MatheMenue) window.MatheMenue.tabMarkieren(name);
   }
 
   function seite(knoten, titel) {
@@ -204,7 +206,7 @@
         if (!antwort.data.session) throw { message: "Email not confirmed" };
         nutzer = antwort.data.session.user;
         await ladeOnline();
-        location.hash = "#lernen";
+        location.hash = "#start";
         route();
       } catch (f) {
         meldung.textContent = fehlerText(f);
@@ -641,6 +643,8 @@
       window.MatheDuell.angemeldet();
       if (window.MatheDuell.route(h)) return;
     }
+    if (window.MatheMenue && window.MatheMenue.route(h)) return;
+    if (window.MatheFeed && window.MatheFeed.route(h)) return;
     if (window.Lernpfad && window.Lernpfad.route(h)) return;
     if (h === "" || h === "themen" || h === "anmelden" || h === "registrieren") return ansichtThemen();
     if (h === "rangliste") return ansichtRangliste();
@@ -656,6 +660,7 @@
     abmeldenKnopf.disabled = false;
     if (window.MatheSozial) window.MatheSozial.abgemeldet();
     if (window.MatheDuell) window.MatheDuell.abgemeldet();
+    if (window.MatheMenue) window.MatheMenue.abgemeldet();
     nutzer = null;
     stand = leer();
     xpAktualisieren();
