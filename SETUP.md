@@ -25,6 +25,17 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
    und richtet die Funktionen für Herausfordern, Spielen, Aufgeben und Auswerten ein. Es löscht nichts und darf mehrfach laufen.
 3. Prüfen: Links **Table Editor** öffnen. Dort muss jetzt die Tabelle **duelle** stehen, und in **profile** gibt es die Spalte **elo**.
 
+## 2d. Kurs-Boss, Ligen und Feed
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/04-boss-liga.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Das Skript legt die Tabellen für Feed-Antworten, Scrollzeit, Boss-Siege und Ligen an. Es löscht nichts und darf mehrfach laufen.
+3. Vorabi-Datum eintragen (dann kommt in dieser Woche der Endboss, und das Hauptmenü zählt die Tage herunter):
+   ```sql
+   update public.kurs_einstellungen set vorabi_datum = '2027-03-15';
+   ```
+   Das Datum durch euren Termin ersetzen. Ohne Datum gibt es keinen Endboss und keinen Countdown.
+4. Prüfen: Im **Table Editor** gibt es jetzt **kurs_einstellungen**, **feed_antworten** und **liga_stand**.
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.
@@ -69,3 +80,9 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
   Jede richtige Duellfrage gibt 5 XP, ein Sieg 20 XP, ein Unentschieden 10 XP. Wer 3 Tage nicht zieht,
   kann vom Gegner den Sieg abgefordert bekommen. Lehnt jemand ab, bevor er gespielt hat, zählt das Duell nicht.
 - Ohne Einträge in `js/config.js` läuft die App wie bisher im lokalen Modus.
+- Kurs-Boss: Jede richtige Aufgabe (Lernpfad, Themen-Runde, Duell, Feed) macht 1 Schaden. Lebenspunkte = 40 pro Kursmitglied,
+  in der Vorabi-Woche doppelt. Fällt der Boss bis Sonntag, bekommen alle mit mindestens einem Treffer 50 XP.
+  Beides lässt sich in `kurs_einstellungen` ändern (`boss_lp_pro_person`, `boss_belohnung`).
+- Ligen: Bronze, Silber, Gold nach Wochen-XP (Montag bis Sonntag, deutsche Zeit). Montags steigen die besten 3 einer Liga auf
+  und die letzten 3 ab (bei kleinen Ligen höchstens die Hälfte). Ausgewertet wird beim ersten Öffnen nach dem Wochenwechsel.
+- Feed: Jede Aufgabe gibt bei richtiger Antwort 2 XP, aber nur einmal pro Tag. Die Scrollzeit wird pro Tag gespeichert.

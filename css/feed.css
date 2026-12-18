@@ -1,0 +1,96 @@
+/* Feed: senkrecht einrastende Karten, waagrecht wischbare Slides, interaktive Plots. */
+
+body.im-feed .main { padding: 0; gap: 0; }
+body.im-feed .footer { display: none; }
+body.im-feed { overflow: hidden; }
+
+.feed { --feed-h: calc(100dvh - 68px); height: var(--feed-h); overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; outline: none; }
+.feed::-webkit-scrollbar { display: none; }
+.feed-platz { height: var(--feed-h); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: var(--space-md) 0; scroll-snap-align: start; scroll-snap-stop: always; }
+
+.feed-karte { --edge: 6px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; width: min(100%, 36rem); height: calc(100% - var(--edge)); margin-bottom: var(--edge); border-radius: var(--radius-card); background: var(--grain), var(--color-card); box-shadow: inset 0 0 0 2px var(--color-rule), 0 var(--edge) 0 0 var(--color-edge); overflow: hidden; }
+.feed-karte--aufgabe, .feed-karte--interaktiv { grid-template-rows: auto minmax(0, 1fr); }
+
+.feed-karte__kopf { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-md) var(--space-lg); background: var(--grain), var(--f); color: var(--f-ink); box-shadow: inset 0 -4px 0 var(--f-deep); }
+.feed-karte__marke { display: grid; gap: 2px; min-width: 0; }
+.feed-karte__oben { font-size: var(--text-xs); font-weight: 600; opacity: 0.85; }
+.feed-karte__titel { font-size: var(--text-lg); color: inherit; max-width: none; }
+.feed-chip, .feed-zaehler { flex: none; padding: var(--space-2xs) var(--space-sm); border-radius: 999px; background: color-mix(in oklab, var(--color-card) 80%, transparent); color: var(--color-ink); font: 600 var(--text-xs)/1.4 var(--font-display); }
+
+.feed-karte__inhalt { display: grid; align-content: start; gap: var(--space-md); padding: var(--space-lg); overflow-y: auto; overscroll-behavior: contain; }
+.feed-karte__text { color: var(--color-muted); font-size: var(--text-sm); }
+.feed-karte__fuss { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-sm) var(--space-lg) var(--space-md); }
+
+/* ---------- Slides ---------- */
+.feed-slides-rahmen { position: relative; min-height: 0; }
+.feed-slides { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.feed-slides::-webkit-scrollbar { display: none; }
+.feed-slides:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+.feed-slide { flex: 0 0 100%; display: grid; align-content: center; gap: var(--space-md); padding: var(--space-lg) var(--space-xl); overflow-y: auto; scroll-snap-align: start; }
+.feed-slide .karte-inhalt__titel { font-size: var(--text-2xl); }
+.feed-slide p { font-size: var(--text-lg); line-height: 1.55; }
+.feed-slide .merkkasten { padding: var(--space-md); border-radius: var(--radius-stock); background: color-mix(in oklab, var(--f) 16%, var(--color-card)); overflow-x: auto; }
+.feed-pfeil { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--color-card); box-shadow: inset 0 0 0 2px var(--color-rule), 0 3px 0 var(--color-edge); color: var(--color-ink); cursor: pointer; }
+.feed-pfeil svg { width: 20px; height: 20px; fill: currentColor; }
+.feed-pfeil--zurueck { left: var(--space-2xs); }
+.feed-pfeil--zurueck svg { rotate: 180deg; }
+.feed-pfeil--weiter { right: var(--space-2xs); }
+.feed-pfeil:disabled { opacity: 0; pointer-events: none; }
+.feed-pfeil:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.feed-punkte { display: flex; gap: 6px; }
+.feed-punkte span { width: 8px; height: 8px; border-radius: 999px; background: var(--color-paper-3); transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.feed-punkte span.ist-aktiv { width: 22px; background: var(--f-deep, var(--color-ink)); }
+
+/* ---------- Aufgabe ---------- */
+.feed-karte--aufgabe .feed-karte__inhalt { align-content: center; }
+.feed-aufgabe { display: grid; gap: var(--space-sm); }
+.feed-aufgabe__frage { font: 500 var(--text-xl)/1.45 var(--font-display); color: var(--color-ink); }
+.feed-kacheln { grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+.feed-kacheln .kachel { min-height: 56px; font-size: var(--text-md); }
+.feed-aufgabe .feld { max-width: none; }
+.feed-aufgabe__aktion { display: flex; justify-content: flex-end; }
+.feed-aufgabe__aktion .btn { min-width: 9rem; }
+.feed-ergebnis:empty { display: none; }
+.feed-ergebnis { display: grid; gap: var(--space-xs); padding: var(--space-md); border-radius: var(--radius-stock); }
+.feed-ergebnis.ist-richtig { background: color-mix(in oklab, var(--color-mint) 35%, var(--color-card)); }
+.feed-ergebnis.ist-falsch { background: color-mix(in oklab, var(--color-accent-3) 22%, var(--color-card)); }
+.feed-ergebnis__urteil { font: 600 var(--text-lg)/1.3 var(--font-display); color: var(--color-ink); }
+.feed-ergebnis__xp { font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* ---------- Interaktiv ---------- */
+.feed-buehne { border-radius: var(--radius-stock); background: var(--color-paper); box-shadow: inset 0 0 0 2px var(--color-rule); }
+.feed-plot { width: 100%; height: auto; max-height: 34dvh; }
+.feed-plot .gitter { stroke: var(--color-rule); stroke-width: 1; }
+.feed-plot .achse { stroke: var(--color-muted); stroke-width: 1.5; }
+.feed-plot .kurve { fill: none; stroke: var(--color-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.feed-plot .kurve--zwei { stroke: var(--color-accent-3); stroke-width: 2.5; }
+.feed-plot .punkt { fill: var(--color-accent); stroke: var(--color-ink); stroke-width: 2.5; }
+.feed-plot .flaeche--plus { fill: color-mix(in oklab, var(--f) 55%, transparent); }
+.feed-plot .flaeche--minus { fill: color-mix(in oklab, var(--color-accent-3) 45%, transparent); }
+.feed-plot .hilfslinie { stroke: var(--color-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.feed-formel { min-height: 2.6em; overflow-x: auto; overflow-y: hidden; color: var(--color-ink); }
+.feed-formel .katex-display { margin: 0; }
+.feed-regler { display: grid; gap: var(--space-xs); }
+.regler { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 3.5rem; align-items: center; gap: var(--space-sm); }
+.regler__name { font-size: var(--text-lg); color: var(--color-ink); }
+.regler__wert { font: 600 var(--text-md)/1 var(--font-display); color: var(--color-ink); text-align: right; }
+.regler input[type="range"] { width: 100%; height: 32px; margin: 0; background: transparent; accent-color: var(--f-deep); cursor: pointer; }
+.regler input[type="range"]:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 8px; }
+.feed-werte { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-xs); margin: 0; }
+.feed-werte > div { padding: var(--space-xs) var(--space-sm); border-radius: 12px; background: var(--color-paper-2); }
+.feed-werte dt { font-size: var(--text-xs); color: var(--color-muted); }
+.feed-werte dd { margin: 0; font: 600 var(--text-md)/1.3 var(--font-display); color: var(--color-ink); }
+
+@media (max-width: 48rem) {
+  .feed { --feed-h: calc(100dvh - 60px - var(--leiste-h) - env(safe-area-inset-bottom)); padding-inline: var(--space-xs); }
+  .feed-platz { padding: var(--space-xs) 0; }
+  .feed-karte__kopf { padding: var(--space-sm) var(--space-md); }
+  .feed-karte__inhalt { padding: var(--space-md); }
+  .feed-slide { padding: var(--space-md) var(--space-lg); }
+  .feed-slide .karte-inhalt__titel { font-size: var(--text-xl); }
+  .feed-slide p { font-size: var(--text-md); }
+  .feed-pfeil { display: none; }
+  .feed-aufgabe__frage { font-size: var(--text-lg); }
+}
+@media (min-width: 40.01rem) and (max-width: 48rem) { .feed { --feed-h: calc(100dvh - 68px - var(--leiste-h)); } }
+@media (prefers-reduced-motion: reduce) { .feed-punkte span { transition: none; } }

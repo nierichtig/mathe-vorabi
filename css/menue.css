@@ -1,0 +1,188 @@
+/* Hauptmenü, Lernmodi-Leiste, Mehr, Kurs-Boss und Ligen. Gleiche Karton-Sprache wie Lernpfad und Duelle. */
+
+:root { --leiste-b: 96px; --leiste-h: 72px; }
+
+/* ---------- Leiste: Laptop links, Handy unten ---------- */
+.leiste { position: fixed; z-index: var(--z-sticky-nav); inset: 0 auto 0 0; width: var(--leiste-b); display: flex; flex-direction: column; align-items: stretch; gap: var(--space-xs); padding: calc(68px + var(--space-lg)) var(--space-xs) var(--space-lg); background: var(--grain), var(--color-paper); box-shadow: 2px 0 0 var(--color-rule); }
+body { padding-left: var(--leiste-b); }
+.topbar { margin-left: calc(-1 * var(--leiste-b)); padding-left: var(--leiste-b); z-index: calc(var(--z-sticky-nav) + 1); }
+.leiste__tab { position: relative; display: grid; justify-items: center; gap: var(--space-2xs); padding: var(--space-xs) var(--space-2xs); border-radius: var(--radius-stock); color: var(--color-muted); text-decoration: none; font: 600 var(--text-xs)/1.1 var(--font-display); transition: color var(--dur-micro) var(--ease-snap); }
+.leiste__symbol { --edge: 0px; position: relative; display: grid; place-items: center; width: 52px; height: 44px; border-radius: 14px; transition: background-color var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap), translate var(--dur-micro) var(--ease-snap); }
+.leiste__symbol svg { width: 26px; height: 26px; fill: currentColor; }
+.leiste__tab:hover { color: var(--color-ink); }
+.leiste__tab:hover .leiste__symbol { background: var(--color-paper-2); }
+.leiste__tab[aria-current="page"] { color: var(--color-ink); }
+.leiste__tab[aria-current="page"] .leiste__symbol { --edge: 4px; background: var(--grain), var(--color-accent); box-shadow: 0 var(--edge) 0 0 var(--color-accent-deep); translate: 0 -2px; }
+.leiste__tab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.leiste .badge { position: absolute; top: -4px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; display: grid; place-items: center; border-radius: 999px; background: var(--color-accent-3); color: var(--color-ink); font: 600 11px/1 var(--font-display); box-shadow: 0 0 0 2px var(--color-paper); }
+#abmelden { display: none; }
+
+body.im-fokus { padding-left: 0; }
+body.im-fokus .leiste { display: none; }
+body.im-fokus .topbar { margin-left: 0; padding-left: 0; }
+
+@media (max-width: 48rem) {
+  body { padding-left: 0; }
+  body:not(.im-fokus) { padding-bottom: calc(var(--leiste-h) + env(safe-area-inset-bottom)); }
+  .topbar { margin-left: 0; padding-left: 0; }
+  .leiste { inset: auto 0 0 0; width: auto; height: auto; flex-direction: row; justify-content: space-around; gap: 0; padding: var(--space-2xs) var(--space-2xs) calc(var(--space-2xs) + env(safe-area-inset-bottom)); box-shadow: 0 -2px 0 var(--color-rule); }
+  .leiste__tab { flex: 1 1 0; min-width: 0; padding: var(--space-2xs) 0; }
+  .leiste__symbol { width: 48px; height: 36px; }
+  .leiste__symbol svg { width: 24px; height: 24px; }
+  body.ist-chat .leiste { display: none; }
+}
+
+/* ---------- Bausteine: Symbol, LP-Balken ---------- */
+.symbol { width: 32px; height: 32px; fill: currentColor; }
+.symbol--klein { width: 20px; height: 20px; }
+.lp-balken { position: relative; height: 14px; border-radius: 999px; background: var(--color-paper-3); box-shadow: inset 0 2px 0 oklch(20% 0.014 255 / 0.08); overflow: hidden; }
+.lp-balken__wert { position: absolute; inset: 0 auto 0 0; width: calc(var(--anteil) * 100%); border-radius: inherit; background: var(--color-accent-3); box-shadow: inset 0 -3px 0 var(--color-pfad-stochastik-deep), inset 0 3px 0 oklch(100% 0 0 / 0.3); transition: width var(--dur-long) var(--ease-out); }
+.lp-balken--gross { height: 22px; }
+.lp-balken--boss { margin-top: var(--space-xs); width: 100%; max-width: 22rem; }
+
+/* ---------- Menü-Karte: Bild links, Text rechts ---------- */
+.menue-karte { --edge: 5px; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-md); min-height: 104px; padding: var(--space-md); border-radius: var(--radius-card); background: var(--grain), var(--color-card); box-shadow: inset 0 0 0 2px var(--color-rule), 0 var(--edge) 0 0 var(--color-edge); margin-bottom: var(--edge); color: var(--color-ink); text-decoration: none; transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap); }
+.menue-karte:hover { --edge: 7px; translate: 0 -2px; }
+.menue-karte:active { --edge: 1px; translate: 0 4px; }
+.menue-karte:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.menue-karte__bild { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 18px; background: var(--grain), var(--f, var(--color-paper-2)); color: var(--f-ink, var(--color-ink)); box-shadow: inset 0 -4px 0 var(--f-deep, var(--color-rule)); }
+.menue-karte__symbol { display: grid; place-items: center; }
+.menue-karte__symbol .symbol { width: 36px; height: 36px; }
+.menue-karte__text { display: grid; gap: 2px; min-width: 0; }
+.menue-karte__titel { font: 600 var(--text-lg)/1.2 var(--font-display); letter-spacing: var(--tracking-display); }
+.menue-karte__unter { font-size: var(--text-sm); color: var(--color-muted); }
+
+.menue-karte--duelle { --f: var(--color-pfad-analysis); --f-deep: var(--color-pfad-analysis-deep); --f-ink: var(--color-pfad-analysis-ink); }
+.menue-karte--feed { --f: var(--color-mint); --f-deep: var(--color-pfad-integral-deep); --f-ink: var(--color-ink); }
+.menue-karte--boss .menue-karte__bild { background: var(--grain), var(--color-paper-2); box-shadow: inset 0 -4px 0 var(--color-rule); }
+.menue-karte .liga-schild { width: 48px; height: 56px; }
+.menue-karte:has(.liga-schild) .menue-karte__bild { background: var(--grain), var(--color-paper-2); box-shadow: inset 0 -4px 0 var(--color-rule); }
+
+/* ---------- Start ---------- */
+.start { display: grid; gap: var(--space-lg); max-width: 60rem; }
+.start__kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-lg); }
+.start__vorabi { font: 600 var(--text-md)/1.2 var(--font-display); color: var(--color-ink); padding: var(--space-xs) var(--space-md); border-radius: 999px; background: color-mix(in oklab, var(--color-accent) 40%, var(--color-card)); }
+.start__raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.start__raster > * { min-width: 0; }
+.start__raster .menue-karte { height: calc(100% - var(--edge)); align-content: start; grid-template-columns: minmax(0, 1fr); }
+.start__boss .menue-karte { grid-template-columns: 112px minmax(0, 1fr); }
+.start__boss .menue-karte__bild { width: 112px; height: 112px; }
+
+.weiter-karte { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-lg); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--grain), var(--f); color: var(--f-ink); box-shadow: 0 6px 0 0 var(--f-deep); margin-bottom: 6px; }
+.weiter-karte__text { display: grid; gap: var(--space-xs); }
+.weiter-karte__einheit { font-size: var(--text-sm); font-weight: 600; opacity: 0.85; }
+.weiter-karte__titel { font-size: var(--text-3xl); color: inherit; max-width: 22ch; }
+.weiter-karte__stand { font-size: var(--text-sm); opacity: 0.85; }
+.weiter-karte__knopf { min-width: 12rem; }
+
+/* ---------- Mehr ---------- */
+.mehr-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin: 0; padding: 0; list-style: none; max-width: 60rem; }
+.mehr-liste .menue-karte { min-height: 96px; }
+.mehr-liste .menue-karte__bild { width: 60px; height: 60px; background: var(--grain), var(--color-paper-2); color: var(--color-ink); box-shadow: inset 0 -4px 0 var(--color-rule); }
+
+/* ---------- Kurs-Boss ---------- */
+.boss-seite, .liga-seite { display: grid; gap: var(--space-lg); max-width: 60rem; }
+.boss-arena { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); align-items: center; gap: var(--space-xl); padding: var(--space-xl); border-radius: var(--radius-card); background: var(--grain), var(--color-card); box-shadow: inset 0 0 0 2px var(--color-rule), 0 6px 0 0 var(--color-edge); margin-bottom: 6px; }
+.boss-arena__buehne { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--grain), color-mix(in oklab, var(--f) 22%, var(--color-paper-2)); box-shadow: inset 0 -6px 0 color-mix(in oklab, var(--f) 30%, var(--color-paper-3)); }
+.boss-arena__info { display: grid; gap: var(--space-sm); min-width: 0; }
+.boss-arena__art { font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); }
+.boss-arena__name { font-size: var(--text-3xl); max-width: 18ch; }
+.boss-arena__lp { font-size: var(--text-sm); color: var(--color-muted); }
+.boss-arena__sieg { font: 600 var(--text-lg)/1.3 var(--font-display); color: var(--color-mint-deep); }
+.boss-zahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); margin: var(--space-xs) 0; }
+.boss-zahlen > div { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-stock); background: var(--color-paper-2); }
+.boss-zahlen dt { font-size: var(--text-xs); color: var(--color-muted); }
+.boss-zahlen dd { margin: 0; font: 600 var(--text-xl)/1.2 var(--font-display); color: var(--color-ink); }
+
+.boss__bild { width: 86%; height: auto; overflow: visible; filter: var(--shadow-paper); }
+.boss__mini { width: 96px; height: 96px; overflow: visible; }
+.boss__koerper, .boss__teil { fill: var(--f); stroke: var(--f-deep); stroke-width: 4; stroke-linejoin: round; }
+.boss__teil { fill: var(--f-deep); }
+.boss__maul { fill: var(--color-ink); }
+.boss__zahn { fill: var(--color-fringe); stroke: var(--color-ink); stroke-width: 2; stroke-linejoin: round; }
+.boss__auge { fill: var(--color-fringe); stroke: var(--color-ink); stroke-width: 3; }
+.boss__pupille { fill: var(--color-ink); }
+.boss__braue { fill: none; stroke: var(--color-ink); stroke-width: 6; stroke-linecap: round; }
+.boss__x { fill: none; stroke: var(--color-ink); stroke-width: 6; stroke-linecap: round; }
+.ist-besiegt .boss__koerper, .ist-besiegt .boss__teil { fill: var(--color-gesperrt); stroke: var(--color-gesperrt-deep); }
+.ist-besiegt { rotate: 8deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .boss__bild:not(.ist-besiegt) { animation: boss-atmen 3.2s var(--ease-in-out) infinite; transform-origin: 50% 100%; }
+  .boss__bild.ist-getroffen { animation: boss-treffer 0.5s var(--ease-out) 0.3s 1, boss-atmen 3.2s var(--ease-in-out) 0.8s infinite; }
+}
+@keyframes boss-atmen { 50% { scale: 1.03 0.97; } }
+@keyframes boss-treffer { 20% { translate: -8px 0; filter: var(--shadow-paper) brightness(1.4); } 40% { translate: 7px 0; } 60% { translate: -4px 0; } 80% { translate: 2px 0; } }
+
+.boss-unten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
+.helfer-liste { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: helfer; }
+.helfer-liste li { counter-increment: helfer; display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-sm); padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.helfer-liste li:first-child { border-top: 0; }
+.helfer-liste li::before { content: counter(helfer); font: 600 var(--text-md)/1 var(--font-display); color: var(--color-muted); }
+.helfer-liste li.ist-ich { font-weight: 600; color: var(--color-ink); }
+.helfer-liste__zahl { font: 600 var(--text-lg)/1 var(--font-display); color: var(--color-ink); }
+.regel-liste { display: grid; gap: var(--space-sm); margin: var(--space-sm) 0 0; padding: 0; list-style: none; }
+.regel-liste li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: var(--space-xs); line-height: 1.5; }
+.regel-liste li::before { content: ""; width: 10px; height: 10px; margin-top: 0.5em; border-radius: 3px; background: var(--color-accent-deep); }
+
+/* ---------- Ligen ---------- */
+.liga-schild { width: 64px; height: 74px; overflow: visible; filter: drop-shadow(0 3px 0 var(--schild-tief)); }
+.liga-schild--klein { width: 40px; height: 46px; }
+.liga-schild--bronze { --schild: oklch(66% 0.11 55); --schild-tief: oklch(50% 0.1 50); --schild-innen: oklch(76% 0.09 60); }
+.liga-schild--silber { --schild: oklch(82% 0.015 250); --schild-tief: oklch(64% 0.02 250); --schild-innen: oklch(91% 0.01 250); }
+.liga-schild--gold { --schild: var(--color-accent); --schild-tief: var(--color-accent-deep); --schild-innen: oklch(93% 0.11 96); }
+.liga-schild__karton { fill: var(--schild); }
+.liga-schild__innen { fill: var(--schild-innen); }
+.liga-schild__stern { fill: var(--schild-tief); }
+
+.liga-kopf { display: grid; justify-items: center; gap: var(--space-sm); padding: var(--space-xl) var(--space-lg); border-radius: var(--radius-card); background: var(--grain), var(--color-card); box-shadow: inset 0 0 0 2px var(--color-rule), 0 6px 0 0 var(--color-edge); margin-bottom: 6px; text-align: center; }
+.liga-leiter { display: flex; align-items: end; gap: var(--space-lg); margin: 0 0 var(--space-xs); padding: 0; list-style: none; }
+.liga-leiter__stufe { display: grid; justify-items: center; gap: var(--space-2xs); color: var(--color-muted); font-size: var(--text-xs); font-weight: 600; }
+.liga-leiter__stufe:not(.ist-aktuell):not(.ist-geschafft) .liga-schild { filter: grayscale(1) opacity(0.5); }
+.liga-leiter__stufe.ist-aktuell { color: var(--color-ink); }
+.liga-kopf__name { font-size: var(--text-3xl); max-width: none; }
+.liga-kopf__zeit { color: var(--color-muted); }
+.liga-kopf__bewegung { font: 600 var(--text-sm)/1 var(--font-display); padding: var(--space-xs) var(--space-md); border-radius: 999px; }
+.liga-kopf__bewegung.ist-auf { background: color-mix(in oklab, var(--color-mint) 45%, var(--color-card)); color: var(--color-ink); }
+.liga-kopf__bewegung.ist-ab { background: color-mix(in oklab, var(--color-accent-3) 30%, var(--color-card)); color: var(--color-ink); }
+
+.liga-liste { display: grid; margin: 0; padding: 0; list-style: none; }
+.liga-zeile { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-sm); border-radius: var(--radius-stock); }
+.liga-zeile + .liga-zeile { box-shadow: 0 -1px 0 var(--color-rule); }
+.liga-zeile__platz { font: 600 var(--text-lg)/1 var(--font-display); color: var(--color-muted); text-align: center; }
+.liga-zeile__xp { font: 600 var(--text-md)/1 var(--font-display); color: var(--color-ink); white-space: nowrap; }
+.liga-zeile.ist-auf .liga-zeile__platz { color: var(--color-mint-deep); }
+.liga-zeile.ist-ab .liga-zeile__platz { color: var(--color-pfad-stochastik-deep); }
+.liga-zeile.ist-ich { background: color-mix(in oklab, var(--color-accent) 22%, var(--color-card)); box-shadow: none; font-weight: 600; color: var(--color-ink); }
+.liga-zeile.ist-ich + .liga-zeile { box-shadow: none; }
+.liga-trenner { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) 0; font: 600 var(--text-xs)/1 var(--font-display); }
+.liga-trenner::before, .liga-trenner::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: currentColor; opacity: 0.5; }
+.liga-trenner--auf { color: var(--color-mint-deep); }
+.liga-trenner--ab { color: var(--color-pfad-stochastik-deep); }
+
+/* ---------- Schmal ---------- */
+@media (max-width: 60rem) {
+  .start__raster { grid-template-columns: minmax(0, 1fr); }
+  .start__raster .menue-karte { grid-template-columns: auto minmax(0, 1fr); height: auto; align-content: center; }
+  .boss-arena { grid-template-columns: minmax(0, 1fr); justify-items: stretch; padding: var(--space-lg); }
+  .boss-arena__buehne { width: min(15rem, 70%); justify-self: center; }
+  .boss-unten { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .weiter-karte { grid-template-columns: minmax(0, 1fr); padding: var(--space-lg); }
+  .weiter-karte__titel { font-size: var(--text-2xl); }
+  .weiter-karte__knopf { width: 100%; }
+  .mehr-liste { grid-template-columns: minmax(0, 1fr); }
+  .menue-karte { min-height: 88px; padding: var(--space-sm) var(--space-md); }
+  .menue-karte__bild { width: 60px; height: 60px; }
+  .start__boss .menue-karte { grid-template-columns: 76px minmax(0, 1fr); }
+  .start__boss .menue-karte__bild { width: 76px; height: 76px; }
+  .boss__mini { width: 68px; height: 68px; }
+  .boss-zahlen { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .boss-zahlen > div:first-child { grid-column: 1 / -1; }
+  .boss-arena__name, .liga-kopf__name { font-size: var(--text-2xl); }
+  .liga-leiter { gap: var(--space-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menue-karte, .leiste__symbol, .lp-balken__wert { transition: none; }
+}

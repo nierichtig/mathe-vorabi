@@ -724,6 +724,15 @@
     },
     status: status,
     leben: leben,
-    kopfAktualisieren: kopfAktualisieren
+    kopfAktualisieren: kopfAktualisieren,
+    // Für Hauptmenü und Feed (js/menue.js, js/feed.js)
+    einheiten: einheiten,
+    anteil: anteil,
+    kartenInhalt: kartenInhalt,
+    onlineHolen: onlineHolen,
+    naechste: function () {
+      const n = naechsteLektion();
+      return n ? finden(n.lektion.id) : null;
+    }
   };
 })();

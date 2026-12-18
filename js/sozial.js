@@ -945,7 +945,7 @@
     const leiste = document.querySelector(".topbar");
     if (leiste) document.documentElement.style.setProperty("--kopf-h", leiste.offsetHeight + "px");
     document.body.classList.toggle("ist-chat", !!m && K().online);
-    const nav = document.querySelector(".nav");
+    const nav = document.querySelector(".leiste");
     const navFest = nav && getComputedStyle(nav).position === "fixed";
     document.documentElement.style.setProperty("--nav-h", (navFest && !m ? nav.offsetHeight : 0) + "px");
     if (!postfach) { chatPartner = null; chatAnhaengen = null; chatGelesen = null; listeNeuZeichnen = null; }
