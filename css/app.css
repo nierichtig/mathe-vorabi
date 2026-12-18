@@ -36,14 +36,11 @@ h2, h3 { color: var(--color-ink); }
 .nav a[aria-current="page"] { color: var(--color-ink); background: var(--color-paper-3); }
 .status { display: flex; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; }
 .status__eintrag { display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 40px; padding: 0 var(--space-sm); border-radius: var(--radius-stock); font: 600 var(--text-md)/1 var(--font-display); color: var(--color-ink); }
-.status__form { width: 24px; height: 24px; flex: none; }
-.status--streak .status__form { fill: var(--color-gesperrt-deep); }
-.status--streak.ist-aktiv .status__form { fill: var(--color-accent-deep); }
+.status__form { width: 26px; height: 26px; flex: none; object-fit: contain; transition: filter var(--dur-micro) var(--ease-snap), opacity var(--dur-micro) var(--ease-snap); }
+.status--streak:not(.ist-aktiv) .status__form { filter: grayscale(1); opacity: 0.55; }
 .status--streak:not(.ist-aktiv) { color: var(--color-muted); }
-.status--xp .status__form { fill: var(--color-accent-2); }
-.status--leben .status__form { fill: var(--color-accent-3); }
 .status--leben.ist-leer { color: var(--color-muted); }
-.status--leben.ist-leer .status__form { fill: var(--color-gesperrt-deep); }
+.status--leben.ist-leer .status__form { filter: grayscale(1); opacity: 0.55; }
 .kopf-profil:empty { display: none; }
 
 /* ---------- Kopf ---------- */

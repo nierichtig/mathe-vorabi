@@ -1,13 +1,12 @@
 /* Gedankenstriche: Shop, Fraktale, Sammelkarten, Tausch, Profil-Deko, Videos. Karton-Sprache wie Menü und Lernpfad. */
 
 /* ---------- Symbol und Preis ---------- */
-.gs-symbol { width: 1em; height: 1em; flex: none; fill: var(--color-ink); vertical-align: -0.12em; }
-.gs-symbol--gross { width: 28px; height: 28px; }
+.gs-symbol { width: 2em; height: 1em; flex: none; object-fit: cover; border-radius: 0.14em; box-shadow: 0 0 0 1px rgba(20, 60, 80, 0.25); vertical-align: -0.14em; }
+.gs-symbol--gross { width: 56px; height: 28px; border-radius: 3px; }
 .gs-preis { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; white-space: nowrap; }
-.gs-preis .gs-symbol { width: 0.95em; height: 0.95em; }
-.btn--primary .gs-symbol { fill: currentColor; }
+.gs-preis .gs-symbol { width: 1.9em; height: 0.95em; }
 .status__eintrag--gs a { display: inline-flex; align-items: center; gap: var(--space-2xs); color: inherit; text-decoration: none; }
-.status__eintrag--gs .gs-symbol { width: 20px; height: 20px; }
+.status__eintrag--gs .gs-symbol { width: 44px; height: 22px; border-radius: 3px; }
 
 /* ---------- Seitenkopf ---------- */
 .shop-seite { display: grid; gap: var(--space-lg); max-width: 64rem; }
@@ -289,6 +288,12 @@ html[data-design="millimeter"] body {
 .sk--leer { grid-template-rows: 1fr; }
 .titel-vorschau .deko-name__titel { font-size: var(--text-md); padding: 4px 14px; }
 .profil-sammlung__zahlen dd { display: flex; align-items: center; }
-.profil-sammlung__zahlen dd .gs-symbol { width: 0.8em; height: 0.8em; }
+.profil-sammlung__zahlen dd .gs-symbol { width: 1.6em; height: 0.8em; }
 .lektion__fuss-innen > .tipp-knopf { min-width: 0; }
 @media (max-width: 48rem) { .lektion__fuss-innen > .tipp-knopf { width: auto; align-self: center; } }
+
+@media (max-width: 40rem) {
+  .status__form { width: 20px; height: 20px; }
+  .status__eintrag--gs .gs-symbol { width: 30px; height: 15px; }
+  .status__eintrag--gs a { gap: 3px; }
+}
