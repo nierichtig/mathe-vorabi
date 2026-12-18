@@ -10,7 +10,7 @@
   // ---------- Leiste: welcher Tab zu welcher Seite gehört ----------
   const TAB_VON = {
     start: "start", lernen: "lernen", feed: "feed", duelle: "duelle",
-    rangliste: "mehr", liga: "mehr", boss: "mehr", nachrichten: "mehr", profil: "mehr", themen: "mehr", mehr: "mehr"
+    rangliste: "mehr", liga: "mehr", boss: "mehr", nachrichten: "mehr", profil: "mehr", themen: "mehr", mehr: "mehr", rechner: "mehr"
   };
   function tabMarkieren(name) {
     const tab = TAB_VON[name] || "";
@@ -135,10 +135,13 @@
     nachrichten: "M4 4h16a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 17H9l-5 4v-4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 4Z",
     profil: "M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 10.5c4.6 0 8 2.4 8 6V21H4v-1.5c0-3.6 3.4-6 8-6Z",
     themen: "M4 4h7v7H4Zm9 0h7v7h-7ZM4 13h7v7H4Zm9 0h7v7h-7Z",
+    rechner: "M7 2h10a2.5 2.5 0 0 1 2.5 2.5v15A2.5 2.5 0 0 1 17 22H7a2.5 2.5 0 0 1-2.5-2.5v-15A2.5 2.5 0 0 1 7 2Zm.5 2.5v4.5h9V4.5Zm0 7.5v2.4h2.4V12Zm3.3 0v2.4h2.4V12Zm3.3 0v2.4h2.4V12Zm-6.6 3.6V18h2.4v-2.4Zm3.3 0V18h2.4v-2.4Zm3.3 0V18h2.4v-2.4Z",
     abmelden: "M10 4H5v16h5v-2.5H7.5v-11H10Zm4.5 3 5 5-5 5-1.8-1.8 2-1.9H9v-2.6h5.7l-2-1.9Z"
   };
   function symbol(name, klasse) {
-    return svg("svg", { viewBox: "0 0 24 24", class: klasse || "symbol", "aria-hidden": "true" }, [svg("path", { d: SYMBOLE[name] })]);
+    const attrs = { d: SYMBOLE[name] };
+    if (name === "rechner") attrs["fill-rule"] = "evenodd";
+    return svg("svg", { viewBox: "0 0 24 24", class: klasse || "symbol", "aria-hidden": "true" }, [svg("path", attrs)]);
   }
 
   // ---------- Daten laden ----------
@@ -272,7 +275,8 @@
         el("div", { class: "start__raster" }, [
           ligaPlatz,
           menueKarte({ href: "#duelle", symbol: "duelle", titel: "Duelle", unter: duellUnter, klasse: "menue-karte--duelle" }),
-          menueKarte({ href: "#feed", symbol: "feed", titel: "Feed", unter: feedUnter, klasse: "menue-karte--feed" })
+          menueKarte({ href: "#feed", symbol: "feed", titel: "Feed", unter: feedUnter, klasse: "menue-karte--feed" }),
+          menueKarte({ href: "#rechner", symbol: "rechner", titel: "Taschenrechner", unter: "TI-Nspire-Befehle üben", klasse: "menue-karte--rechner" })
         ])
       ])
     ], "Start");
@@ -345,6 +349,7 @@
     const ungelesen = document.getElementById("ungelesen-badge");
     const n = ungelesen && !ungelesen.hidden ? Number(ungelesen.textContent) || 0 : 0;
     const eintraege = [
+      { href: "#rechner", symbol: "rechner", titel: "Taschenrechner", unter: "TI-Nspire-Befehle üben" },
       { href: "#rangliste", symbol: "rangliste", titel: "Rangliste", unter: "XP und Elo im ganzen Kurs" },
       { href: "#liga", symbol: "liga", titel: "Liga", unter: "Wochen-XP, Auf- und Abstieg" },
       { href: "#boss", symbol: "boss", titel: "Kurs-Boss", unter: "Gemeinsam gegen den Wochenboss" }
