@@ -1,0 +1,59 @@
+// Schreibt den Achievement-Katalog und die Lernpfad-Lektionen in supabase/09-erfolge.sql
+// (zwischen "-- KATALOG-ANFANG" und "-- KATALOG-ENDE"). Prüft dabei Icons und Metriken.
+// Aufruf: node werkzeuge/erfolge-sql.js
+const fs = require("fs");
+const path = require("path");
+global.window = {};
+for (const f of ["erfolge-daten.js", "lernpfad-daten.js"]) {
+  eval(fs.readFileSync(path.join(__dirname, "..", "js", f), "utf8"));
+}
+const E = window.ERFOLGE;
+const METRIKEN = [
+  "xp", "streak", "lerntage", "lektionen", "aufgaben", "videos", "runde_perfekt", "wochenende", "einheiten", "tests_perfekt",
+  "tag_xp", "test_abschnitte", "abschnitt_analysis", "abschnitt_integralrechnung", "abschnitt_geometrie", "abschnitt_stochastik",
+  "siege", "elo", "duelle", "gegner", "comeback", "duell_serie", "duell_perfekt", "elo_koenig",
+  "boss", "liga", "liga_sieg", "gold_sieg", "boss_mvp", "endboss",
+  "feed_richtig", "feed_minuten", "nachrichten", "kommentare", "likes", "geteilt", "profilbild",
+  "karten", "gs_verdient", "kaeufe", "ausgeruestet", "tausch", "geschenkt", "fraktal_stufe", "fraktal_gold", "karten_legendaer",
+  "nachteule", "frueh", "neujahr", "remis", "duell_knapp", "rache", "tag_314", "lektion_versuche", "meme_likes"
+];
+const q = (s) => "'" + String(s).replace(/'/g, "''") + "'";
+const ids = new Set();
+const zeilen = [];
+for (const e of E.liste) {
+  if (ids.has(e.id)) throw new Error("Doppelte ID " + e.id);
+  ids.add(e.id);
+  if (!/^[a-z0-9-]{1,30}$/.test(e.id)) throw new Error("Ungültige ID " + e.id);
+  if (!E.icons[e.icon]) throw new Error("Unbekanntes Icon " + e.icon + " bei " + e.id);
+  if (!METRIKEN.includes(e.metrik)) throw new Error("Unbekannte Metrik " + e.metrik + " bei " + e.id);
+  if (e.stufen) {
+    if (e.stufen.length !== 5) throw new Error("Fünf Stufen nötig bei " + e.id);
+    e.stufen.forEach((s, i) => zeilen.push(`  (${q(e.id)}, ${i + 1}, ${q(e.metrik)}, ${s}, ${E.stufen[i].belohnung}, ${i >= e.badgeAb})`));
+  } else {
+    if (!E.belohnung[e.schwer]) throw new Error("Unbekannte Schwierigkeit bei " + e.id);
+    zeilen.push(`  (${q(e.id)}, 1, ${q(e.metrik)}, ${e.schwelle}, ${E.belohnung[e.schwer]}, ${e.schwer === "schwer"})`);
+  }
+}
+const lektionen = [];
+window.LERNPFAD.forEach((a) => a.einheiten.forEach((ein) => ein.lektionen.forEach((l) => {
+  lektionen.push(`  (${q(l.id)}, ${q(ein.id)}, ${q(a.id)}, ${l.typ === "test"})`);
+})));
+
+const block = [
+  "-- KATALOG-ANFANG (erzeugt von werkzeuge/erfolge-sql.js, nicht von Hand ändern)",
+  "delete from public.erfolge_katalog;",
+  "insert into public.erfolge_katalog (erfolg, stufe, metrik, schwelle, belohnung, badge) values",
+  zeilen.join(",\n") + ";",
+  "",
+  "delete from public.lernpfad_lektionen;",
+  "insert into public.lernpfad_lektionen (lektion, einheit, abschnitt, test) values",
+  lektionen.join(",\n") + ";",
+  "-- KATALOG-ENDE"
+].join("\n");
+
+const datei = path.join(__dirname, "..", "supabase", "09-erfolge.sql");
+const alt = fs.readFileSync(datei, "utf8");
+const neu = alt.replace(/-- KATALOG-ANFANG[\s\S]*?-- KATALOG-ENDE/, block);
+if (neu === alt && !alt.includes(block)) throw new Error("Marker im SQL-Skript nicht gefunden");
+fs.writeFileSync(datei, neu);
+console.log(`${E.liste.length} Achievements, ${zeilen.length} Katalogzeilen, ${lektionen.length} Lektionen geschrieben.`);
