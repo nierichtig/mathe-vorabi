@@ -44,3 +44,5 @@
   .start-tabs a, .duell-tabs a { padding-inline: 10px; font-size: var(--text-sm); }
   .schnell__link { hyphens: auto; overflow-wrap: anywhere; font-size: 0.7rem; }
 }
+.feed-tabs a { white-space: nowrap; }
+.erklaer-feedtabs { margin-bottom: var(--space-md); }

@@ -364,6 +364,7 @@
     if (window.MatheVideos && window.MatheVideos.route(h)) return;
     if (window.MatheMenue && window.MatheMenue.route(h)) return;
     if (window.MatheFeed && window.MatheFeed.route(h)) return;
+    if (window.MatheErklaeren && window.MatheErklaeren.route(h)) return;
     if (window.MatheRechner && window.MatheRechner.route(h)) return;
     if (window.Lernpfad && window.Lernpfad.route(h)) return;
     if (h === "rangliste") return ansichtRangliste();

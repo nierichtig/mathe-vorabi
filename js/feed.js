@@ -828,7 +828,8 @@
     const el = K().el;
     return el("nav", { class: "feed-tabs", "aria-label": "Feed" }, [
       el("a", { href: "#feed", "aria-current": aktiv === "alle" ? "page" : null, text: "Für dich", onclick: function () { if (location.hash === "#feed") ansicht(); } }),
-      el("a", { href: "#feed-likes", "aria-current": aktiv === "likes" ? "page" : null, text: "Gelikt", onclick: function () { if (location.hash === "#feed-likes") ansichtLikes(); } })
+      el("a", { href: "#feed-likes", "aria-current": aktiv === "likes" ? "page" : null, text: "Gelikt", onclick: function () { if (location.hash === "#feed-likes") ansichtLikes(); } }),
+      el("a", { href: "#erklaeren", text: "Erklären" })
     ]);
   }
 
