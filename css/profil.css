@@ -12,9 +12,8 @@
 .profil-banner__info { position: absolute; top: var(--space-sm); right: var(--space-sm); z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: oklch(99% 0.005 95 / 0.88); color: var(--color-ink); font: 700 1.15rem/1 Georgia, "Times New Roman", serif; font-style: italic; box-shadow: 0 2px 0 oklch(20% 0.014 255 / 0.18); cursor: pointer; backdrop-filter: blur(4px); }
 .profil-banner__info:hover { background: var(--color-card); }
 .profil-banner__info:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
-.profil-banner--leer { display: grid; place-items: center; background: var(--grain), repeating-linear-gradient(135deg, var(--color-paper-2) 0 18px, var(--color-paper-3) 18px 36px); }
-.profil-banner__leer { display: grid; justify-items: center; gap: var(--space-sm); text-align: center; font: 600 var(--text-lg)/1.2 var(--font-display); color: var(--color-muted); }
-.profil-banner__leer p { margin: 0; }
+.profil-banner--leer { background: var(--color-banner-leer, var(--color-accent-2)); box-shadow: none; }
+.profil-banner__waehlen { position: absolute; right: var(--space-sm); bottom: var(--space-sm); }
 
 /* ---------- Kopf ---------- */
 .profil-kopf { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: var(--space-md) var(--space-lg); margin-top: calc(-1 * var(--space-2xl)); padding-inline: var(--space-lg); position: relative; }

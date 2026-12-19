@@ -1,0 +1,48 @@
+/* Handyansicht: nichts darf über den rechten Rand ragen.
+   Grid-Spalten mit "auto" wachsen sonst auf die Breite des breitesten Kinds. */
+.duell-seite, .erfolge-seite, .profil-seite, .shop-seite, .video-seite { grid-template-columns: minmax(0, 1fr); }
+.fraktal-seite { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); }
+#app > * > * { min-width: 0; }
+.feld__zeile { flex-wrap: wrap; }
+.feld__zeile > select, .feld__zeile > input { flex: 1 1 12rem; min-width: 0; }
+.tausch-neu select { min-width: 0; }
+
+@media (max-width: 40rem) {
+  .fraktal-seite { grid-template-columns: minmax(0, 1fr); }
+
+  /* Kopfleiste: Zahlen teilen sich die Breite, Sprechblase und Profilbild bleiben drin */
+  .topbar .topbar__inner { gap: var(--space-2xs); padding-inline: 10px; }
+  .status { flex: 1 1 auto; min-width: 0; justify-content: space-between; margin-right: 0; }
+  .status__eintrag { min-width: 0; padding: 0; font-size: 0.95rem; }
+  .status__link { margin: 0; padding: 0 5px; gap: 3px; min-height: 44px; }
+  .status__form { width: 20px; height: 20px; }
+  .kopf-nachrichten { margin-left: 0; width: 38px; height: 44px; }
+  .kopf-profil__knopf { width: 36px; height: 36px; }
+
+  /* Reiter: füllen die Breite, scrollen notfalls seitlich statt abgeschnitten zu werden */
+  .start-tabs, .duell-tabs, .feed-tabs { display: flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .start-tabs::-webkit-scrollbar, .duell-tabs::-webkit-scrollbar, .feed-tabs::-webkit-scrollbar { display: none; }
+  .start-tabs a, .duell-tabs a { flex: 1 0 auto; text-align: center; white-space: nowrap; padding-inline: var(--space-md); }
+  .start-tabs, .duell-tabs { justify-self: stretch; }
+
+  /* Shop-Kopf: Kontostand unter die Überschrift */
+  .shop-kopf { align-items: center; }
+  .gs-konto { max-width: 100%; }
+}
+@media (max-width: 22rem) {
+  .gs-symbol { display: none; }
+  .status__eintrag--gs .gs-symbol { display: inline; width: 24px; height: 12px; }
+}
+
+/* Profil: Name und Zahnrad stehen unter dem Banner, nur das Profilbild ragt hinein */
+.profil-kopf { align-items: start; }
+.profil-kopf__text, .profil-kopf__aktionen { padding-top: calc(var(--space-2xl) + var(--space-xs)); }
+.profil-banner__waehlen { top: var(--space-sm); bottom: auto; }
+@media (max-width: 40rem) {
+  .profil-kopf__text { padding-top: calc(3.5rem + var(--space-xs)); }
+  .profil-kopf__aktionen { padding-top: 0; }
+  .start-tabs a, .duell-tabs a { padding-inline: 10px; font-size: var(--text-sm); }
+  .schnell__link { hyphens: auto; overflow-wrap: anywhere; font-size: 0.7rem; }
+}
+.feed-tabs a { white-space: nowrap; }
+.erklaer-feedtabs { margin-bottom: var(--space-md); }

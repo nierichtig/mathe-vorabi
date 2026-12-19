@@ -618,6 +618,8 @@
         if (!richtig) det.open = true;
         text.push(det);
       }
+      const teilen = window.MatheSozial && window.MatheSozial.teilenKnopf(a, { titel: einheit.titel, id: einheit.id }, "btn btn--quiet btn--klein lektion__teilen");
+      if (teilen) text.push(teilen);
       fussSetzen([el("div", { class: "lektion__fuss-innen" }, [el("div", { class: "urteil__text" }, text), knopf])], richtig ? "richtig" : "falsch");
       knopf.focus({ preventScroll: true });
     }

@@ -1,0 +1,92 @@
+/* App-Farbpaletten aus dem Shop (Platz appfarbe, data-appfarbe auf <html>).
+ * Farben für Knöpfe, Tabs, Lernpfad-Abschnitte. Papierfarbe nur ohne App-Design,
+ * damit Tafel, Nacht, Karo- und Millimeterpapier ihren Hintergrund behalten. */
+html[data-appfarbe="minzeis"] {
+  --color-accent: #7fe0b0; --color-accent-deep: #3fae7c; --color-accent-ink: #0f2a1d;
+  --color-accent-2: #2a8c6b; --color-accent-3: #f29e7d; --color-focus: #2a8c6b; --color-mint: #7fe0b0;
+  --color-pfad-analysis: #2a8c6b; --color-pfad-analysis-deep: #1e644d; --color-pfad-analysis-ink: oklch(20% 0.014 255);
+  --color-pfad-integral: #7fe0b0; --color-pfad-integral-deep: #5ba17e; --color-pfad-integral-ink: oklch(20% 0.014 255);
+  --color-pfad-geometrie: #9ac7e8; --color-pfad-geometrie-deep: #6e8fa7; --color-pfad-geometrie-ink: oklch(20% 0.014 255);
+  --color-pfad-stochastik: #f29e7d; --color-pfad-stochastik-deep: #ae7159; --color-pfad-stochastik-ink: oklch(20% 0.014 255);
+}
+html[data-appfarbe="minzeis"]:not([data-design]) {
+  --color-paper: #f2f7f3; --color-paper-2: #dfece3; --color-paper-3: #d2e4d8; --color-card: #fbfdfb; --color-sheet: #fbfdfb; --color-rule: #c9ddd0; --color-edge: #b9d1c1;
+}
+html[data-appfarbe="ozean"] {
+  --color-accent: #4fd3e0; --color-accent-deep: #1f9aaa; --color-accent-ink: #08242b;
+  --color-accent-2: #1a5fb4; --color-accent-3: #f2a65a; --color-focus: #1a5fb4; --color-mint: #4fd3e0;
+  --color-pfad-analysis: #1a5fb4; --color-pfad-analysis-deep: #124481; --color-pfad-analysis-ink: oklch(99% 0.005 95);
+  --color-pfad-integral: #4fd3e0; --color-pfad-integral-deep: #3897a1; --color-pfad-integral-ink: oklch(20% 0.014 255);
+  --color-pfad-geometrie: #7cc6a4; --color-pfad-geometrie-deep: #598e76; --color-pfad-geometrie-ink: oklch(20% 0.014 255);
+  --color-pfad-stochastik: #f2a65a; --color-pfad-stochastik-deep: #ae7740; --color-pfad-stochastik-ink: oklch(20% 0.014 255);
+}
+html[data-appfarbe="ozean"]:not([data-design]) {
+  --color-paper: #eff6f8; --color-paper-2: #d9eaef; --color-paper-3: #cbe1e8; --color-card: #fafdfe; --color-sheet: #fafdfe; --color-rule: #c2dbe3; --color-edge: #afcdd7;
+}
+html[data-appfarbe="kirschbluete"] {
+  --color-accent: #ff9ec0; --color-accent-deep: #d4648c; --color-accent-ink: #3a0f1f;
+  --color-accent-2: #a33a63; --color-accent-3: #f6c26b; --color-focus: #a33a63; --color-mint: #ff9ec0;
+  --color-pfad-analysis: #a33a63; --color-pfad-analysis-deep: #752947; --color-pfad-analysis-ink: oklch(99% 0.005 95);
+  --color-pfad-integral: #ff9ec0; --color-pfad-integral-deep: #b7718a; --color-pfad-integral-ink: oklch(20% 0.014 255);
+  --color-pfad-geometrie: #c8a2e8; --color-pfad-geometrie-deep: #9074a7; --color-pfad-geometrie-ink: oklch(20% 0.014 255);
+  --color-pfad-stochastik: #f6c26b; --color-pfad-stochastik-deep: #b18b4d; --color-pfad-stochastik-ink: oklch(20% 0.014 255);
+}
+html[data-appfarbe="kirschbluete"]:not([data-design]) {
+  --color-paper: #fbf3f4; --color-paper-2: #f3e1e4; --color-paper-3: #ecd4d9; --color-card: #fffafb; --color-sheet: #fffafb; --color-rule: #ebcdd3; --color-edge: #dfbac2;
+}
+html[data-appfarbe="lavendel"] {
+  --color-accent: #b9a4ff; --color-accent-deep: #7c62d6; --color-accent-ink: #1c1240;
+  --color-accent-2: #5b3fc4; --color-accent-3: #ff9f8a; --color-focus: #5b3fc4; --color-mint: #b9a4ff;
+  --color-pfad-analysis: #5b3fc4; --color-pfad-analysis-deep: #412d8d; --color-pfad-analysis-ink: oklch(99% 0.005 95);
+  --color-pfad-integral: #b9a4ff; --color-pfad-integral-deep: #8576b7; --color-pfad-integral-ink: oklch(20% 0.014 255);
+  --color-pfad-geometrie: #7fd1c7; --color-pfad-geometrie-deep: #5b968f; --color-pfad-geometrie-ink: oklch(20% 0.014 255);
+  --color-pfad-stochastik: #ff9f8a; --color-pfad-stochastik-deep: #b77263; --color-pfad-stochastik-ink: oklch(20% 0.014 255);
+}
+html[data-appfarbe="lavendel"]:not([data-design]) {
+  --color-paper: #f5f3fa; --color-paper-2: #e6e1f2; --color-paper-3: #dad3ec; --color-card: #fdfcff; --color-sheet: #fdfcff; --color-rule: #d4cce8; --color-edge: #c3b8de;
+}
+html[data-appfarbe="kuerbis"] {
+  --color-accent: #ffab4c; --color-accent-deep: #d97a17; --color-accent-ink: #2a1500;
+  --color-accent-2: #b4501d; --color-accent-3: #5d8fd6; --color-focus: #b4501d; --color-mint: #ffab4c;
+  --color-pfad-analysis: #b4501d; --color-pfad-analysis-deep: #813914; --color-pfad-analysis-ink: oklch(99% 0.005 95);
+  --color-pfad-integral: #ffab4c; --color-pfad-integral-deep: #b77b36; --color-pfad-integral-ink: oklch(20% 0.014 255);
+  --color-pfad-geometrie: #6fae74; --color-pfad-geometrie-deep: #4f7d53; --color-pfad-geometrie-ink: oklch(20% 0.014 255);
+  --color-pfad-stochastik: #5d8fd6; --color-pfad-stochastik-deep: #42669a; --color-pfad-stochastik-ink: oklch(20% 0.014 255);
+}
+html[data-appfarbe="kuerbis"]:not([data-design]) {
+  --color-paper: #fbf4ec; --color-paper-2: #f2e3d2; --color-paper-3: #ead6c0; --color-card: #fffbf6; --color-sheet: #fffbf6; --color-rule: #e6d0b6; --color-edge: #d9bf9f;
+}
+html[data-appfarbe="tomate"] {
+  --color-accent: #ff6b57; --color-accent-deep: #c93a28; --color-accent-ink: #ffffff;
+  --color-accent-2: #c93a28; --color-accent-3: #f2b544; --color-focus: #c93a28; --color-mint: #ff6b57;
+  --color-pfad-analysis: #c93a28; --color-pfad-analysis-deep: #90291c; --color-pfad-analysis-ink: oklch(99% 0.005 95);
+  --color-pfad-integral: #ff6b57; --color-pfad-integral-deep: #b74d3e; --color-pfad-integral-ink: oklch(20% 0.014 255);
+  --color-pfad-geometrie: #3d8f8a; --color-pfad-geometrie-deep: #2b6663; --color-pfad-geometrie-ink: oklch(20% 0.014 255);
+  --color-pfad-stochastik: #f2b544; --color-pfad-stochastik-deep: #ae8230; --color-pfad-stochastik-ink: oklch(20% 0.014 255);
+}
+html[data-appfarbe="tomate"]:not([data-design]) {
+  --color-paper: #fbf4ef; --color-paper-2: #f2e2d9; --color-paper-3: #ead5ca; --color-card: #fffaf7; --color-sheet: #fffaf7; --color-rule: #e8cfc3; --color-edge: #dbbcad;
+}
+html[data-appfarbe="graphit"] {
+  --color-accent: #2b2e33; --color-accent-deep: #0e0f11; --color-accent-ink: #ffffff;
+  --color-accent-2: #4a6fa5; --color-accent-3: #a9adb4; --color-focus: #4a6fa5; --color-mint: #6b7079;
+  --color-pfad-analysis: #2b2e33; --color-pfad-analysis-deep: #1e2124; --color-pfad-analysis-ink: oklch(99% 0.005 95);
+  --color-pfad-integral: #6b7079; --color-pfad-integral-deep: #4d5057; --color-pfad-integral-ink: oklch(99% 0.005 95);
+  --color-pfad-geometrie: #4a6fa5; --color-pfad-geometrie-deep: #354f76; --color-pfad-geometrie-ink: oklch(99% 0.005 95);
+  --color-pfad-stochastik: #a9adb4; --color-pfad-stochastik-deep: #797c81; --color-pfad-stochastik-ink: oklch(20% 0.014 255);
+}
+html[data-appfarbe="graphit"]:not([data-design]) {
+  --color-paper: #f3f3f1; --color-paper-2: #e3e3df; --color-paper-3: #d8d8d3; --color-card: #fbfbfa; --color-sheet: #fbfbfa; --color-rule: #cfcfca; --color-edge: #bdbdb7;
+}
+/* Schrift auf Akzentflächen: helle oder dunkle Tinte je nach Palette */
+html[data-appfarbe] .feed-tabs a[aria-current="page"], html[data-appfarbe] .start-tabs a[aria-current="page"],
+html[data-appfarbe] .shop-kat__link[aria-current="page"], html[data-appfarbe] .leiste__tab[aria-current="page"] .leiste__symbol,
+html[data-appfarbe] .pkachel--level, html[data-appfarbe] .medaille--gekauft, html[data-appfarbe] .bilanz__wert--xp,
+html[data-appfarbe] .kopf-nachrichten[aria-current="page"], html[data-appfarbe] .abzeichen-vorschau, html[data-appfarbe] .deko-name__abzeichen,
+html[data-appfarbe] .video-start__play, html[data-appfarbe] .knoten--fertig .knoten__knopf { color: var(--color-accent-ink); }
+html[data-appfarbe] .shop-kat__link[aria-current="page"] .shop-kat__unter { color: inherit; opacity: 0.85; }
+
+/* Vorschau im Shop */
+.appfarbe-vorschau { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 132px; padding: 12px; border-radius: 16px; background: var(--v-p); box-shadow: inset 0 0 0 2px oklch(20% 0.014 255 / 0.08); }
+.appfarbe-vorschau span { aspect-ratio: 1; border-radius: 50%; box-shadow: 0 3px 0 oklch(20% 0.014 255 / 0.25); }
+.appfarbe-vorschau span:first-child { grid-column: 1 / -1; aspect-ratio: auto; height: 28px; border-radius: 10px; }

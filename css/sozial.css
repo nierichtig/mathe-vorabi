@@ -175,3 +175,20 @@ body.ist-postfach .footer { display: none; }
   .tage { grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: var(--space-sm); }
   .tabelle--rang td[data-label="Streak"] { display: flex; }
 }
+
+/* ---------- Anonyme Fragen, DM-Einstellungen ---------- */
+.avatar--anonym .avatar__initiale { background: var(--color-ink-2); color: var(--color-paper); }
+.dm__anonym-knopf { display: inline-flex; align-items: center; gap: var(--space-xs); justify-self: start; margin-bottom: var(--space-sm); }
+.dm-modus { display: grid; gap: var(--space-xs); margin: 0; padding: 0; border: 0; }
+.dm-modus legend { margin-bottom: var(--space-xs); font-weight: 600; }
+.dm-modus__wahl { display: flex; align-items: center; gap: var(--space-sm); min-height: 44px; padding: 0 var(--space-sm); border-radius: var(--radius-input); background: var(--color-paper-2); cursor: pointer; }
+.dm-modus__wahl input { width: 20px; height: 20px; accent-color: var(--color-accent-2); }
+.dm-modus__wahl:has(input:checked) { box-shadow: inset 0 0 0 2px var(--color-accent-2); }
+.dm-sperren { display: grid; gap: var(--space-xs); margin-top: var(--space-sm); }
+.dm-sperren__titel { margin: 0; font-size: var(--text-sm); color: var(--color-muted); }
+.dm-sperrliste { display: grid; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; max-height: 18rem; overflow-y: auto; }
+.dm-sperre { display: flex; align-items: center; gap: var(--space-sm); min-height: 44px; padding: 0 var(--space-xs); border-radius: var(--radius-input); cursor: pointer; }
+.dm-sperre:hover { background: var(--color-paper-2); }
+.dm-sperre input { width: 20px; height: 20px; accent-color: var(--color-accent-3); flex: none; }
+.dm__wahlzeile .dm__unter { margin-left: auto; font-size: var(--text-xs); color: var(--color-muted); }
+.lektion__teilen { justify-self: start; margin-top: var(--space-xs); }

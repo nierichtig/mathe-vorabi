@@ -245,7 +245,8 @@
       const loesung = a.typ === "zahl" && !richtig ? " Lösung: " + komma(a.loesung, 4) + "." : "";
       ergebnis.replaceChildren(
         el("p", { class: "feed-ergebnis__urteil" }, [richtig ? "Richtig!" : "Leider falsch." + loesung, " ", xpText]),
-        a.weg ? M.mathe(a.weg, "p") : null
+        a.weg ? M.mathe(a.weg, "p") : null,
+        window.MatheSozial ? window.MatheSozial.teilenKnopf(a, x.einheit ? { titel: x.einheit.titel, id: x.einheit.id } : null) : null
       );
       verbuchen(x.id, richtig, xpText);
     });
@@ -827,7 +828,8 @@
     const el = K().el;
     return el("nav", { class: "feed-tabs", "aria-label": "Feed" }, [
       el("a", { href: "#feed", "aria-current": aktiv === "alle" ? "page" : null, text: "Für dich", onclick: function () { if (location.hash === "#feed") ansicht(); } }),
-      el("a", { href: "#feed-likes", "aria-current": aktiv === "likes" ? "page" : null, text: "Gelikt", onclick: function () { if (location.hash === "#feed-likes") ansichtLikes(); } })
+      el("a", { href: "#feed-likes", "aria-current": aktiv === "likes" ? "page" : null, text: "Gelikt", onclick: function () { if (location.hash === "#feed-likes") ansichtLikes(); } }),
+      el("a", { href: "#erklaeren", text: "Erklären" })
     ]);
   }
 
