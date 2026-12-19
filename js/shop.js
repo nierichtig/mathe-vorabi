@@ -123,6 +123,9 @@
     const d = konto && konto.ausgeruestet && konto.ausgeruestet.design;
     if (d) document.documentElement.dataset.design = teil(d);
     else delete document.documentElement.dataset.design;
+    const f = konto && konto.ausgeruestet && konto.ausgeruestet.appfarbe;
+    if (f) document.documentElement.dataset.appfarbe = teil(f);
+    else delete document.documentElement.dataset.appfarbe;
   }
 
   // ---------- Aktionen ----------
@@ -441,6 +444,10 @@
       return el("span", { class: "rahmen rahmen--" + teil(a.id) }, [av]);
     }
     if (a.art === "design") return el("span", { class: "design-vorschau design-vorschau--" + teil(a.id), "aria-hidden": "true" }, [el("span"), el("span"), el("span")]);
+    if (a.art === "appfarbe") {
+      const f = (D().appfarben || {})[teil(a.id)] || { p: "#fff", a: "#ccc", s: [] };
+      return el("span", { class: "appfarbe-vorschau", style: "--v-p:" + f.p, "aria-hidden": "true" }, [el("span", { style: "background:" + f.a })].concat(f.s.map(function (c) { return el("span", { style: "background:" + c }); })));
+    }
     const symbole = { "extra:streak-schutz": "M12 2.5 20 5.5v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6Z", "extra:leben": "M12 20.6s-8.4-4.9-8.4-11a4.7 4.7 0 0 1 8.4-2.9 4.7 4.7 0 0 1 8.4 2.9c0 6.1-8.4 11-8.4 11Z", "extra:kartenpaket": "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm5 5-1.3 2.7-3 .4 2.2 2-.6 3L12 14.7l2.7 1.4-.6-3 2.2-2-3-.4Z" };
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("class", "extra-vorschau extra-vorschau--" + teil(a.id)); svg.setAttribute("aria-hidden", "true");

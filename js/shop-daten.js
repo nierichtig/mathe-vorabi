@@ -19,7 +19,7 @@ window.SHOP_DATEN = {
   kategorien: [
     { id: "fraktale", name: "Fraktale", unter: "Statussymbole für dein Profil" },
     { id: "profil", name: "Profil", unter: "Titel, Namensfarbe, Rahmen, Abzeichen" },
-    { id: "designs", name: "App-Designs", unter: "Tafel, Karopapier, Millimeterpapier, Nacht" },
+    { id: "designs", name: "App-Designs", unter: "Farbpaletten, Tafel, Karopapier, Nacht" },
     { id: "extras", name: "Extras", unter: "Streak-Schutz, Leben, Kartenpakete" }
   ],
 
@@ -77,6 +77,15 @@ window.SHOP_DATEN = {
     { id: "abzeichen:wurzel", art: "abzeichen", kat: "profil", name: "Abzeichen √", zeichen: "√", preis: 25 },
     { id: "abzeichen:phi", art: "abzeichen", kat: "profil", name: "Abzeichen φ", zeichen: "φ", preis: 25 },
 
+    // ---------- App-Farbpaletten (css/paletten.css, Preise auch in supabase/11-erklaeren-dm.sql) ----------
+    { id: "appfarbe:minzeis", art: "appfarbe", kat: "designs", name: "Farbpalette Minzeis", preis: 80, text: "Frisches Grün, ruhig für lange Lernabende." },
+    { id: "appfarbe:ozean", art: "appfarbe", kat: "designs", name: "Farbpalette Ozean", preis: 80, text: "Türkis und tiefes Blau." },
+    { id: "appfarbe:kirschbluete", art: "appfarbe", kat: "designs", name: "Farbpalette Kirschblüte", preis: 80, text: "Rosa mit dunklem Beerenton." },
+    { id: "appfarbe:lavendel", art: "appfarbe", kat: "designs", name: "Farbpalette Lavendel", preis: 80, text: "Sanftes Lila, kühles Grau." },
+    { id: "appfarbe:kuerbis", art: "appfarbe", kat: "designs", name: "Farbpalette Kürbis", preis: 80, text: "Warmes Orange wie im Herbst." },
+    { id: "appfarbe:tomate", art: "appfarbe", kat: "designs", name: "Farbpalette Tomate", preis: 80, text: "Kräftiges Rot mit Creme." },
+    { id: "appfarbe:graphit", art: "appfarbe", kat: "designs", name: "Farbpalette Graphit", preis: 150, text: "Fast schwarz-weiß, nur ein Hauch Blau." },
+
     // ---------- App-Designs ----------
     { id: "design:tafel", art: "design", kat: "designs", name: "Tafel", preis: 120, text: "Dunkelgrüne Schultafel mit Kreide." },
     { id: "design:karopapier", art: "design", kat: "designs", name: "Karopapier", preis: 120, text: "Wie im Matheheft, 5-mm-Kästchen." },
@@ -89,6 +98,17 @@ window.SHOP_DATEN = {
     { id: "extra:kartenpaket", art: "verbrauch", kat: "extras", name: "Kartenpaket", preis: 40, text: "3 zufällige Sammelkarten." },
     { id: "extra:tipp", art: "verbrauch", kat: "extras", name: "Tipp", preis: 3, versteckt: true, text: "Zeigt in einer Aufgabe den ersten Schritt des Lösungswegs." }
   ],
+
+  // Vorschaufarben der App-Farbpaletten: Papier, Akzent, vier Abschnitte. Die echten Werte stehen in css/paletten.css.
+  appfarben: {
+    minzeis: { p: "#f2f7f3", a: "#7fe0b0", s: ["#2a8c6b", "#7fe0b0", "#9ac7e8", "#f29e7d"] },
+    ozean: { p: "#eff6f8", a: "#4fd3e0", s: ["#1a5fb4", "#4fd3e0", "#7cc6a4", "#f2a65a"] },
+    kirschbluete: { p: "#fbf3f4", a: "#ff9ec0", s: ["#a33a63", "#ff9ec0", "#c8a2e8", "#f6c26b"] },
+    lavendel: { p: "#f5f3fa", a: "#b9a4ff", s: ["#5b3fc4", "#b9a4ff", "#7fd1c7", "#ff9f8a"] },
+    kuerbis: { p: "#fbf4ec", a: "#ffab4c", s: ["#b4501d", "#ffab4c", "#6fae74", "#5d8fd6"] },
+    tomate: { p: "#fbf4ef", a: "#ff6b57", s: ["#c93a28", "#ff6b57", "#3d8f8a", "#f2b544"] },
+    graphit: { p: "#f3f3f1", a: "#2b2e33", s: ["#2b2e33", "#6b7079", "#4a6fa5", "#a9adb4"] }
+  },
 
   // Farben für Fraktale: Hintergrund und bis zu drei Linienfarben.
   paletten: {
