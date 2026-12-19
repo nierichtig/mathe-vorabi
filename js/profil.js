@@ -245,12 +245,9 @@
     const P = window.Fraktale ? window.Fraktale.palette(d.palette || "karton") : { bg: "#f7f2e6" };
     const info = el("button", { class: "profil-banner__info", type: "button", "aria-label": "Infos zum Fraktal", onclick: function (e) { e.stopPropagation(); infoFenster(f); } }, [el("span", { "aria-hidden": "true", text: "i" })]);
     if (!f) {
-      return el("section", { class: "profil-banner profil-banner--leer", "aria-label": "Fraktal" }, [
-        el("div", { class: "profil-banner__leer" }, [
-          el("p", { text: ich ? "Noch kein Fraktal" : "Kein Fraktal" }),
-          ich ? el("a", { class: "btn btn--primary btn--klein", href: "#shop-fraktale", text: "Fraktal aussuchen" }) : null
-        ]),
-        info
+      // Ohne Fraktal: schlichte einfarbige Fläche wie ein leeres Titelbild.
+      return el("section", { class: "profil-banner profil-banner--leer", "aria-label": "Profilbanner" }, [
+        ich ? el("a", { class: "btn btn--klein profil-banner__waehlen", href: "#shop-fraktale", text: "Fraktal aussuchen" }) : null
       ]);
     }
     const bild = Sh().fraktalBild(f, eintrag, 720);

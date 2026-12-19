@@ -415,7 +415,7 @@
       }));
       const liste = D().artikel.filter(function (a) { return a.kat === aktiv && !a.versteckt; });
       const raster = el("ul", { class: "shop-raster" + (aktiv === "fraktale" ? " shop-raster--fraktale" : "") }, liste.map(function (a) { return el("li", null, [artikelKarte(a, meldung)]); }));
-      huelle.replaceChildren(kopf("Shop"), tabs("shop"), katNav, meldung, raster, aktiv === "extras" ? verdienenBlock() : null);
+      huelle.replaceChildren.apply(huelle, [kopf("Shop"), tabs("shop"), katNav, meldung, raster, aktiv === "extras" ? verdienenBlock() : null].filter(Boolean));
     });
   }
 
