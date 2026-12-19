@@ -283,7 +283,7 @@
     const k = K(), el = k.el;
     k.navMarkieren("erfolge");
     const huelle = el("div", { class: "erfolge-seite", "aria-live": "polite" }, [el("p", { class: "laden", role: "status", text: "Achievements werden geladen." })]);
-    k.seite([el("div", { class: "kopf kopf--schmal" }, [el("a", { class: "zurueck", href: "#mehr", text: "Mehr" }), el("h1", { text: "Achievements" })]), huelle], "Achievements");
+    k.seite([el("div", { class: "kopf kopf--schmal" }, [el("a", { class: "zurueck", href: "#profil", text: "Profil" }), el("h1", { text: "Achievements" })]), huelle], "Achievements");
 
     pruefen().then(function (neu) {
       if (!huelle.isConnected) return;

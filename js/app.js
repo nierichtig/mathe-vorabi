@@ -4,7 +4,6 @@
   const SPEICHER_KEY = "mathe-vorabi-v1";
   const XP = { mc: 10, zahl: 15 };
   const XP_PRO_LEVEL = 100;
-  const RUNDE_LAENGE = 5;
 
   const app = document.getElementById("app");
   const xpAnzeige = document.getElementById("xp-gesamt");
@@ -101,12 +100,7 @@
     window.scrollTo(0, 0);
   }
 
-  function speicherHinweis() {
-    if (speicherOk) return null;
-    return el("p", { class: "hinweis hinweis--fehler", role: "alert", text: "Dein Browser lässt kein Speichern zu (zum Beispiel im privaten Modus). Du kannst üben, aber XP gehen beim Schließen verloren." });
-  }
-
-  // ---------- Runden speichern ----------
+  // ---------- XP verbuchen ----------
   function rundeVerbuchen(id, richtige, gesamt, neuerXp) {
     const s = themaStand(id);
     s.runden++;
@@ -114,24 +108,6 @@
     s.gesamt += gesamt;
     s.beste = s.beste == null ? richtige : Math.max(s.beste, richtige);
     stand.xp = neuerXp;
-  }
-
-  async function speichereRunde(id, richtige, gesamt, xp) {
-    if (!online) {
-      rundeVerbuchen(id, richtige, gesamt, stand.xp + xp);
-      sichern();
-      return;
-    }
-    const antwort = await sb.rpc("runde_abschliessen", { p_thema: id, p_richtig: richtige, p_gesamt: gesamt, p_xp: xp });
-    if (antwort.error) throw antwort.error;
-    const zeile = Array.isArray(antwort.data) ? antwort.data[0] : antwort.data;
-    rundeVerbuchen(id, richtige, gesamt, zeile ? zeile.xp : stand.xp + xp);
-  }
-
-  // Nach jeder gespeicherten Runde: Streak und Lerntag (js/sozial.js).
-  async function speichereRundeMitStreak(id, richtige, gesamt, xp) {
-    await speichereRunde(id, richtige, gesamt, xp);
-    if (window.MatheSozial) window.MatheSozial.rundeGespeichert(xp);
   }
 
   function fehlerText(f) {
@@ -241,276 +217,6 @@
     ], "Fehler");
   }
 
-  // ---------- Ansicht: Themen ----------
-  function empfohlenesThema() {
-    // Das Thema mit der niedrigsten Trefferquote, ungespielte zuerst.
-    let best = null, wert = Infinity;
-    window.THEMEN.forEach(function (t) {
-      const s = stand.themen[t.id];
-      const q = !s || s.gesamt === 0 ? -1 : s.richtig / s.gesamt;
-      if (q < wert) { wert = q; best = t.id; }
-    });
-    return best;
-  }
-
-  function namensFormular() {
-    const input = el("input", { id: "name", name: "nickname", type: "text", autocomplete: "nickname", maxlength: "24", required: "" });
-    const fehler = el("p", { class: "feld__hilfe", id: "name-hilfe", "aria-live": "polite" });
-    input.setAttribute("aria-describedby", "name-hilfe");
-    const form = el("form", {
-      class: "name-form", novalidate: "", onsubmit: function (e) {
-        e.preventDefault();
-        const v = input.value.trim();
-        if (!v) { fehler.textContent = "Gib einen Namen ein, damit wir dich später in der Rangliste finden."; input.setAttribute("aria-invalid", "true"); input.focus(); return; }
-        stand.name = v; sichern(); route();
-      }
-    }, [
-      el("label", { for: "name", text: "Wie sollen dich die anderen in der Rangliste sehen?" }),
-      el("div", { class: "feld__zeile" }, [input, el("button", { class: "btn btn--quiet", type: "submit", text: "Speichern" })]),
-      fehler
-    ]);
-    return form;
-  }
-
-  function ansichtThemen() {
-    navMarkieren("themen");
-    const lv = level(stand.xp);
-    const imLevel = stand.xp % XP_PRO_LEVEL;
-    const empf = empfohlenesThema();
-
-    const kopf = el("div", { class: "kopf" }, [
-      el("div", null, [
-        el("h1", { text: stand.name ? "Hallo " + stand.name + ", was übst du heute?" : "Was übst du heute?" }),
-        el("p", { class: "lead", text: "5 Aufgaben pro Runde. 10 XP fürs Ankreuzen, 15 XP fürs Rechnen." })
-      ]),
-      el("dl", { class: "stand" }, [
-        el("div", null, [el("dt", { text: "Level" }), el("dd", { class: "num", text: String(lv) })]),
-        el("div", null, [el("dt", { text: "Bis Level " + (lv + 1) }), el("dd", { class: "num", text: (XP_PRO_LEVEL - imLevel) + " XP" })]),
-        el("div", { class: "stand__balken" }, [
-          el("progress", { max: String(XP_PRO_LEVEL), value: String(imLevel), "aria-label": "Fortschritt im aktuellen Level" })
-        ])
-      ])
-    ]);
-
-    const zeilen = window.THEMEN.map(function (t) {
-      const s = stand.themen[t.id];
-      const quote = s && s.gesamt ? Math.round((s.richtig / s.gesamt) * 100) + " %" : "–";
-      const beste = s && s.beste != null ? s.beste + " / " + RUNDE_LAENGE : "–";
-      const istEmpf = t.id === empf;
-      return el("tr", { class: istEmpf ? "ist-empfohlen" : "" }, [
-        el("th", { scope: "row" }, [
-          el("a", { class: "zeile-link", href: "#runde-" + t.id, text: t.titel }),
-          el("span", { class: "zeile-kurz", text: istEmpf ? "Empfohlen: " + t.kurz : t.kurz })
-        ]),
-        el("td", { class: "formel", "data-label": "Leitformel" }, [mathe("$" + t.formel + "$")]),
-        el("td", { class: "num nebensache", "data-label": "Aufgaben", text: String(t.aufgaben.length) }),
-        el("td", { class: "num", "data-label": "Runden", text: s ? String(s.runden) : "0" }),
-        el("td", { class: "num", "data-label": "Beste Runde", text: beste }),
-        el("td", { class: "num", "data-label": "Trefferquote", text: quote })
-      ]);
-    });
-
-    const tabelle = el("section", { class: "sheet", "aria-labelledby": "themen-titel" }, [
-      el("div", { class: "sheet__kopf" }, [
-        el("h2", { id: "themen-titel", text: "Themen fürs Vorabi" }),
-        el("p", { class: "sheet__meta", text: online ? "Dein Stand" : "Stand dieses Geräts" })
-      ]),
-      el("table", { class: "tabelle" }, [
-        el("thead", null, [el("tr", null, [
-          el("th", { scope: "col", text: "Thema" }),
-          el("th", { scope: "col", text: "Leitformel" }),
-          el("th", { scope: "col", class: "num", text: "Aufgaben" }),
-          el("th", { scope: "col", class: "num", text: "Runden" }),
-          el("th", { scope: "col", class: "num", text: "Beste Runde" }),
-          el("th", { scope: "col", class: "num", text: "Trefferquote" })
-        ])]),
-        el("tbody", null, zeilen)
-      ]),
-      null
-    ]);
-
-    const teile = [speicherHinweis(), window.MatheSozial ? window.MatheSozial.streakHinweis() : null, kopf];
-    if (!online && !stand.name) teile.push(namensFormular());
-    teile.push(tabelle);
-    seite(teile.filter(Boolean), "Themen");
-  }
-
-  // ---------- Ansicht: Runde ----------
-  function ansichtRunde(id) {
-    navMarkieren("");
-    const thema = window.THEMEN.find(function (t) { return t.id === id; });
-    if (!thema) return ansichtFehler("Dieses Thema gibt es nicht.");
-
-    const aufgaben = mischen(thema.aufgaben).slice(0, RUNDE_LAENGE);
-    const ergebnisse = [];
-    let index = 0;
-
-    const kopf = el("div", { class: "runde__kopf" }, [
-      el("a", { class: "zurueck", href: "#themen", text: "Themen" }),
-      el("h1", { text: thema.titel })
-    ]);
-    const blatt = el("section", { class: "sheet runde", "aria-live": "polite" });
-    seite([kopf, blatt], thema.titel);
-
-    function zeigeAufgabe() {
-      const a = aufgaben[index];
-      const form = el("form", { class: "aufgabe", novalidate: "" });
-      const fortschritt = el("p", { class: "sheet__meta" }, [
-        "Aufgabe ", el("span", { class: "num", text: String(index + 1) }), " von ", el("span", { class: "num", text: String(aufgaben.length) }),
-        ", ", el("span", { class: "num", text: String(XP[a.typ]) }), " XP möglich"
-      ]);
-      const frageId = "frage-" + index;
-      const frage = mathe(a.frage, "p");
-      frage.className = "aufgabe__frage";
-      frage.id = frageId;
-
-      let eingabe, leseAntwort;
-      const hilfe = el("p", { class: "feld__hilfe", id: "hilfe-" + index, "aria-live": "polite" });
-
-      if (a.typ === "mc") {
-        const reihenfolge = mischen(a.optionen.map(function (_, i) { return i; }));
-        eingabe = el("fieldset", { class: "optionen", "aria-describedby": "hilfe-" + index }, [
-          el("legend", { class: "visually-hidden", text: "Antwort wählen" })
-        ].concat(reihenfolge.map(function (i, pos) {
-          const rid = "opt-" + index + "-" + pos;
-          return el("label", { class: "option", for: rid }, [
-            el("input", { type: "radio", name: "antwort", id: rid, value: String(i) }),
-            mathe(a.optionen[i])
-          ]);
-        })));
-        leseAntwort = function () {
-          const r = form.querySelector("input[name=antwort]:checked");
-          return r ? Number(r.value) : null;
-        };
-      } else {
-        const inp = el("input", { type: "text", inputmode: "decimal", name: "antwort", id: "zahl-" + index, autocomplete: "off", "aria-describedby": "hilfe-" + index });
-        const vz = el("button", { class: "btn btn--klein vorzeichen", type: "button", "aria-label": "Vorzeichen wechseln", text: "±", onclick: function () {
-          if (inp.disabled) return;
-          const w = inp.value.trim();
-          inp.value = /^[-−–]/.test(w) ? w.replace(/^[-−–]\s*/, "") : "-" + w;
-          inp.focus();
-        } });
-        eingabe = el("div", { class: "feld" }, [
-          el("label", { for: "zahl-" + index, text: "Dein Ergebnis" }),
-          el("div", { class: "feld__zeile" }, [vz, inp])
-        ]);
-        leseAntwort = function () {
-          const v = inp.value.trim().replace(/\s/g, "").replace(/[−–]/g, "-").replace(",", ".");
-          if (v === "" || isNaN(Number(v))) return null;
-          return Number(v);
-        };
-      }
-
-      const pruefen = el("button", { class: "btn btn--primary", type: "submit", text: "Prüfen" });
-      const aktionen = el("div", { class: "aktionen" }, [pruefen]);
-      form.append(eingabe, hilfe, aktionen);
-
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const antwort = leseAntwort();
-        if (antwort === null) {
-          hilfe.textContent = a.typ === "mc" ? "Wähle zuerst eine Antwort." : "Gib eine Zahl ein, zum Beispiel 1,61.";
-          hilfe.classList.add("ist-fehler");
-          const erstes = form.querySelector("input");
-          if (erstes) erstes.focus();
-          return;
-        }
-        const richtig = a.typ === "mc" ? antwort === a.richtig : Math.abs(antwort - a.loesung) <= a.toleranz + 1e-9;
-        const xp = richtig ? XP[a.typ] : 0;
-        ergebnisse.push({ aufgabe: a, richtig: richtig, xp: xp });
-
-        form.querySelectorAll("input, .vorzeichen").forEach(function (i) { i.disabled = true; });
-        if (a.typ === "mc") {
-          form.querySelectorAll(".option").forEach(function (l) {
-            const v = Number(l.querySelector("input").value);
-            if (v === a.richtig) l.classList.add("ist-richtig");
-            else if (v === antwort) l.classList.add("ist-falsch");
-          });
-        }
-        hilfe.textContent = "";
-        hilfe.classList.remove("ist-fehler");
-
-        const urteil = el("p", { class: "urteil " + (richtig ? "urteil--richtig" : "urteil--falsch"), role: "status" },
-          [richtig ? "Richtig, +" + xp + " XP." : "Leider nicht."]);
-        const weg = el("div", { class: "weg" }, [el("h3", { text: "Lösungsweg" }), mathe(a.weg, "p")]);
-        const letzte = index === aufgaben.length - 1;
-        const weiter = el("button", { class: "btn btn--primary", type: "button", text: letzte ? "Runde auswerten" : "Nächste Aufgabe", onclick: function () {
-          index++;
-          if (index < aufgaben.length) zeigeAufgabe(); else zeigeAuswertung();
-        } });
-        aktionen.replaceChildren(weiter);
-        if (window.MatheSozial) {
-          const teilen = window.MatheSozial.teilenKnopf(a, thema);
-          if (teilen) aktionen.append(teilen);
-        }
-        form.insertBefore(urteil, aktionen);
-        form.insertBefore(weg, aktionen);
-        weiter.focus();
-      });
-
-      blatt.replaceChildren(fortschritt, frage, form);
-      const erstes = form.querySelector("input");
-      if (erstes) erstes.focus({ preventScroll: true });
-    }
-
-    function zeigeAuswertung() {
-      const richtige = ergebnisse.filter(function (r) { return r.richtig; }).length;
-      const xpRunde = ergebnisse.reduce(function (s, r) { return s + r.xp; }, 0);
-      const vorher = level(stand.xp);
-      blatt.replaceChildren(el("p", { class: "laden", role: "status", text: "Speichert …" }));
-      speichereRundeMitStreak(thema.id, richtige, ergebnisse.length, xpRunde).then(function () {
-        xpAktualisieren();
-        zeigeErgebnis(richtige, xpRunde, vorher, level(stand.xp));
-      }).catch(function (fehler) {
-        const knopf = el("button", { class: "btn btn--primary", type: "button", text: "Nochmal speichern", onclick: zeigeAuswertung });
-        blatt.replaceChildren(
-          el("h2", { text: "Nicht gespeichert" }),
-          el("p", { class: "hinweis hinweis--fehler", role: "alert", text: fehlerText(fehler) }),
-          el("div", { class: "aktionen" }, [knopf])
-        );
-        knopf.focus();
-      });
-    }
-
-    function zeigeErgebnis(richtige, xpRunde, vorher, nachher) {
-
-      const zeilen = ergebnisse.map(function (r, i) {
-        const frage = mathe(r.aufgabe.frage);
-        return el("tr", null, [
-          el("td", { class: "num", "data-label": "Nr." , text: String(i + 1) }),
-          el("th", { scope: "row" }, [frage]),
-          el("td", { "data-label": "Ergebnis", class: r.richtig ? "text-richtig" : "text-falsch", text: r.richtig ? "richtig" : "falsch" }),
-          el("td", { class: "num", "data-label": "XP", text: "+" + r.xp })
-        ]);
-      });
-
-      blatt.replaceChildren.apply(blatt, [
-        el("div", { class: "sheet__kopf" }, [
-          el("h2", { text: "Auswertung" }),
-          el("p", { class: "sheet__meta" }, [el("span", { class: "num", text: richtige + " / " + ergebnisse.length }), " richtig"])
-        ]),
-        el("p", { class: "auswertung__xp" }, [el("span", { class: "num gross", text: "+" + xpRunde }), " XP"]),
-        nachher > vorher ? el("p", { class: "urteil urteil--richtig", text: "Neues Level: " + nachher + "." }) : null,
-        el("table", { class: "tabelle tabelle--runde" }, [
-          el("thead", null, [el("tr", null, [
-            el("th", { scope: "col", class: "num", text: "Nr." }),
-            el("th", { scope: "col", text: "Aufgabe" }),
-            el("th", { scope: "col", text: "Ergebnis" }),
-            el("th", { scope: "col", class: "num", text: "XP" })
-          ])]),
-          el("tbody", null, zeilen)
-        ]),
-        el("div", { class: "aktionen" }, [
-          el("button", { class: "btn btn--primary", type: "button", text: "Noch eine Runde", onclick: function () { ansichtRunde(thema.id); } }),
-          el("a", { class: "btn btn--quiet", href: "#themen", text: "Zu den Themen" })
-        ])
-      ].filter(Boolean));
-      blatt.querySelector("h2").setAttribute("tabindex", "-1");
-      blatt.querySelector("h2").focus();
-    }
-
-    zeigeAufgabe();
-  }
 
   // ---------- Ansicht: Rangliste ----------
   function ranglistenTabelle(zeilen) {
@@ -553,7 +259,7 @@
   function leererZustand(text) {
     return el("div", { class: "leer" }, [
       el("p", { text: text }),
-      el("a", { class: "btn btn--primary", href: "#themen", text: "Thema wählen" })
+      el("a", { class: "btn btn--primary", href: "#lernen", text: "Zum Lernpfad" })
     ]);
   }
 
@@ -609,7 +315,7 @@
     seite([
       el("h1", { text: "Seite nicht gefunden" }),
       el("p", { class: "lead", text: text }),
-      el("p", null, [el("a", { href: "#themen", text: "Zurück zu den Themen" })])
+      el("p", null, [el("a", { href: "#start", text: "Zurück zum Start" })])
     ], "Nicht gefunden");
   }
 
@@ -654,15 +360,15 @@
       window.MatheErfolge.angemeldet();
       if (window.MatheErfolge.route(h)) return;
     }
+    if (window.MatheProfil && window.MatheProfil.route(h)) return;
     if (window.MatheVideos && window.MatheVideos.route(h)) return;
     if (window.MatheMenue && window.MatheMenue.route(h)) return;
     if (window.MatheFeed && window.MatheFeed.route(h)) return;
     if (window.MatheRechner && window.MatheRechner.route(h)) return;
     if (window.Lernpfad && window.Lernpfad.route(h)) return;
-    if (h === "" || h === "themen" || h === "anmelden" || h === "registrieren") return ansichtThemen();
     if (h === "rangliste") return ansichtRangliste();
-    const m = h.match(/^runde-([a-z]+)$/);
-    if (m) return ansichtRunde(m[1]);
+    // Alte Themen-Runden gibt es nicht mehr.
+    if (h === "themen" || /^runde-[a-z]+$/.test(h)) { location.replace("#start"); return; }
     ansichtFehler("Diese Adresse kennt die App nicht.");
   }
 

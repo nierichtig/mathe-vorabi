@@ -1,6 +1,6 @@
-// Statistik-Tab der Startseite (#statistik): Profilkopf, XP der letzten 7 Tage als Linie
-// und vier Kacheln (Streak, Gesamt-XP, Liga mit Wochen, Top-3-Platzierungen).
-// Datenbank: supabase/07-statistik.sql (RPC statistik_laden). Braucht window.MatheKern und window.MatheMenue.
+// Bausteine der Statistik (XP der letzten 7 Tage als Linie, Symbole), seit dem Umbau im Profil (js/profil.js).
+// Datenbank: supabase/07-statistik.sql (RPC statistik_laden) als Ersatz, wenn 10-profil.sql noch fehlt.
+// Braucht window.MatheKern und window.MatheMenue.
 (function () {
   "use strict";
 
@@ -134,81 +134,15 @@
     ]);
   }
 
-  function kachel(symbol, wert, name, badge, klasse) {
-    const el = K().el;
-    return el("li", { class: "stat-kachel" + (klasse ? " " + klasse : "") }, [
-      badge ? el("span", { class: "stat-kachel__badge", text: badge }) : null,
-      symbol,
-      el("span", { class: "stat-kachel__text" }, [
-        el("span", { class: "stat-kachel__wert num", text: wert }),
-        el("span", { class: "stat-kachel__name", text: name })
-      ])
-    ]);
-  }
-
-  // ---------- Ansicht ----------
-  function ansicht() {
-    const k = K(), el = k.el, m = M();
-    k.navMarkieren("statistik");
-    const s = k.stand();
-    const blatt = el("div", { class: "statistik", "aria-live": "polite" }, [el("p", { class: "laden", role: "status", text: "Deine Statistik wird geladen." })]);
-    k.seite([
-      el("div", { class: "start" }, [
-        el("div", { class: "start__kopf" }, [el("h1", { text: s.name ? "Hallo, " + s.name : "Hallo" })]),
-        m.startTabs("statistik"),
-        blatt
-      ])
-    ], "Statistik");
-
-    laden().then(function (d) {
-      if (location.hash !== "#statistik") return;
-      const S = window.MatheSozial;
-      const liga = m.LIGEN[d.liga] || m.LIGEN[0];
-      const summe = d.tage.reduce(function (a, t) { return a + t.xp; }, 0);
-
-      const kopf = el("section", { class: "stat-profil", "aria-label": "Profil" }, [
-        el("div", { class: "stat-profil__text" }, [
-          el("h2", { class: "stat-profil__name", text: s.name || "Du" }),
-          d.erstellt_am ? el("p", { class: "stat-profil__seit", text: "Dabei seit " + monatFormat.format(new Date(d.erstellt_am)) }) : null
-        ]),
-        el("a", { class: "stat-profil__bild", href: "#profil", "aria-label": "Profil bearbeiten" }, [
-          S ? S.avatar({ name: s.name || "Du", avatarPfad: s.avatarPfad, avatarDaten: s.avatarDaten }, 72) : null
-        ])
-      ]);
-
-      const woche = el("section", { class: "stat-block", "aria-labelledby": "stat-woche" }, [
-        el("h2", { id: "stat-woche", text: "XP diese Woche" }),
-        el("div", { class: "xp-karte" }, [
-          el("div", { class: "xp-karte__kopf" }, [
-            el("span", { class: "xp-karte__du" }, [el("span", { class: "xp-karte__punkt", "aria-hidden": "true" }), "Du"]),
-            el("span", { class: "xp-karte__summe" }, [el("span", { class: "num", text: k.zahl(summe) }), " XP"])
-          ]),
-          diagramm(d.tage)
-        ])
-      ]);
-
-      const zahlen = el("section", { class: "stat-block", "aria-labelledby": "stat-zahlen" }, [
-        el("h2", { id: "stat-zahlen", text: "Statistik" }),
-        el("ul", { class: "stat-raster" }, [
-          kachel(flamme(), k.zahl(d.streak), d.streak === 1 ? "Tag Streak" : "Tage Streak"),
-          kachel(blitz(), k.zahl(d.xp), "Gesamt-XP"),
-          kachel(m.ligaSchild(d.liga, true), liga.kurz, "Aktuelle Liga", "Woche " + d.liga_wochen, "stat-kachel--liga"),
-          kachel(medaille(), k.zahl(d.top3), "Top-3-Plätze")
-        ])
-      ]);
-
-      blatt.replaceChildren(kopf, woche, zahlen);
-    }, function (f) {
-      if (location.hash !== "#statistik") return;
-      blatt.replaceChildren(el("div", { class: "hinweis hinweis--fehler", role: "alert" }, [
-        el("p", { text: ohneSkript(f) ? "Die Datenbank ist noch nicht auf dem neuesten Stand. Tristan muss supabase/07-statistik.sql in Supabase ausführen." : k.fehlerText(f) }),
-        el("button", { class: "btn btn--klein", type: "button", text: "Nochmal laden", onclick: function () { cache = null; ansicht(); } })
-      ]));
-    });
-  }
-
   window.MatheStatistik = {
-    ansicht: ansicht,
+    laden: laden,
+    letzteSiebenTage: letzteSiebenTage,
+    diagramm: diagramm,
+    flamme: flamme,
+    blitz: blitz,
+    medaille: medaille,
+    ohneSkript: ohneSkript,
+    monatFormat: monatFormat,
     abgemeldet: function () { cache = null; }
   };
 })();

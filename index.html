@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/statistik.css">
   <link rel="stylesheet" href="css/shop.css">
   <link rel="stylesheet" href="css/erfolge.css">
+  <link rel="stylesheet" href="css/profil.css">
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -27,33 +28,45 @@
     <div class="container topbar__inner">
       <a class="wordmark" href="#start" aria-label="Mathe-Vorabi, zum Start">Mathe-Vorabi</a>
       <ul class="status" aria-label="Dein Stand">
-        <li class="status__eintrag status--streak" title="Streak: Tage in Folge gelernt">
-          <img class="status__form" src="bilder/symbole/flamme.png" alt="" width="128" height="128">
-          <span class="num" id="streak-tage">0</span><span class="visually-hidden"> Tage Streak</span>
+        <li class="status__eintrag status--streak">
+          <a class="status__link" href="#profil-streak" title="Streak: Tage in Folge gelernt. Zum Kalender">
+            <img class="status__form" src="bilder/symbole/flamme.png" alt="" width="128" height="128">
+            <span class="num" id="streak-tage">0</span><span class="visually-hidden"> Tage Streak, zum Kalender</span>
+          </a>
         </li>
-        <li class="status__eintrag status--xp" title="Erfahrungspunkte">
-          <img class="status__form" src="bilder/symbole/xp.png" alt="" width="128" height="128">
-          <span class="num" id="xp-gesamt" aria-live="polite">0</span><span class="visually-hidden"> XP</span>
+        <li class="status__eintrag status--xp">
+          <a class="status__link" href="#profil-statistik" title="Erfahrungspunkte. Zur Statistik">
+            <img class="status__form" src="bilder/symbole/xp.png" alt="" width="128" height="128">
+            <span class="num" id="xp-gesamt" aria-live="polite">0</span><span class="visually-hidden"> XP, zur Statistik</span>
+          </a>
         </li>
-        <li class="status__eintrag status--leben" title="Leben: eins weniger pro Fehler, eins zurück alle 30 Minuten">
-          <img class="status__form" src="bilder/symbole/herz.png" alt="" width="128" height="128">
-          <span class="num" id="leben-anzahl">5</span><span class="visually-hidden"> Leben</span>
+        <li class="status__eintrag status--leben">
+          <button class="status__link" type="button" id="leben-knopf" title="Leben">
+            <img class="status__form" src="bilder/symbole/herz.png" alt="" width="128" height="128">
+            <span class="num" id="leben-anzahl">5</span><span class="visually-hidden"> Leben, mehr dazu</span>
+          </button>
         </li>
-        <li class="status__eintrag status__eintrag--gs status--gs" title="Gedankenstriche">
-          <a href="#shop"><img class="gs-symbol" src="bilder/symbole/gedankenstrich.webp" alt="" width="160" height="80"><span class="num" id="gs-anzahl">0</span><span class="visually-hidden"> Gedankenstriche, zum Shop</span></a>
+        <li class="status__eintrag status__eintrag--gs status--gs">
+          <a class="status__link" href="#shop" title="Gedankenstriche. Zum Shop"><img class="gs-symbol" src="bilder/symbole/gedankenstrich.webp" alt="" width="160" height="80"><span class="num" id="gs-anzahl">0</span><span class="visually-hidden"> Gedankenstriche, zum Shop</span></a>
         </li>
       </ul>
+      <a class="kopf-nachrichten" href="#nachrichten" data-nav="nachrichten" title="Nachrichten" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 17H9l-5 4v-4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 4Z"/></svg>
+        <span class="visually-hidden">Nachrichten</span>
+        <span id="ungelesen-badge" class="badge" hidden></span>
+      </a>
       <div id="kopf-profil" class="kopf-profil"></div>
       <button class="btn btn--quiet btn--klein" type="button" id="abmelden" hidden>Abmelden</button>
     </div>
   </header>
 
   <nav class="leiste" aria-label="Hauptnavigation">
-    <a href="#start" data-tab="start" class="leiste__tab"><span class="leiste__symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z"/></svg></span><span class="leiste__name">Start</span></a>
-    <a href="#lernen" data-tab="lernen" class="leiste__tab"><span class="leiste__symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a2.6 2.6 0 1 1 0 5.2A2.6 2.6 0 0 1 12 3Zm-6 7a2.6 2.6 0 1 1 0 5.2A2.6 2.6 0 0 1 6 10Zm12 0a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2Zm-6 7a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2Z"/></svg></span><span class="leiste__name">Lernpfad</span></a>
-    <a href="#feed" data-tab="feed" class="leiste__tab"><span class="leiste__symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h10A2.5 2.5 0 0 1 19.5 5v14a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 19V5A2.5 2.5 0 0 1 7 2.5Zm3 6v7l6-3.5Z"/></svg></span><span class="leiste__name">Feed</span></a>
-    <a href="#duelle" data-tab="duelle" class="leiste__tab"><span class="leiste__symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4.5 13.5h6l-1.5 8.5 10-12.5h-6.2Z"/></svg> <span id="duell-badge" class="badge" hidden></span></span><span class="leiste__name">Duelle</span></a>
-    <a href="#mehr" data-tab="mehr" class="leiste__tab"><span class="leiste__symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2.6H4Zm0 5h16v2.6H4Zm0 5h16v2.6H4Z"/></svg> <span id="ungelesen-badge" class="badge" hidden></span></span><span class="leiste__name">Mehr</span></a>
+    <a href="#start" data-tab="start" class="leiste__tab" title="Start"><span class="leiste__symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z"/></svg> <span id="duell-badge" class="badge" hidden></span></span><span class="leiste__name">Start</span></a>
+    <a href="#lernen" data-tab="lernen" class="leiste__tab" title="Lernpfad"><span class="leiste__symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a2.6 2.6 0 1 1 0 5.2A2.6 2.6 0 0 1 12 3Zm-6 7a2.6 2.6 0 1 1 0 5.2A2.6 2.6 0 0 1 6 10Zm12 0a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2Zm-6 7a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2Z"/></svg></span><span class="leiste__name">Lernpfad</span></a>
+    <a href="#feed" data-tab="feed" class="leiste__tab" title="Feed"><span class="leiste__symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h10A2.5 2.5 0 0 1 19.5 5v14a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 19V5A2.5 2.5 0 0 1 7 2.5Zm3 6v7l6-3.5Z"/></svg></span><span class="leiste__name">Feed</span></a>
+    <a href="#rechner" data-tab="rechner" class="leiste__tab leiste__tab--laptop" title="Taschenrechner"><span class="leiste__symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h10a2.5 2.5 0 0 1 2.5 2.5v15A2.5 2.5 0 0 1 17 22H7a2.5 2.5 0 0 1-2.5-2.5v-15A2.5 2.5 0 0 1 7 2Zm.5 2.5v4.5h9V4.5Zm0 7.5v2.4h2.4V12Zm3.3 0v2.4h2.4V12Zm3.3 0v2.4h2.4V12Zm-6.6 3.6V18h2.4v-2.4Zm3.3 0V18h2.4v-2.4Zm3.3 0V18h2.4v-2.4Z"/></svg></span><span class="leiste__name">Rechner</span></a>
+    <a href="#shop" data-tab="shop" class="leiste__tab" title="Shop"><span class="leiste__symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7V6a3.5 3.5 0 0 1 7 0v1h3.2a1 1 0 0 1 1 .9l1 12.4a1.6 1.6 0 0 1-1.6 1.7H4.9a1.6 1.6 0 0 1-1.6-1.7l1-12.4a1 1 0 0 1 1-.9Zm2.2 0h2.6V6a1.3 1.3 0 0 0-2.6 0Zm-2.2 2.6v1.6h2.2V9.6Zm4.8 0v1.6h2.2V9.6Z"/></svg></span><span class="leiste__name">Shop</span></a>
+    <a href="#profil" data-tab="profil" class="leiste__tab" title="Profil"><span class="leiste__symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 10.5c4.6 0 8 2.4 8 6V21H4v-1.5c0-3.6 3.4-6 8-6Z"/></svg></span><span class="leiste__name">Profil</span></a>
   </nav>
 
   <main id="inhalt" class="container main" tabindex="-1">
@@ -86,6 +99,7 @@
   <script src="js/videos.js" defer></script>
   <script src="js/erfolge-daten.js" defer></script>
   <script src="js/erfolge.js" defer></script>
+  <script src="js/profil.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

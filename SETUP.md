@@ -58,6 +58,11 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
    Das Skript legt den Achievement-Katalog und die drei Badge-Plätze an. Wer schon etwas geschafft hat, bekommt es beim nächsten Öffnen der App gutgeschrieben. Es darf mehrfach laufen.
 3. Achievements ändern: in `js/erfolge-daten.js` bearbeiten, `node werkzeuge/erfolge-sql.js` ausführen (schreibt den Katalog ins Skript) und das Skript erneut ausführen.
 
+## 2i. Profil, Streak-Kalender und Kurs-Aktivität
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/10-profil.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Das Skript legt den Schalter „Statistik verbergen“, die Eisflammen-Tage für den Kalender und die Kurs-Aktivität auf der Startseite an. Es löscht nichts und darf mehrfach laufen.
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.
