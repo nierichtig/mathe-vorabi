@@ -167,16 +167,53 @@
     return personenGeladen;
   }
 
+  // Profilbild oben rechts: öffnet ein kleines Menü (Profil, Einstellungen, Abmelden).
   function kopfProfil() {
     const ziel = document.getElementById("kopf-profil");
     const k = K();
     if (!ziel || !k) return;
     const s = k.stand();
     if (k.online && !k.nutzer()) { ziel.replaceChildren(); return; }
-    const link = k.el("a", { class: "kopf-profil", href: "#profil", "aria-label": "Dein Profil" }, [
-      avatar({ name: s.name || "Du", avatarPfad: s.avatarPfad, avatarDaten: s.avatarDaten }, 32)
+    const el = k.el;
+    const knopf = el("button", { class: "kopf-profil__knopf", type: "button", "aria-label": "Menü: Profil, Einstellungen, Abmelden", "aria-expanded": "false", "aria-haspopup": "menu", "aria-controls": "kopf-menue" }, [
+      avatar({ name: s.name || "Du", avatarPfad: s.avatarPfad, avatarDaten: s.avatarDaten }, 36)
     ]);
-    ziel.replaceChildren(link);
+    function eintrag(text, href, onclick) {
+      return el("li", { role: "none" }, [el(href ? "a" : "button", { class: "kopf-menue__eintrag", role: "menuitem", href: href || null, type: href ? null : "button", text: text, onclick: function () { zu(); if (onclick) onclick(); } })]);
+    }
+    const abmelden = document.getElementById("abmelden");
+    const menue = el("ul", { class: "kopf-menue", id: "kopf-menue", role: "menu", hidden: "" }, [
+      eintrag("Profil", "#profil"),
+      eintrag("Einstellungen", "#einstellungen"),
+      k.online && k.nutzer() && abmelden ? eintrag("Abmelden", null, function () { abmelden.click(); }) : null
+    ]);
+    function auf() {
+      menue.hidden = false;
+      knopf.setAttribute("aria-expanded", "true");
+      const erster = menue.querySelector(".kopf-menue__eintrag");
+      if (erster) erster.focus();
+      document.addEventListener("pointerdown", aussen, true);
+      document.addEventListener("keydown", taste, true);
+    }
+    function zu(fokus) {
+      menue.hidden = true;
+      knopf.setAttribute("aria-expanded", "false");
+      document.removeEventListener("pointerdown", aussen, true);
+      document.removeEventListener("keydown", taste, true);
+      if (fokus) knopf.focus();
+    }
+    function aussen(e) { if (!ziel.contains(e.target)) zu(); }
+    function taste(e) {
+      if (e.key === "Escape") { e.preventDefault(); zu(true); return; }
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      const alle = Array.from(menue.querySelectorAll(".kopf-menue__eintrag"));
+      const i = alle.indexOf(document.activeElement);
+      e.preventDefault();
+      alle[(i + (e.key === "ArrowDown" ? 1 : alle.length - 1)) % alle.length].focus();
+    }
+    knopf.addEventListener("click", function () { if (menue.hidden) auf(); else zu(); });
+    window.addEventListener("hashchange", function () { zu(); }, { once: true });
+    ziel.replaceChildren(knopf, menue);
   }
 
   // Bild auf 256 x 256 zuschneiden (Mitte) und als JPEG neu kodieren.
@@ -257,7 +294,7 @@
       el("div", { class: "kopf kopf--schmal" }, [el("h1", { text: titel })]),
       el("section", { class: "sheet sheet--schmal" }, [
         el("p", { text: "Nachrichten gibt es nur, wenn die Seite mit eurer Kurs-Datenbank verbunden ist. Im lokalen Modus kannst du hier niemanden erreichen." }),
-        el("div", { class: "aktionen" }, [el("a", { class: "btn btn--quiet", href: "#themen", text: "Zu den Themen" })])
+        el("div", { class: "aktionen" }, [el("a", { class: "btn btn--quiet", href: "#start", text: "Zum Start" })])
       ])
     ], titel);
   }
@@ -790,166 +827,6 @@
     }).catch(function (f) { verlauf.replaceChildren(el("li", null, [fehlerBlock(f, function () { ansichtPostfach(partnerId); })])); });
   }
 
-  // ---------- Ansicht: eigenes Profil ----------
-  function wochenStreifen(tage) {
-    const el = K().el;
-    const h = heute();
-    const zellen = [];
-    for (let i = 13; i >= 0; i--) {
-      const t = tagPlus(h, -i);
-      const d = tage[t];
-      const wochentag = new Date(t + "T12:00:00Z").toLocaleDateString("de-DE", { weekday: "short", timeZone: "UTC" });
-      zellen.push(el("li", { class: "tage__zelle" + (d ? " ist-gelernt" : "") + (t === h ? " ist-heute" : ""),
-        title: datumFormat.format(new Date(t + "T12:00:00Z")) + (d ? ": " + d.runden + (d.runden === 1 ? " Runde, " : " Runden, ") + d.xp + " XP" : ": nicht gelernt") }, [
-        el("span", { class: "tage__wt", text: wochentag.replace(".", "") }),
-        el("span", { class: "tage__punkt", "aria-hidden": "true" }),
-        el("span", { class: "visually-hidden", text: d ? "gelernt, " + d.xp + " XP" : "nicht gelernt" })
-      ]));
-    }
-    return el("ol", { class: "tage", "aria-label": "Die letzten 14 Tage" }, zellen);
-  }
-
-  function ansichtProfil() {
-    const k = K(), el = k.el;
-    k.navMarkieren("profil");
-    const s = k.stand();
-    const st = streakStand();
-
-    const bildHuelle = el("div", { class: "profil__bild" });
-    function bildZeichnen() {
-      const bildchen = avatar({ name: s.name || "Du", avatarPfad: s.avatarPfad, avatarDaten: s.avatarDaten }, 112);
-      const Sh = window.MatheShop, ko = Sh && Sh.konto();
-      bildHuelle.replaceChildren(ko ? Sh.rahmen({ ausgeruestet: ko.ausgeruestet }, bildchen) : bildchen);
-      entfernen.hidden = !(s.avatarPfad || s.avatarDaten);
-      kopfProfil();
-    }
-    const datei = el("input", { type: "file", accept: "image/jpeg,image/png,image/webp,image/heic,image/*", id: "profilbild-datei", class: "visually-hidden" });
-    const waehlen = el("label", { class: "btn btn--primary", for: "profilbild-datei", text: "Bild wählen" });
-    const entfernen = el("button", { class: "btn btn--quiet", type: "button", text: "Bild entfernen" });
-    const bildMeldung = el("p", { class: "feld__hilfe", "aria-live": "polite" });
-    datei.addEventListener("change", async function () {
-      const f = datei.files && datei.files[0];
-      datei.value = "";
-      if (!f) return;
-      bildMeldung.classList.remove("ist-fehler");
-      bildMeldung.textContent = "Bild wird hochgeladen.";
-      try { await profilbildSetzen(f); bildMeldung.textContent = "Neues Profilbild gespeichert."; bildZeichnen(); }
-      catch (fehler) { bildMeldung.classList.add("ist-fehler"); bildMeldung.textContent = k.fehlerText(fehler); }
-    });
-    entfernen.addEventListener("click", async function () {
-      entfernen.disabled = true;
-      try { await profilbildEntfernen(); bildMeldung.textContent = "Profilbild entfernt."; bildZeichnen(); }
-      catch (fehler) { bildMeldung.classList.add("ist-fehler"); bildMeldung.textContent = k.fehlerText(fehler); }
-      entfernen.disabled = false;
-    });
-
-    const nameInput = el("input", { id: "profil-name", type: "text", maxlength: "24", autocomplete: "nickname", value: s.name || "" });
-    const nameMeldung = el("p", { class: "feld__hilfe", "aria-live": "polite" });
-    const nameForm = el("form", { class: "name-form name-form--profil", novalidate: "" }, [
-      el("label", { for: "profil-name", text: "Name in der Rangliste" }),
-      el("div", { class: "feld__zeile" }, [nameInput, el("button", { class: "btn btn--quiet", type: "submit", text: "Speichern" })]),
-      nameMeldung
-    ]);
-    nameForm.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const v = nameInput.value.trim();
-      nameMeldung.classList.add("ist-fehler");
-      if (!v) { nameMeldung.textContent = "Der Name darf nicht leer sein."; nameInput.focus(); return; }
-      if (k.online) {
-        const a = await k.sb.from("profile").update({ name: v }).eq("id", k.nutzer().id);
-        if (a.error) { nameMeldung.textContent = k.fehlerText(a.error); return; }
-        personenGeladen = null;
-      }
-      s.name = v;
-      k.sichern();
-      nameMeldung.classList.remove("ist-fehler");
-      nameMeldung.textContent = "Gespeichert.";
-      bildZeichnen();
-    });
-
-    const tageHuelle = el("div", null, [el("p", { class: "laden", text: "Lerntage werden geladen." })]);
-    k.seite([
-      el("div", { class: "kopf kopf--schmal" }, [el("h1", { text: "Dein Profil" })]),
-      el("section", { class: "sheet profil", "aria-label": "Profilbild und Name" }, [
-        el("div", { class: "profil__oben" }, [
-          bildHuelle,
-          el("div", { class: "profil__knoepfe" }, [
-            el("div", { class: "aktionen" }, [datei, waehlen, entfernen]),
-            el("p", { class: "sheet__meta", text: k.online ? "Alle aus dem Kurs sehen dein Bild. Es wird quadratisch zugeschnitten." : "Lokaler Modus: Das Bild bleibt in diesem Browser." }),
-            bildMeldung
-          ])
-        ]),
-        nameForm
-      ]),
-      el("section", { class: "sheet", "aria-labelledby": "streak-titel" }, [
-        el("div", { class: "sheet__kopf" }, [
-          el("h2", { id: "streak-titel", text: "Streak" }),
-          el("p", { class: "sheet__meta", text: st.heuteErledigt ? "Heute erledigt" : "Heute noch offen" })
-        ]),
-        el("dl", { class: "stand stand--streak" }, [
-          el("div", null, [el("dt", { text: "Aktuell" }), el("dd", { class: "num" }, [flamme(), String(st.tage)])]),
-          el("div", null, [el("dt", { text: "Längster" }), el("dd", { class: "num", text: String(Math.max(st.laengste, st.tage)) })]),
-          el("div", null, [el("dt", { text: "Level" }), el("dd", { class: "num", text: String(k.level(s.xp)) })]),
-          el("div", null, [el("dt", { text: "XP" }), el("dd", { class: "num", text: k.zahl(s.xp) })])
-        ]),
-        tageHuelle,
-        el("p", { class: "sheet__fuss", text: "Jeder Tag mit mindestens einer gespeicherten Runde zählt. Der Tag endet um Mitternacht deutscher Zeit." })
-      ]),
-      window.MatheErfolge ? window.MatheErfolge.profilSektion(k.online ? k.nutzer().id : null, null, true) : null,
-      window.MatheShop ? window.MatheShop.profilSektion(k.online ? k.nutzer().id : null, null, true) : null
-    ], "Profil");
-    bildZeichnen();
-
-    if (!k.online) { tageHuelle.replaceChildren(wochenStreifen(s.lerntage || {})); return; }
-    k.sb.from("lerntage").select("tag, xp, runden").gte("tag", tagPlus(heute(), -13)).then(function (a) {
-      if (a.error) { tageHuelle.replaceChildren(fehlerBlock(a.error)); return; }
-      const tage = {};
-      a.data.forEach(function (r) { tage[r.tag] = r; });
-      tageHuelle.replaceChildren(wochenStreifen(tage));
-    });
-  }
-
-  // ---------- Ansicht: Profil von jemand anderem ----------
-  function ansichtPerson(id) {
-    const k = K(), el = k.el;
-    k.navMarkieren("rangliste");
-    if (!k.online) { location.hash = "#profil"; return; }
-    if (id === k.nutzer().id) { location.hash = "#profil"; return; }
-    const blatt = el("section", { class: "sheet profil", "aria-live": "polite" }, [el("p", { class: "laden", text: "Profil wird geladen." })]);
-    const titel = el("h1", { text: "Profil" });
-    k.seite([el("div", { class: "runde__kopf" }, [el("a", { class: "zurueck", href: "#rangliste", text: "Rangliste" }), titel]), blatt], "Profil");
-    personenLaden(true).then(function (p) {
-      const x = p.get(id);
-      if (!x) { blatt.replaceChildren(el("p", { text: "Diese Person gibt es im Kurs nicht." })); return; }
-      titel.textContent = x.name;
-      document.title = x.name + " – Mathe-Vorabi";
-      blatt.replaceChildren(
-        el("div", { class: "profil__oben" }, [
-          el("div", { class: "profil__bild" }, [avatar(x, 112)]),
-          el("dl", { class: "stand stand--streak" }, [
-            el("div", null, [el("dt", { text: "Streak" }), el("dd", { class: "num" }, [flamme(), String(x.streak)])]),
-            el("div", null, [el("dt", { text: "Längster" }), el("dd", { class: "num", text: String(Math.max(x.laengste, x.streak)) })]),
-            el("div", null, [el("dt", { text: "Level" }), el("dd", { class: "num", text: String(k.level(x.xp)) })]),
-            el("div", null, [el("dt", { text: "XP" }), el("dd", { class: "num", text: k.zahl(x.xp) })])
-          ])
-        ]),
-        el("div", { class: "aktionen" }, [el("a", { class: "btn btn--primary", href: "#chat-" + x.id, text: "Nachricht schreiben" }),
-          window.MatheDuell ? el("a", { class: "btn", href: "#duell-neu-" + x.id, text: "Zum Duell herausfordern" }) : null])
-      );
-      const Sh = window.MatheShop;
-      if (Sh) {
-        const bild = blatt.querySelector(".profil__bild");
-        if (bild) bild.replaceChildren(Sh.rahmen(x, avatar(x, 112)));
-        titel.replaceChildren(Sh.nameKnoten(x, x.name));
-        if (!blatt.nextElementSibling || !blatt.nextElementSibling.classList.contains("profil-badges")) {
-          const sammlung = Sh.profilSektion(x.id, x, false);
-          blatt.after(sammlung);
-          if (window.MatheErfolge) blatt.after(window.MatheErfolge.profilSektion(x.id, x, false));
-        }
-      }
-    }).catch(function (f) { blatt.replaceChildren(fehlerBlock(f, function () { ansichtPerson(id); })); });
-  }
-
   // ---------- Router ----------
   const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
   function route(h) {
@@ -965,8 +842,6 @@
     document.documentElement.style.setProperty("--nav-h", (navFest && !m ? nav.offsetHeight : 0) + "px");
     if (!postfach) { chatPartner = null; chatAnhaengen = null; chatGelesen = null; listeNeuZeichnen = null; }
     if (postfach) { ansichtPostfach(m ? m[1] : null); return true; }
-    if (h === "profil") { ansichtProfil(); return true; }
-    if ((m = h.match(new RegExp("^person-(" + UUID + ")$")))) { ansichtPerson(m[1]); return true; }
     return false;
   }
 
@@ -979,6 +854,13 @@
     streakHinweis: streakHinweis,
     effektiveStreak: effektiveStreak,
     teilenKnopf: teilenKnopf,
-    avatar: avatar
+    avatar: avatar,
+    flamme: flamme,
+    kopfProfil: kopfProfil,
+    profilbildSetzen: profilbildSetzen,
+    profilbildEntfernen: profilbildEntfernen,
+    personenNeu: function () { personenGeladen = null; },
+    heute: heute,
+    tagPlus: tagPlus
   };
 })();

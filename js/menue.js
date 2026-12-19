@@ -1,5 +1,6 @@
-// Hauptmenü (#start), Mehr (#mehr), Kurs-Boss (#boss) und Ligen (#liga).
-// Datenbank: supabase/04-boss-liga.sql. Braucht window.MatheKern (js/app.js) und window.Lernpfad.
+// Hauptmenü (#start), Kurs-Boss (#boss) und Ligen (#liga).
+// Datenbank: supabase/04-boss-liga.sql, Kurs-Aktivität aus supabase/10-profil.sql.
+// Braucht window.MatheKern (js/app.js) und window.Lernpfad.
 (function () {
   "use strict";
 
@@ -9,9 +10,9 @@
 
   // ---------- Leiste: welcher Tab zu welcher Seite gehört ----------
   const TAB_VON = {
-    start: "start", lernen: "lernen", feed: "feed", duelle: "duelle",
-    statistik: "start", rangliste: "mehr", liga: "mehr", boss: "mehr", nachrichten: "mehr", profil: "mehr", themen: "mehr", mehr: "mehr", rechner: "mehr",
-    shop: "mehr", sammlung: "mehr", tausch: "mehr", videos: "lernen", erfolge: "mehr"
+    start: "start", duelle: "start", rangliste: "start", liga: "start", boss: "start",
+    lernen: "lernen", videos: "lernen", feed: "feed", rechner: "rechner", shop: "shop",
+    profil: "profil", einstellungen: "profil", statistik: "profil", sammlung: "shop", tausch: "shop", erfolge: "profil"
   };
   function tabMarkieren(name) {
     const tab = TAB_VON[name] || "";
@@ -233,9 +234,6 @@
   }
 
   // Große Karte wie im Hauptmenü: Bild links, Text rechts.
-  function shopBild() {
-    return window.MatheShop ? window.MatheShop.strich("symbol") : null;
-  }
   function kartenBild() {
     return svg("svg", { viewBox: "0 0 24 24", class: "symbol", "aria-hidden": "true" }, [svg("path", { d: "M8 2h9a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm4.5 4.5-1.1 2.3-2.5.3 1.9 1.7-.5 2.5 2.2-1.2 2.2 1.2-.5-2.5 1.9-1.7-2.5-.3ZM4 6v13a3 3 0 0 0 3 3h9v-1.5H7A1.5 1.5 0 0 1 5.5 19V6Z" })]);
   }
@@ -252,56 +250,179 @@
     ]);
   }
 
-  // Reiter oben auf der Startseite: Übersicht und Statistik.
-  function startTabs(aktiv) {
-    const el = K().el;
-    function tab(href, text, name) {
-      return el("a", { href: href, text: text, "aria-current": aktiv === name ? "page" : null });
+  // ---------- Ansicht: Hauptmenü ----------
+  const TAGESZIEL_XP = 300;   // wie gs_tagesziel in supabase/08-gedankenstriche.sql
+  const FEED_ZIEL_MIN = 5;
+  const WT_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+  let aktivitaetCache = null;
+
+  // Lerntage ab Montag (für Tagesziele und Wochen-Streak). Online nur die eigenen (RLS).
+  function wocheLerntage() {
+    const k = K();
+    const von = wochenStart();
+    if (!k.online) {
+      const t = k.stand().lerntage || {};
+      const aus = {};
+      Object.keys(t).forEach(function (tag) { if (tag >= von) aus[tag] = t[tag]; });
+      return Promise.resolve(aus);
     }
-    return el("nav", { class: "start-tabs", "aria-label": "Startseite" }, [tab("#start", "Übersicht", "start"), tab("#statistik", "Statistik", "statistik")]);
+    return k.sb.from("lerntage").select("tag, xp, runden").gte("tag", von).then(function (a) {
+      if (a.error) throw a.error;
+      const aus = {};
+      (a.data || []).forEach(function (r) { aus[r.tag] = r; });
+      return aus;
+    });
   }
 
-  // ---------- Ansicht: Hauptmenü ----------
+  function aktivitaetLaden() {
+    const k = K();
+    if (!k.online) return Promise.resolve([]);
+    if (aktivitaetCache && Date.now() - aktivitaetCache.zeit < 60000) return Promise.resolve(aktivitaetCache.daten);
+    return k.sb.rpc("kurs_aktivitaet").then(function (a) {
+      if (a.error) throw a.error;
+      aktivitaetCache = { zeit: Date.now(), daten: a.data || [] };
+      return aktivitaetCache.daten;
+    });
+  }
+
+  function flammenBild(klasse) {
+    return K().el("img", { class: klasse || "flammen-bild", src: "bilder/symbole/flamme.png", alt: "", width: "128", height: "128" });
+  }
+
+  // Ein Tagesziel: Haken, Text, Fortschritt
+  function zielZeile(o) {
+    const el = K().el;
+    const anteil = Math.max(0, Math.min(1, o.wert / o.ziel));
+    const fertig = anteil >= 1;
+    return el("li", { class: "tagesziel" + (fertig ? " ist-fertig" : "") }, [
+      el("span", { class: "tagesziel__haken", "aria-hidden": "true" }),
+      el("a", { class: "tagesziel__text", href: o.href }, [
+        el("span", { class: "tagesziel__titel", text: o.titel }),
+        el("span", { class: "tagesziel__stand num", text: o.anzeige }),
+        o.belohnung ? el("span", { class: "tagesziel__lohn" }, o.belohnung) : null
+      ]),
+      el("span", { class: "tagesziel__balken", role: "progressbar", "aria-label": o.titel, "aria-valuemin": "0", "aria-valuemax": String(o.ziel), "aria-valuenow": String(Math.min(o.wert, o.ziel)) }, [
+        el("span", { style: "--anteil:" + anteil })
+      ]),
+      el("span", { class: "visually-hidden", text: fertig ? "geschafft" : "offen" })
+    ]);
+  }
+
+  // Ein Eintrag der Kurs-Aktivität als Satz
+  function aktivitaetSatz(e) {
+    const E = window.ERFOLGE;
+    if (e.art === "erfolg") {
+      const er = E && E.liste.find(function (x) { return x.id === e.erfolg; });
+      const stufe = er && er.stufen && E.stufen[e.stufe - 1] ? " " + E.stufen[e.stufe - 1].name : "";
+      return [" hat ", el2("strong", (er ? er.name : "ein Achievement") + stufe), " geschafft"];
+    }
+    if (e.art === "duell") return [" hat ", el2("strong", e.gegner_name || "jemanden"), " im Duell besiegt"];
+    if (e.art === "liga") return [" ist in die ", el2("strong", (LIGEN[e.liga] || LIGEN[0]).name), " aufgestiegen"];
+    if (e.art === "streak") return [" hat ", el2("strong", e.tage + " Tage"), " Streak"];
+    return [];
+  }
+  function el2(tag, text) { return K().el(tag, { text: text }); }
+
+  function wannText(am) {
+    const t = String(am);
+    const tag = t.length === 10 ? t : new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date(t));
+    const n = tageZwischen(tag, berlinHeute());
+    if (n <= 0) return "heute";
+    if (n === 1) return "gestern";
+    return "vor " + n + " Tagen";
+  }
+
+  function aktivitaetListe(liste) {
+    const k = K(), el = k.el, S = window.MatheSozial;
+    const uid = k.nutzer() && k.nutzer().id;
+    return el("ul", { class: "aktivitaet" }, liste.map(function (e) {
+      if (e.art === "boss") {
+        const boss = bossFuer(e.woche, false);
+        return el("li", { class: "aktivitaet__eintrag" }, [
+          el("span", { class: "aktivitaet__bild" }, [bossBild(boss, true, "boss__mini")]),
+          el("p", { class: "aktivitaet__text" }, ["Der Kurs hat ", el("strong", { text: boss.name }), " besiegt"]),
+          el("span", { class: "aktivitaet__wann", text: wannText(e.am) })
+        ]);
+      }
+      const ich = e.person === uid;
+      const bild = S ? S.avatar({ name: e.name, avatarPfad: e.avatar_pfad }, 36) : null;
+      return el("li", { class: "aktivitaet__eintrag" }, [
+        ich || !e.person ? el("span", { class: "aktivitaet__bild" }, [bild]) : el("a", { class: "aktivitaet__bild", href: "#person-" + e.person, "aria-label": "Profil von " + e.name }, [bild]),
+        el("p", { class: "aktivitaet__text" }, [el("span", { class: "aktivitaet__name", text: ich ? e.name + " (du)" : e.name })].concat(aktivitaetSatz(e))),
+        el("span", { class: "aktivitaet__wann", text: wannText(e.am) })
+      ]);
+    }));
+  }
+
   function ansichtStart() {
-    const k = K(), el = k.el, L = window.Lernpfad;
+    const k = K(), el = k.el, L = window.Lernpfad, S = window.MatheSozial;
     k.navMarkieren("start");
     const s = k.stand();
     const vorabi = (window.MATHE_CONFIG || {}).vorabiDatum || null;
+    const heute = berlinHeute();
+
+    const zaehler = el("span", { class: "start__chip start__chip--vorabi", hidden: "" });
+    const st = S ? S.streakStand() : { tage: 0, heuteErledigt: false };
+    const streakChip = el("a", { class: "start__chip start__chip--streak" + (st.heuteErledigt ? " ist-aktiv" : ""), href: "#profil-streak" }, [
+      flammenBild("start__chip-bild"),
+      el("span", null, [el("span", { class: "num", text: String(st.tage) }), st.tage === 1 ? " Tag Streak" : " Tage Streak"]),
+      el("span", { class: "start__chip-zusatz", text: st.heuteErledigt ? "heute geschafft" : "heute offen" })
+    ]);
 
     const weiterPlatz = el("div", { class: "start__weiter" });
+    const zielePlatz = el("ul", { class: "tagesziele" });
+    const wochePlatz = el("ol", { class: "woche-streak", "aria-label": "Lerntage diese Woche" });
     const bossPlatz = el("div", { class: "start__boss" });
     const ligaPlatz = el("div");
-    const duellUnter = (function () {
-      const b = document.getElementById("duell-badge");
-      const n = b && !b.hidden ? Number(b.textContent) || 0 : 0;
-      if (!k.online) return "Nur mit Anmeldung";
-      return n === 1 ? "1 Duell wartet auf dich" : n > 1 ? n + " Duelle warten auf dich" : "Fordere jemanden heraus";
-    })();
+    const duellPlatz = el("div");
+    const aktivitaetPlatz = el("section", { class: "start__block", "aria-labelledby": "aktivitaet-titel", hidden: k.online ? null : "" }, [
+      el("h2", { id: "aktivitaet-titel", text: "Im Kurs" }),
+      el("p", { class: "laden", text: "Wird geladen." })
+    ]);
 
-    const feedMin = window.MatheFeed ? Math.floor(window.MatheFeed.heuteSekunden() / 60) : 0;
-    const feedUnter = feedMin > 0 ? "Heute " + feedMin + " min im Feed" : "Slides, Regler und schnelle Aufgaben";
-    const zaehler = el("p", { class: "start__vorabi", hidden: "" });
+    const duellZahl = (function () {
+      const b = document.getElementById("duell-badge");
+      return b && !b.hidden ? Number(b.textContent) || 0 : 0;
+    })();
+    const erfolgeZ = window.MatheErfolge && window.MatheErfolge.zusammenfassung();
+    const schnell = [
+      { href: "#duelle", symbol: "duelle", name: "Duelle", zahl: duellZahl, farbe: "analysis" },
+      { href: "#rangliste", symbol: "rangliste", name: "Rangliste", farbe: "geometrie" },
+      { href: "#rechner", symbol: "rechner", name: "Rechner", farbe: "akzent" },
+      { href: "#erfolge", symbol: "erfolge", name: "Achievements", farbe: "integral", titel: erfolgeZ ? erfolgeZ.geschafft + " von " + erfolgeZ.gesamt + " geschafft" : null },
+      { href: "#sammlung", bild: kartenBild(), name: "Karten", farbe: "stochastik" }
+    ];
+
     k.seite([
       el("div", { class: "start" }, [
         el("div", { class: "start__kopf" }, [
           el("h1", { text: s.name ? "Hallo, " + s.name : "Hallo" }),
-          zaehler
+          el("div", { class: "start__chips" }, [zaehler, streakChip])
         ]),
-        startTabs("start"),
         weiterPlatz,
+        el("nav", { class: "schnell", "aria-label": "Schnellzugriff" }, [el("ul", null, schnell.map(function (x) {
+          return el("li", null, [el("a", { class: "schnell__link", href: x.href, "data-farbe": x.farbe, title: x.titel || x.name }, [
+            el("span", { class: "schnell__kreis" }, [x.bild || symbol(x.symbol), x.zahl ? el("span", { class: "badge", text: x.zahl > 9 ? "9+" : String(x.zahl) }) : null]),
+            el("span", { class: "schnell__name", text: x.name }),
+            x.zahl ? el("span", { class: "visually-hidden", text: ", " + x.zahl + " warten" }) : null
+          ])]);
+        }))]),
+        el("div", { class: "start__heute" }, [
+          el("section", { class: "start__karte", "aria-labelledby": "ziele-titel" }, [el("h2", { id: "ziele-titel", text: "Tagesziele" }), zielePlatz]),
+          el("section", { class: "start__karte start__karte--woche", "aria-labelledby": "woche-titel" }, [
+            el("h2", { id: "woche-titel" }, [el("a", { href: "#profil-streak", text: "Diese Woche" })]),
+            wochePlatz
+          ])
+        ]),
         bossPlatz,
-        el("div", { class: "start__raster" }, [
-          ligaPlatz,
-          menueKarte({ href: "#duelle", symbol: "duelle", titel: "Duelle", unter: duellUnter, klasse: "menue-karte--duelle" }),
-          menueKarte({ href: "#feed", symbol: "feed", titel: "Feed", unter: feedUnter, klasse: "menue-karte--feed" }),
-          menueKarte({ href: "#rechner", symbol: "rechner", titel: "Taschenrechner", unter: "TI-Nspire-Befehle üben", klasse: "menue-karte--rechner" })
-        ])
+        el("div", { class: "start__raster start__raster--zwei" }, [ligaPlatz, duellPlatz]),
+        aktivitaetPlatz
       ])
     ], "Start");
 
     function vorabiZeigen(datum) {
       if (!datum) return;
-      const n = tageZwischen(berlinHeute(), datum);
+      const n = tageZwischen(heute, datum);
       if (n < 0) return;
       zaehler.hidden = false;
       zaehler.replaceChildren(n === 0 ? "Heute ist Vorabi" : el("span", null, ["Noch ", el("span", { class: "num", text: String(n) }), n === 1 ? " Tag bis zum Vorabi" : " Tage bis zum Vorabi"]));
@@ -324,6 +445,34 @@
     }
     weiterZeigen();
     if (L && L.onlineHolen) { const p = L.onlineHolen(); if (p && p.then) p.then(function () { if (aktuell() === "start") weiterZeigen(); }); }
+
+    // Tagesziele und Woche
+    function heuteZeigen(tage) {
+      const t = tage[heute] || { xp: 0, runden: 0 };
+      const geschafft = (S && S.streakStand().heuteErledigt) || t.runden > 0;
+      const feedMin = window.MatheFeed ? Math.floor(window.MatheFeed.heuteSekunden() / 60) : 0;
+      const Sh = window.MatheShop;
+      zielePlatz.replaceChildren(
+        zielZeile({ titel: "Eine Lektion lernen", href: "#lernen", wert: geschafft ? 1 : 0, ziel: 1, anzeige: geschafft ? "Streak gesichert" : "Sichert deinen Streak" }),
+        zielZeile({ titel: FEED_ZIEL_MIN + " Minuten im Feed", href: "#feed", wert: feedMin, ziel: FEED_ZIEL_MIN, anzeige: Math.min(feedMin, FEED_ZIEL_MIN) + " von " + FEED_ZIEL_MIN + " min" }),
+        zielZeile({ titel: k.zahl(TAGESZIEL_XP) + " XP sammeln", href: "#lernen", wert: t.xp || 0, ziel: TAGESZIEL_XP, anzeige: k.zahl(Math.min(t.xp || 0, TAGESZIEL_XP)) + " von " + k.zahl(TAGESZIEL_XP) + " XP",
+          belohnung: Sh ? ["Belohnung: 5", Sh.strich(), "und 1 Sammelkarte"] : null })
+      );
+      const montag = wochenStart();
+      wochePlatz.replaceChildren.apply(wochePlatz, WT_KURZ.map(function (name, i) {
+        const tag = tagPlus(montag, i);
+        const gelernt = !!(tage[tag] && tage[tag].runden > 0) || (tag === heute && geschafft);
+        const zukunft = tag > heute;
+        const klasse = "woche-streak__tag" + (gelernt ? " ist-gelernt" : "") + (tag === heute ? " ist-heute" : "") + (zukunft ? " ist-zukunft" : "");
+        return el("li", { class: klasse }, [
+          el("span", { class: "woche-streak__flamme", "aria-hidden": "true" }, gelernt ? [flammenBild()] : []),
+          el("span", { class: "woche-streak__name", text: name }),
+          el("span", { class: "visually-hidden", text: gelernt ? ": gelernt" : zukunft ? "" : ": nicht gelernt" })
+        ]);
+      }));
+    }
+    heuteZeigen({});
+    wocheLerntage().then(function (tage) { if (aktuell() === "start") heuteZeigen(tage); }, function () { /* bleibt leer */ });
 
     // Kurs-Boss
     bossPlatz.replaceChildren(menueKarte({ href: "#boss", symbol: "boss", titel: "Kurs-Boss", unter: "Wird geladen", klasse: "menue-karte--boss" }));
@@ -358,38 +507,27 @@
       if (aktuell() !== "start") return;
       ligaPlatz.replaceChildren(menueKarte({ href: "#liga", symbol: "liga", titel: "Liga", unter: "Wöchentlich auf- und absteigen" }));
     });
-  }
 
-  // ---------- Ansicht: Mehr ----------
-  function ansichtMehr() {
-    const k = K(), el = k.el;
-    k.navMarkieren("mehr");
-    const ungelesen = document.getElementById("ungelesen-badge");
-    const n = ungelesen && !ungelesen.hidden ? Number(ungelesen.textContent) || 0 : 0;
-    const eintraege = [
-      { href: "#shop", bild: shopBild(), titel: "Shop", unter: (function () { const ko = window.MatheShop && window.MatheShop.konto(); return ko ? k.zahl(ko.gs) + " Gedankenstriche" : "Fraktale, Titel, Designs"; })() },
-      { href: "#sammlung", bild: kartenBild(), titel: "Sammelkarten", unter: (function () { const ko = window.MatheShop && window.MatheShop.konto(); return ko && ko.tauschOffen ? (ko.tauschOffen === 1 ? "1 offenes Tauschangebot" : ko.tauschOffen + " offene Tauschangebote") : "Formeln, Sätze, Mathematiker"; })() },
-      { href: "#erfolge", symbol: "erfolge", titel: "Achievements", unter: (function () { const z = window.MatheErfolge && window.MatheErfolge.zusammenfassung(); return z ? z.geschafft + " von " + z.gesamt + " geschafft" : "Ziele, Stufen und Badges"; })() },
-      { href: "#rechner", symbol: "rechner", titel: "Taschenrechner", unter: "TI-Nspire-Befehle üben" },
-      { href: "#rangliste", symbol: "rangliste", titel: "Rangliste", unter: "XP und Elo im ganzen Kurs" },
-      { href: "#liga", symbol: "liga", titel: "Liga", unter: "Wochen-XP, Auf- und Abstieg" },
-      { href: "#boss", symbol: "boss", titel: "Kurs-Boss", unter: "Gemeinsam gegen den Wochenboss" }
-    ];
-    if (k.online) {
-      eintraege.push({ href: "#nachrichten", symbol: "nachrichten", titel: "Nachrichten", unter: n === 1 ? "1 ungelesene Nachricht" : n > 1 ? n + " ungelesene Nachrichten" : "Chats mit dem Kurs" });
-    }
-    eintraege.push(
-      { href: "#profil", symbol: "profil", titel: "Profil", unter: "Profilbild, Name und Streak" },
-      { href: "#themen", symbol: "themen", titel: "Themen-Runden", unter: "Fünf Aufgaben zu einem Thema" }
-    );
-    const liste = el("ul", { class: "mehr-liste" }, eintraege.map(function (e) {
-      return el("li", null, [menueKarte(e)]);
+    // Wartende Duelle
+    duellPlatz.replaceChildren(menueKarte({
+      href: "#duelle", symbol: "duelle", klasse: "menue-karte--duelle" + (duellZahl ? " ist-wartend" : ""),
+      titel: duellZahl === 1 ? "1 Duell wartet" : duellZahl > 1 ? duellZahl + " Duelle warten" : "Duelle",
+      unter: !k.online ? "Nur mit Anmeldung" : duellZahl ? "Du bist am Zug" : "Fordere jemanden heraus"
     }));
-    const abmelden = document.getElementById("abmelden");
-    const aus = k.online && k.nutzer() && abmelden
-      ? el("button", { class: "btn btn--quiet", type: "button", onclick: function () { abmelden.click(); } }, [symbol("abmelden", "symbol symbol--klein"), "Abmelden"])
-      : null;
-    k.seite([el("div", { class: "kopf kopf--schmal" }, [el("h1", { text: "Mehr" })]), liste, aus ? el("div", { class: "aktionen" }, [aus]) : null], "Mehr");
+
+    // Kurs-Aktivität
+    if (k.online) {
+      aktivitaetLaden().then(function (liste) {
+        if (aktuell() !== "start") return;
+        aktivitaetPlatz.replaceChildren(el("h2", { id: "aktivitaet-titel", text: "Im Kurs" }),
+          liste.length ? aktivitaetListe(liste) : el("p", { class: "leer", text: "In den letzten zwei Wochen ist noch nichts passiert." }));
+      }, function (f) {
+        if (aktuell() !== "start") return;
+        const ohne = /kurs_aktivitaet|schema cache|Could not find the function/i.test((f && f.message) || "");
+        aktivitaetPlatz.replaceChildren(el("h2", { id: "aktivitaet-titel", text: "Im Kurs" }),
+          el("p", { class: "hinweis hinweis--fehler", text: ohne ? "Die Datenbank ist noch nicht auf dem neuesten Stand. Tristan muss supabase/10-profil.sql in Supabase ausführen." : k.fehlerText(f) }));
+      });
+    }
   }
 
   // ---------- Ansicht: Kurs-Boss ----------
@@ -526,10 +664,10 @@
 
   function route(h) {
     if (h === "" || h === "start" || h === "anmelden" || h === "registrieren") { ansichtStart(); return true; }
-    if (h === "mehr") { ansichtMehr(); return true; }
+    if (h === "mehr") { location.replace("#start"); return true; }
     if (h === "boss") { ansichtBoss(); return true; }
     if (h === "liga") { ansichtLiga(); return true; }
-    if (h === "statistik" && window.MatheStatistik) { window.MatheStatistik.ansicht(); return true; }
+    if (h === "statistik") { location.replace("#profil-statistik"); return true; }
     return false;
   }
 
@@ -541,9 +679,12 @@
     tagPlus: tagPlus,
     wochenStart: wochenStart,
     wocheLokal: wocheLokal,
-    startTabs: startTabs,
+    tageZwischen: tageZwischen,
+    bossFuer: bossFuer,
+    menueKarte: menueKarte,
+    flammenBild: flammenBild,
     ligaSchild: ligaSchild,
     LIGEN: LIGEN,
-    abgemeldet: function () { bossCache = null; ligaCache = null; }
+    abgemeldet: function () { bossCache = null; ligaCache = null; aktivitaetCache = null; }
   };
 })();

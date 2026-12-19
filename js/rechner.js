@@ -420,7 +420,7 @@
       ])]);
     });
     k.seite([
-      el("div", { class: "kopf kopf--schmal" }, [el("a", { class: "zurueck", href: "#mehr", text: "Mehr" }), el("h1", { text: "Taschenrechner" }), el("p", { class: "lead", text: "Befehle der TI-Nspire-CAS-App" })]),
+      el("div", { class: "kopf kopf--schmal" }, [el("h1", { text: "Taschenrechner" }), el("p", { class: "lead", text: "Befehle der TI-Nspire-CAS-App" })]),
       el("div", { class: "rechner" }, [
         el("section", { class: "rechner-mix", "aria-labelledby": "mix-titel" }, [
           el("div", null, [el("h2", { id: "mix-titel", text: "Gemischtes Training" }), el("p", { text: RUNDE + " Aufgaben aus allen Bereichen: Befehl wählen, legen oder tippen." })]),
