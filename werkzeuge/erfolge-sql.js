@@ -1,4 +1,4 @@
-// Schreibt den Achievement-Katalog und die Lernpfad-Lektionen in supabase/09-erfolge.sql
+// Schreibt den Achievement-Katalog und die Lernpfad-Lektionen in supabase/09-erfolge.sql und 12-neue-inhalte.sql
 // (zwischen "-- KATALOG-ANFANG" und "-- KATALOG-ENDE"). Prüft dabei Icons und Metriken.
 // Aufruf: node werkzeuge/erfolge-sql.js
 const fs = require("fs");
@@ -51,9 +51,12 @@ const block = [
   "-- KATALOG-ENDE"
 ].join("\n");
 
-const datei = path.join(__dirname, "..", "supabase", "09-erfolge.sql");
-const alt = fs.readFileSync(datei, "utf8");
-const neu = alt.replace(/-- KATALOG-ANFANG[\s\S]*?-- KATALOG-ENDE/, block);
-if (neu === alt && !alt.includes(block)) throw new Error("Marker im SQL-Skript nicht gefunden");
-fs.writeFileSync(datei, neu);
+// Steht in 09 (Ersteinrichtung) und in 12 (Nachtrag für die neuen Einheiten aus Merkteil 13).
+for (const name of ["09-erfolge.sql", "12-neue-inhalte.sql"]) {
+  const datei = path.join(__dirname, "..", "supabase", name);
+  const alt = fs.readFileSync(datei, "utf8");
+  const neu = alt.replace(/-- KATALOG-ANFANG[\s\S]*?-- KATALOG-ENDE/, block);
+  if (neu === alt && !alt.includes(block)) throw new Error("Marker im SQL-Skript nicht gefunden: " + name);
+  fs.writeFileSync(datei, neu);
+}
 console.log(`${E.liste.length} Achievements, ${zeilen.length} Katalogzeilen, ${lektionen.length} Lektionen geschrieben.`);

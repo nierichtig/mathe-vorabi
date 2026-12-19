@@ -1,5 +1,5 @@
 // Erzeugt von werkzeuge/bauen.js aus werkzeuge/inhalte/*.js. Nicht von Hand bearbeiten.
-// Inhalte: Merkteil Mathe Klasse 11. Mathe in $...$ (inline), karte.formel = Display-LaTeX.
+// Inhalte: Merkteil Mathe Klasse 11 und 13, Lehrplan Thüringen 11/12. Mathe in $...$ (inline), karte.formel = Display-LaTeX.
 window.LERNPFAD = [
  {
   "id": "analysis",
@@ -1995,6 +1995,1029 @@ window.LERNPFAD = [
       ]
      }
     ]
+   },
+   {
+    "id": "e-funktion",
+    "titel": "e-Funktion: Ableiten, ln, Gleichungen",
+    "thema": "efunktion",
+    "ziel": "Du leitest e- und ln-Funktionen ab, löst Exponentialgleichungen und untersuchst Funktionen und Scharen mit e.",
+    "quelle": "Merkteil 13 S. 7–26 und 36–49",
+    "lektionen": [
+     {
+      "id": "ef-1",
+      "titel": "Die Eulersche Zahl e",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Zinsen immer öfter",
+        "text": "$1$ Mio. € werden $10$ Jahre angelegt, insgesamt $100\\,\\%$ Zinsen. Jährlich verzinst ($10\\,\\%$ pro Jahr): $1\\cdot\\left(1+\\tfrac{1}{10}\\right)^{10}\\approx 2{,}594$ Mio. €. Halbjährlich: $\\left(1+\\tfrac{1}{20}\\right)^{20}\\approx 2{,}653$. Je kürzer die Zeiträume, desto mehr, aber nie mehr als etwa $2{,}718$ Mio. €."
+       },
+       {
+        "titel": "Die Eulersche Zahl",
+        "text": "Der Grenzwert ist eine irrationale Zahl. Er heißt Eulersche Zahl $e\\approx 2{,}718281828$. Die Funktion $f(x)=e^x$ heißt natürliche Exponentialfunktion oder e-Funktion. Mit ihr modelliert man natürliches Wachstum.",
+        "formel": "e=\\lim_{n\\to\\infty}\\left(1+\\frac{1}{n}\\right)^{n}"
+       },
+       {
+        "titel": "Eigenschaften von e hoch x",
+        "text": "Definitionsbereich $\\mathbb{R}$, Wertebereich $y>0$. Keine Nullstelle. Schnittpunkt mit der $y$-Achse $(0\\mid 1)$. Streng monoton steigend. Für $x\\to-\\infty$ geht $e^x\\to 0$, die $x$-Achse ist waagerechte Asymptote. Für $x\\to\\infty$ geht $e^x\\to\\infty$."
+       },
+       {
+        "titel": "Verschieben, spiegeln, strecken",
+        "text": "$e^x+1$: um $1$ nach oben. $e^{x-2}$: um $2$ nach rechts. $-e^x$: an der $x$-Achse gespiegelt. $e^{-x}$: an der $y$-Achse gespiegelt. $2e^x$: mit Faktor $2$ in $y$-Richtung gestreckt."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Berechne $\\left(1+\\tfrac{1}{100}\\right)^{100}$ auf drei Nachkommastellen.",
+        "loesung": 2.7048138294215285,
+        "toleranz": 0.001,
+        "weg": "$1{,}01^{100}\\approx 2{,}705$. Schon nah an $e\\approx 2{,}718$, aber noch darunter."
+       },
+       {
+        "typ": "mc",
+        "frage": "Wie entsteht der Graph von $g(x)=e^{x-2}$ aus dem von $e^x$?",
+        "optionen": [
+         "Verschiebung um $2$ nach rechts",
+         "Verschiebung um $2$ nach links",
+         "Verschiebung um $2$ nach unten",
+         "Streckung mit Faktor $2$"
+        ],
+        "richtig": 0,
+        "weg": "Ein Minus im Exponenten zusammen mit $x$ verschiebt nach rechts: Der Wert $e^0=1$ wird jetzt erst bei $x=2$ erreicht."
+       }
+      ]
+     },
+     {
+      "id": "ef-2",
+      "titel": "e-Funktionen ableiten",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Die e-Funktion bleibt",
+        "text": "Die Ableitung der e-Funktion ist die e-Funktion selbst. Steigung und Funktionswert sind an jeder Stelle gleich.",
+        "formel": "(e^{x})'=e^{x}"
+       },
+       {
+        "titel": "Andere Basen",
+        "text": "Für $f(x)=a^x$ gilt $f'(x)=f'(0)\\cdot a^x$. Der Faktor $f'(0)$ ist genau $\\ln(a)$. Nur bei $a=e$ ist er $1$.",
+        "formel": "(a^{x})'=\\ln(a)\\cdot a^{x}"
+       },
+       {
+        "titel": "Kettenregel im Exponenten",
+        "text": "Bei $e^{g(x)}$ steckt die innere Funktion im Exponenten. Äußere Ableitung mal innere Ableitung. Beispiel: $f(x)=5e^{-2x+7}$, innere Ableitung $-2$, also $f'(x)=5e^{-2x+7}\\cdot(-2)=-10e^{-2x+7}$.",
+        "formel": "\\left(e^{g(x)}\\right)'=g'(x)\\cdot e^{g(x)}"
+       },
+       {
+        "titel": "Produktregel mit e",
+        "text": "$f(x)=x\\cdot e^{x}$: $u=x$, $v=e^x$. $f'(x)=1\\cdot e^x+x\\cdot e^x=(1+x)\\,e^x$. Tipp: $e^x$ ausklammern, dann sieht man Nullstellen der Ableitung sofort."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "$f(x)=e^{3x}$. $f'(x)=\\;?$",
+        "optionen": [
+         "$3e^{3x}$",
+         "$e^{3x}$",
+         "$3xe^{3x-1}$",
+         "$e^{3}$"
+        ],
+        "richtig": 0,
+        "weg": "Innere Funktion $3x$, innere Ableitung $3$."
+       }
+      ]
+     },
+     {
+      "id": "ef-3",
+      "titel": "e-Funktionen ableiten üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "$f(x)=4e^{-x}$. $f'(x)=\\;?$",
+        "optionen": [
+         "$-4e^{-x}$",
+         "$4e^{-x}$",
+         "$-4e^{x}$",
+         "$4xe^{-x-1}$"
+        ],
+        "richtig": 0,
+        "weg": "Innere Ableitung $-1$: $4e^{-x}\\cdot(-1)=-4e^{-x}$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$f(x)=e^{x^2}$. $f'(x)=\\;?$",
+        "optionen": [
+         "$2x\\,e^{x^2}$",
+         "$e^{2x}$",
+         "$x^2e^{x^2-1}$",
+         "$2e^{x^2}$"
+        ],
+        "richtig": 0,
+        "weg": "Innere Funktion $x^2$, innere Ableitung $2x$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f(x)=x^2\\cdot e^{x}$. Berechne $f'(1)$ auf zwei Nachkommastellen.",
+        "loesung": 8.154845485377136,
+        "toleranz": 0.01,
+        "weg": "Produktregel: $f'(x)=2xe^x+x^2e^x=(x^2+2x)e^x$. $f'(1)=3e\\approx 8{,}15$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f(x)=2^x$. Berechne $f'(0)$ auf drei Nachkommastellen.",
+        "loesung": 0.6931471805599453,
+        "toleranz": 0.001,
+        "weg": "$f'(x)=\\ln(2)\\cdot 2^x$, also $f'(0)=\\ln 2\\approx 0{,}693$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$f(x)=(2x+1)\\,e^{-x}$. $f'(x)=\\;?$",
+        "optionen": [
+         "$(1-2x)\\,e^{-x}$",
+         "$(2x+3)\\,e^{-x}$",
+         "$-2e^{-x}$",
+         "$(2x-1)\\,e^{-x}$"
+        ],
+        "richtig": 0,
+        "weg": "$u'v+uv'=2e^{-x}+(2x+1)(-e^{-x})=(2-2x-1)e^{-x}=(1-2x)e^{-x}$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f(x)=e^{2x}$. Welche Steigung hat der Graph an der Stelle $x=0$?",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$f'(x)=2e^{2x}$, $f'(0)=2\\cdot 1=2$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$f(x)=e^{x}$. Wie sieht $f''(x)$ aus?",
+        "optionen": [
+         "$e^x$",
+         "$0$",
+         "$2e^x$",
+         "$xe^{x}$"
+        ],
+        "richtig": 0,
+        "weg": "Jede Ableitung der e-Funktion ist wieder $e^x$."
+       }
+      ]
+     },
+     {
+      "id": "ef-4",
+      "titel": "Die ln-Funktion",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Umkehrfunktion von e hoch x",
+        "text": "Spiegelt man $y=e^x$ an der Winkelhalbierenden $y=x$, erhält man die natürliche Logarithmusfunktion $y=\\ln(x)$. Die beiden heben sich gegenseitig auf.",
+        "formel": "\\ln\\left(e^{x}\\right)=x \\qquad e^{\\ln(x)}=x"
+       },
+       {
+        "titel": "Ableitung",
+        "text": "Die Ableitung von $\\ln(x)$ ist $\\tfrac1x$. Verkettungen leitest du mit der Kettenregel ab, zum Beispiel $\\big(\\ln(3x)\\big)'=\\tfrac{1}{3x}\\cdot 3=\\tfrac1x$.",
+        "formel": "\\big(\\ln(x)\\big)'=\\frac{1}{x}"
+       },
+       {
+        "titel": "Eigenschaften von ln",
+        "text": "Definitionsbereich $x>0$, Wertebereich $\\mathbb{R}$. Nullstelle $(1\\mid 0)$. Streng monoton steigend. Für $x\\to 0^+$ geht $\\ln(x)\\to-\\infty$ (die $y$-Achse ist senkrechte Asymptote), für $x\\to\\infty$ geht $\\ln(x)\\to\\infty$, aber sehr langsam. Keine Symmetrie."
+       },
+       {
+        "titel": "Rechenregeln",
+        "text": "$\\ln(a\\cdot b)=\\ln a+\\ln b$, $\\ln\\left(\\tfrac ab\\right)=\\ln a-\\ln b$, $\\ln\\left(a^r\\right)=r\\cdot\\ln a$. Jede Potenz lässt sich mit $e$ schreiben: $a^x=e^{x\\ln a}$."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Berechne $\\ln\\left(e^{5}\\right)-e^{\\ln 2}$.",
+        "loesung": 3,
+        "toleranz": 0.001,
+        "weg": "$\\ln(e^5)=5$ und $e^{\\ln 2}=2$. Also $5-2=3$."
+       }
+      ]
+     },
+     {
+      "id": "ef-5",
+      "titel": "Exponentialgleichungen",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Was ist das?",
+        "text": "Eine Exponentialgleichung hat die Unbekannte im Exponenten. Du brauchst Äquivalenzumformungen, Potenzgesetze und vor allem $\\ln(e^x)=x$. Wofür: Nullstellen und Schnittstellen von e-Funktionen."
+       },
+       {
+        "titel": "Isolieren und ln anwenden",
+        "text": "$0=2e^{\\frac12x}-1$. Erst die Potenz allein stellen: $e^{\\frac12x}=\\tfrac12$. Dann $\\ln$ auf beiden Seiten: $\\tfrac12x=\\ln\\left(\\tfrac12\\right)$, also $x=2\\ln\\left(\\tfrac12\\right)=-2\\ln 2\\approx-1{,}386$."
+       },
+       {
+        "titel": "Ausklammern",
+        "text": "$e^{2x}-a\\cdot e^{x}=0$. $e^x$ ausklammern: $e^x\\left(e^x-a\\right)=0$. Satz vom Nullprodukt: $e^x=0$ hat keine Lösung, denn $e^x>0$. Bleibt $e^x=a$, also $x=\\ln a$ (für $a>0$)."
+       },
+       {
+        "titel": "Substitution",
+        "text": "$e^{2x}-3e^x+2=0$. Setze $z=e^x$, dann ist $e^{2x}=z^2$: $z^2-3z+2=0$, also $z=1$ oder $z=2$. Zurück: $e^x=1\\Rightarrow x=0$ und $e^x=2\\Rightarrow x=\\ln 2$. Negative $z$ fallen weg."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Löse $3e^{x}=12$. Gib $x$ auf drei Nachkommastellen an.",
+        "loesung": 1.3862943611198906,
+        "toleranz": 0.001,
+        "weg": "$e^x=4$, also $x=\\ln 4\\approx 1{,}386$."
+       }
+      ]
+     },
+     {
+      "id": "ef-6",
+      "titel": "Exponentialgleichungen lösen",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Löse $e^{2x-1}=7$. Gib $x$ auf zwei Nachkommastellen an.",
+        "loesung": 1.4729550745276567,
+        "toleranz": 0.01,
+        "weg": "$2x-1=\\ln 7$, also $x=\\tfrac{\\ln 7+1}{2}\\approx 1{,}47$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Nullstelle von $f(x)=4-2e^{0{,}5x}$? (zwei Nachkommastellen)",
+        "loesung": 1.3862943611198906,
+        "toleranz": 0.01,
+        "weg": "$2e^{0{,}5x}=4\\Rightarrow e^{0{,}5x}=2\\Rightarrow 0{,}5x=\\ln 2\\Rightarrow x=2\\ln 2\\approx 1{,}39$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Wie viele Lösungen hat $e^{x}=-3$?",
+        "optionen": [
+         "keine",
+         "eine",
+         "zwei",
+         "unendlich viele"
+        ],
+        "richtig": 0,
+        "weg": "$e^x$ ist immer positiv, kann also nie $-3$ sein."
+       },
+       {
+        "typ": "mc",
+        "frage": "Lösungen von $x\\cdot e^{x}-2e^{x}=0$?",
+        "optionen": [
+         "nur $x=2$",
+         "$x=0$ und $x=2$",
+         "nur $x=0$",
+         "keine"
+        ],
+        "richtig": 0,
+        "weg": "Ausklammern: $e^x(x-2)=0$. $e^x\\neq 0$, also nur $x=2$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Löse $e^{2x}-5e^{x}+6=0$. Gib die größere Lösung auf drei Nachkommastellen an.",
+        "loesung": 1.0986122886681096,
+        "toleranz": 0.001,
+        "weg": "$z=e^x$: $z^2-5z+6=0$, $z=2$ oder $z=3$. Also $x=\\ln 2$ oder $x=\\ln 3\\approx 1{,}099$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Schnittstelle von $f(x)=e^{x}$ und $g(x)=4e^{-x}$? (drei Nachkommastellen)",
+        "loesung": 0.6931471805599453,
+        "toleranz": 0.001,
+        "weg": "$e^x=4e^{-x}\\;\\big|\\cdot e^x$: $e^{2x}=4\\Rightarrow 2x=\\ln 4\\Rightarrow x=\\ln 2\\approx 0{,}693$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Löse $\\ln(x+1)=2$. (zwei Nachkommastellen)",
+        "loesung": 6.38905609893065,
+        "toleranz": 0.01,
+        "weg": "$x+1=e^2\\Rightarrow x=e^2-1\\approx 6{,}39$."
+       }
+      ]
+     },
+     {
+      "id": "ef-7",
+      "titel": "Kurvendiskussion und Scharen mit e",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Ablauf wie immer",
+        "text": "Ableitungen bilden, $f(x)=0$ für Nullstellen, $f'(x)=0$ und $f''$ für Extrempunkte, $f''(x)=0$ und $f'''$ für Wendepunkte, $y$-Werte ausrechnen. Neu bei e: $e^{\\dots}$ ausklammern und nutzen, dass $e^{\\dots}$ nie null ist."
+       },
+       {
+        "titel": "Beispiel x mal e hoch minus x",
+        "text": "$f(x)=x\\,e^{-x}$. $f'(x)=(1-x)e^{-x}$, $f''(x)=(x-2)e^{-x}$. Extremstelle bei $x=1$, $f''(1)<0$: Hochpunkt $\\left(1\\mid \\tfrac1e\\right)$. Wendepunkt bei $x=2$. Für $x\\to\\infty$ gewinnt $e^{-x}$ gegen $x$, also $f(x)\\to 0$."
+       },
+       {
+        "titel": "e gewinnt immer",
+        "text": "Für jedes Polynom $p$ gilt $\\lim\\limits_{x\\to\\infty}\\tfrac{p(x)}{e^x}=0$ und $\\lim\\limits_{x\\to-\\infty}p(x)\\,e^x=0$. Die e-Funktion bestimmt das Verhalten im Unendlichen."
+       },
+       {
+        "titel": "Schar mit e",
+        "text": "$f_a(x)=e^{2x}-a\\,e^x$ mit $a>0$. Nullstelle: $e^x(e^x-a)=0\\Rightarrow x=\\ln a$. $f_a'(x)=2e^{2x}-a\\,e^x=e^x(2e^x-a)=0\\Rightarrow x=\\ln\\left(\\tfrac a2\\right)$. Einsetzen: Tiefpunkt $\\left(\\ln\\tfrac a2\\mid -\\tfrac{a^2}{4}\\right)$. Für $x\\to-\\infty$ geht $f_a(x)\\to 0$, für $x\\to\\infty$ geht $f_a(x)\\to\\infty$."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$f(x)=x\\,e^{-x}$. $y$-Wert des Hochpunkts? (drei Nachkommastellen)",
+        "loesung": 0.36787944117144233,
+        "toleranz": 0.001,
+        "weg": "$f(1)=1\\cdot e^{-1}=\\tfrac1e\\approx 0{,}368$."
+       }
+      ]
+     },
+     {
+      "id": "ef-8",
+      "titel": "e-Funktionen untersuchen",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$f(x)=(x-1)\\,e^{x}$. An welcher Stelle hat $f$ ein Extremum?",
+        "loesung": 0,
+        "toleranz": 0.001,
+        "weg": "$f'(x)=e^x+(x-1)e^x=x\\,e^x=0\\Rightarrow x=0$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$f(x)=(x-1)\\,e^{x}$. Was ist der Punkt $(0\\mid -1)$?",
+        "optionen": [
+         "Tiefpunkt",
+         "Hochpunkt",
+         "Wendepunkt",
+         "Sattelpunkt"
+        ],
+        "richtig": 0,
+        "weg": "$f''(x)=(x+1)e^x$, $f''(0)=1>0$, also Tiefpunkt. $f(0)=-1$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$\\lim\\limits_{x\\to-\\infty}x^3e^{x}=\\;?$",
+        "optionen": [
+         "$0$",
+         "$-\\infty$",
+         "$\\infty$",
+         "$1$"
+        ],
+        "richtig": 0,
+        "weg": "Die e-Funktion gewinnt: $e^x\\to 0$ schneller, als $x^3$ wächst."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f_a(x)=e^{2x}-a\\,e^{x}$. Für welches $a$ liegt die Nullstelle bei $x=\\ln 5$?",
+        "loesung": 5,
+        "toleranz": 0.001,
+        "weg": "Nullstelle $x=\\ln a$, also $a=5$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f_4(x)=e^{2x}-4e^{x}$. $y$-Wert des Tiefpunkts?",
+        "loesung": -4,
+        "toleranz": 0.001,
+        "weg": "$-\\tfrac{a^2}{4}=-\\tfrac{16}{4}=-4$. Probe: $x=\\ln 2$, $f_4(\\ln 2)=4-8=-4$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Welche Kurve beschreibt die Tiefpunkte $\\left(\\ln\\tfrac a2\\mid -\\tfrac{a^2}{4}\\right)$ der Schar (Ortskurve)?",
+        "optionen": [
+         "$y=-e^{2x}$",
+         "$y=-\\tfrac14e^{x}$",
+         "$y=-e^{x}$",
+         "$y=-x^2$"
+        ],
+        "richtig": 0,
+        "weg": "$x=\\ln\\tfrac a2\\Rightarrow a=2e^x$. In $y=-\\tfrac{a^2}{4}$ einsetzen: $y=-\\tfrac{4e^{2x}}{4}=-e^{2x}$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f(x)=x\\,e^{-x}$. An welcher Stelle liegt der Wendepunkt?",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$f''(x)=(x-2)e^{-x}=0\\Rightarrow x=2$, und $f'''(2)\\neq 0$."
+       }
+      ]
+     },
+     {
+      "id": "ef-test",
+      "titel": "Einheitstest",
+      "typ": "test",
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "$f(x)=3e^{-2x}$. $f'(x)=\\;?$",
+        "optionen": [
+         "$-6e^{-2x}$",
+         "$3e^{-2x}$",
+         "$6e^{-2x}$",
+         "$-6xe^{-2x}$"
+        ],
+        "richtig": 0,
+        "weg": "$3\\cdot(-2)\\cdot e^{-2x}$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Löse $5e^{x}-10=0$. (drei Nachkommastellen)",
+        "loesung": 0.6931471805599453,
+        "toleranz": 0.001,
+        "weg": "$e^x=2\\Rightarrow x=\\ln 2\\approx 0{,}693$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$\\big(\\ln(x^2)\\big)'=\\;?$",
+        "optionen": [
+         "$\\tfrac2x$",
+         "$\\tfrac{1}{x^2}$",
+         "$2\\ln x$",
+         "$\\tfrac{2}{x^2}$"
+        ],
+        "richtig": 0,
+        "weg": "$\\tfrac{1}{x^2}\\cdot 2x=\\tfrac2x$. Oder: $\\ln(x^2)=2\\ln x$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Welche Aussage über $\\ln(x)$ ist falsch?",
+        "optionen": [
+         "Sie ist für alle $x$ definiert",
+         "Sie hat die Nullstelle $x=1$",
+         "Sie ist streng monoton steigend",
+         "Sie ist die Umkehrfunktion von $e^x$"
+        ],
+        "richtig": 0,
+        "weg": "$\\ln$ ist nur für $x>0$ definiert."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Berechne $\\lim\\limits_{n\\to\\infty}\\left(1+\\tfrac1n\\right)^{n}$ auf drei Nachkommastellen.",
+        "loesung": 2.718281828459045,
+        "toleranz": 0.001,
+        "weg": "Das ist die Definition von $e\\approx 2{,}718$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f(x)=(2-x)\\,e^{x}$. An welcher Stelle liegt der Hochpunkt?",
+        "loesung": 1,
+        "toleranz": 0.001,
+        "weg": "$f'(x)=-e^x+(2-x)e^x=(1-x)e^x=0\\Rightarrow x=1$. $f''(1)=-e<0$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Löse $e^{2x}-e^{x}=0$.",
+        "loesung": 0,
+        "toleranz": 0.001,
+        "weg": "$e^x(e^x-1)=0\\Rightarrow e^x=1\\Rightarrow x=0$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Der Graph von $h(x)=-e^{x}$ entsteht aus $e^x$ durch …",
+        "optionen": [
+         "Spiegeln an der $x$-Achse",
+         "Spiegeln an der $y$-Achse",
+         "Verschieben nach unten",
+         "Spiegeln an $y=x$"
+        ],
+        "richtig": 0,
+        "weg": "Das Minus vor der Funktion dreht alle $y$-Werte um."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wachstum",
+    "titel": "Wachstum und Zerfall",
+    "thema": "efunktion",
+    "ziel": "Du modellierst Wachstums- und Zerfallsprozesse mit der e-Funktion und berechnest Verdopplungs- und Halbwertszeiten.",
+    "quelle": "Lehrplan 4.1 (Exponentialfunktionen zur Modellierung), Merkteil 13 S. 8–10",
+    "lektionen": [
+     {
+      "id": "wz-1",
+      "titel": "Exponentielles Wachstum",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Das Modell",
+        "text": "Ein Bestand $f(t)$ wächst exponentiell, wenn er in gleichen Zeitspannen um den gleichen Faktor wächst. Mit $e$ geschrieben: $f(0)$ ist der Anfangsbestand, $k$ die Wachstumskonstante. $k>0$: Wachstum. $k<0$: Zerfall.",
+        "formel": "f(t)=f(0)\\cdot e^{k\\cdot t}"
+       },
+       {
+        "titel": "Von a hoch t zu e hoch kt",
+        "text": "Wächst etwas um $5\\,\\%$ pro Jahr, ist der Faktor $a=1{,}05$: $f(t)=f(0)\\cdot 1{,}05^t$. Wegen $a^t=e^{t\\ln a}$ ist $k=\\ln(1{,}05)\\approx 0{,}0488$."
+       },
+       {
+        "titel": "Verdopplung und Halbierung",
+        "text": "Verdopplungszeit: $e^{kT}=2\\Rightarrow T_D=\\tfrac{\\ln 2}{k}$. Halbwertszeit bei Zerfall: $e^{kT}=\\tfrac12\\Rightarrow T_H=\\tfrac{\\ln 2}{|k|}$. Beides hängt nicht vom Anfangsbestand ab.",
+        "formel": "T_D=\\frac{\\ln 2}{k}\\qquad T_H=\\frac{\\ln 2}{|k|}"
+       },
+       {
+        "titel": "Änderungsrate",
+        "text": "$f'(t)=k\\cdot f(t)$: Die Wachstumsgeschwindigkeit ist proportional zum Bestand. Je mehr da ist, desto schneller wächst es."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Eine Bakterienkultur wächst nach $f(t)=200\\cdot e^{0{,}3t}$ ($t$ in Stunden). Wie viele Bakterien sind es nach $5$ Stunden? (ganze Zahl)",
+        "loesung": 896.337814067613,
+        "toleranz": 1,
+        "weg": "$200\\cdot e^{1{,}5}\\approx 896$."
+       }
+      ]
+     },
+     {
+      "id": "wz-2",
+      "titel": "Wachstum und Zerfall üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$f(t)=50\\cdot e^{0{,}2t}$. Verdopplungszeit? (zwei Nachkommastellen)",
+        "loesung": 3.465735902799726,
+        "toleranz": 0.01,
+        "weg": "$T_D=\\tfrac{\\ln 2}{0{,}2}\\approx 3{,}47$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Ein Medikament wird mit $k=-0{,}1$ pro Stunde abgebaut. Halbwertszeit in Stunden? (zwei Nachkommastellen)",
+        "loesung": 6.931471805599452,
+        "toleranz": 0.01,
+        "weg": "$T_H=\\tfrac{\\ln 2}{0{,}1}\\approx 6{,}93$ Stunden."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Ein Kapital wächst um $3\\,\\%$ pro Jahr. Bestimme $k$ in $f(t)=f(0)\\cdot e^{kt}$. (vier Nachkommastellen)",
+        "loesung": 0.02955880224154443,
+        "toleranz": 0.0001,
+        "weg": "$k=\\ln(1{,}03)\\approx 0{,}0296$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Ein Bestand wächst von $100$ (bei $t=0$) auf $150$ (bei $t=4$). Bestimme $k$. (drei Nachkommastellen)",
+        "loesung": 0.1013662770270411,
+        "toleranz": 0.001,
+        "weg": "$100e^{4k}=150\\Rightarrow e^{4k}=1{,}5\\Rightarrow k=\\tfrac{\\ln 1{,}5}{4}\\approx 0{,}101$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Welche Funktion beschreibt Zerfall?",
+        "optionen": [
+         "$f(t)=80\\,e^{-0{,}05t}$",
+         "$f(t)=80\\,e^{0{,}05t}$",
+         "$f(t)=80\\cdot 1{,}05^t$",
+         "$f(t)=0{,}5\\,e^{t}$"
+        ],
+        "richtig": 0,
+        "weg": "Zerfall heißt $k<0$ (oder Faktor $a<1$)."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f(t)=200\\,e^{-0{,}4t}$. Wann ist nur noch $50$ übrig? (zwei Nachkommastellen)",
+        "loesung": 3.465735902799726,
+        "toleranz": 0.01,
+        "weg": "$e^{-0{,}4t}=\\tfrac14\\Rightarrow -0{,}4t=\\ln\\tfrac14\\Rightarrow t=\\tfrac{\\ln 4}{0{,}4}\\approx 3{,}47$. Das sind genau zwei Halbwertszeiten."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f(t)=200\\,e^{0{,}3t}$. Wie schnell wächst der Bestand bei $t=0$ (Bakterien pro Stunde)?",
+        "loesung": 60,
+        "toleranz": 0.01,
+        "weg": "$f'(t)=0{,}3\\cdot f(t)$, $f'(0)=0{,}3\\cdot 200=60$."
+       }
+      ]
+     },
+     {
+      "id": "wz-3",
+      "titel": "Begrenztes Wachstum",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Mit Grenze",
+        "text": "Viele Prozesse laufen auf eine Schranke $S$ zu, etwa ein Tee, der auf Zimmertemperatur abkühlt. Der Abstand zur Schranke nimmt exponentiell ab.",
+        "formel": "f(t)=S-\\big(S-f(0)\\big)\\cdot e^{-k\\cdot t}\\qquad k>0"
+       },
+       {
+        "titel": "Änderungsrate",
+        "text": "$f'(t)=k\\cdot\\big(S-f(t)\\big)$: Je näher der Bestand an der Schranke ist, desto langsamer ändert er sich. Für $t\\to\\infty$ geht $f(t)\\to S$."
+       },
+       {
+        "titel": "Beispiel Tee",
+        "text": "Tee mit $90\\,{}^\\circ$C, Zimmer $20\\,{}^\\circ$C, $k=0{,}05$ pro Minute. Abkühlung: $f(t)=20+70\\,e^{-0{,}05t}$. Hier ist $S=20$ und $S-f(0)=-70$, darum steht ein Plus da."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Tee: $f(t)=20+70\\,e^{-0{,}05t}$. Temperatur nach $10$ Minuten? (eine Nachkommastelle)",
+        "loesung": 62.45714617988434,
+        "toleranz": 0.1,
+        "weg": "$20+70e^{-0{,}5}\\approx 62{,}5\\,{}^\\circ$C."
+       }
+      ]
+     },
+     {
+      "id": "wz-4",
+      "titel": "Begrenztes Wachstum üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "$f(t)=500-400\\,e^{-0{,}2t}$. Gegen welchen Wert strebt $f$?",
+        "optionen": [
+         "$500$",
+         "$400$",
+         "$100$",
+         "$0$"
+        ],
+        "richtig": 0,
+        "weg": "$e^{-0{,}2t}\\to 0$, also $f(t)\\to 500$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f(t)=500-400\\,e^{-0{,}2t}$. Anfangsbestand $f(0)$?",
+        "loesung": 100,
+        "toleranz": 0.001,
+        "weg": "$500-400=100$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f(t)=500-400\\,e^{-0{,}2t}$. Wann ist $f(t)=400$? (zwei Nachkommastellen)",
+        "loesung": 6.931471805599452,
+        "toleranz": 0.01,
+        "weg": "$400e^{-0{,}2t}=100\\Rightarrow e^{-0{,}2t}=\\tfrac14\\Rightarrow t=\\tfrac{\\ln 4}{0{,}2}\\approx 6{,}93$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f(t)=500-400\\,e^{-0{,}2t}$. Wachstumsgeschwindigkeit bei $t=0$?",
+        "loesung": 80,
+        "toleranz": 0.01,
+        "weg": "$f'(t)=80e^{-0{,}2t}$, $f'(0)=80$. Oder $k(S-f(0))=0{,}2\\cdot 400$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Tee kühlt nach $f(t)=20+70\\,e^{-0{,}05t}$ ab. Wann kühlt er am schnellsten ab?",
+        "optionen": [
+         "direkt am Anfang",
+         "nach $20$ Minuten",
+         "wenn er $20,{}^circ$C hat",
+         "die Geschwindigkeit ist immer gleich"
+        ],
+        "richtig": 0,
+        "weg": "$|f'(t)|=3{,}5\\,e^{-0{,}05t}$ ist bei $t=0$ am größten. Der Abstand zur Zimmertemperatur ist dort am größten."
+       }
+      ]
+     },
+     {
+      "id": "wz-test",
+      "titel": "Einheitstest",
+      "typ": "test",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$f(t)=1000\\,e^{0{,}04t}$. Verdopplungszeit? (eine Nachkommastelle)",
+        "loesung": 17.328679513998633,
+        "toleranz": 0.1,
+        "weg": "$\\tfrac{\\ln 2}{0{,}04}\\approx 17{,}3$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Ein Stoff hat die Halbwertszeit $10$ Jahre. Wie groß ist $k$ in $f(t)=f(0)e^{kt}$? (vier Nachkommastellen)",
+        "loesung": -0.06931471805599453,
+        "toleranz": 0.0001,
+        "weg": "$e^{10k}=\\tfrac12\\Rightarrow k=\\tfrac{\\ln 0{,}5}{10}\\approx-0{,}0693$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$f(t)=80\\cdot 0{,}9^t$ in e-Schreibweise?",
+        "optionen": [
+         "$80\\,e^{\\ln(0{,}9)\\,t}$",
+         "$80\\,e^{0{,}9t}$",
+         "$80\\,e^{-0{,}9t}$",
+         "$e^{80\\cdot 0{,}9t}$"
+        ],
+        "richtig": 0,
+        "weg": "$a^t=e^{t\\ln a}$ mit $\\ln 0{,}9\\approx-0{,}105$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f(t)=40-30\\,e^{-0{,}1t}$. Wert nach $5$ Zeiteinheiten? (zwei Nachkommastellen)",
+        "loesung": 21.804080208621,
+        "toleranz": 0.01,
+        "weg": "$40-30e^{-0{,}5}\\approx 21{,}80$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Was gilt beim exponentiellen Wachstum $f(t)=f(0)e^{kt}$?",
+        "optionen": [
+         "$f'(t)=k\\cdot f(t)$",
+         "$f'(t)=k$",
+         "$f'(t)=e^{t}$",
+         "$f'(t)=k\\cdot(S-f(t))$"
+        ],
+        "richtig": 0,
+        "weg": "Kettenregel: $f'(t)=f(0)\\cdot k\\cdot e^{kt}=k\\cdot f(t)$. Die letzte Option gehört zum begrenzten Wachstum."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Eine Population wächst nach $f(t)=300\\,e^{0{,}1t}$. Nach wie vielen Jahren sind es $900$? (zwei Nachkommastellen)",
+        "loesung": 10.986122886681095,
+        "toleranz": 0.01,
+        "weg": "$e^{0{,}1t}=3\\Rightarrow t=10\\ln 3\\approx 10{,}99$."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "trigonometrie",
+    "titel": "Sinus und Kosinus",
+    "thema": "kurvendiskussion",
+    "ziel": "Du liest Amplitude, Periode und Verschiebung aus Sinusfunktionen ab, leitest sie ab und bildest Stammfunktionen.",
+    "quelle": "Lehrplan 4.1 (erhöhtes Niveau), Merkteil 13 S. 15",
+    "lektionen": [
+     {
+      "id": "tg-1",
+      "titel": "Sinus und Kosinus im Bogenmaß",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Bogenmaß",
+        "text": "In der Analysis rechnet man Winkel im Bogenmaß: $360^\\circ$ entsprechen $2\\pi$. Taschenrechner auf RAD stellen.",
+        "formel": "x=\\frac{\\alpha}{180^\\circ}\\cdot\\pi"
+       },
+       {
+        "titel": "Die Graphen",
+        "text": "$\\sin$ und $\\cos$ sind für alle $x$ definiert, Wertebereich $[-1;1]$, Periode $2\\pi$. $\\sin$ ist punktsymmetrisch zum Ursprung, $\\cos$ achsensymmetrisch zur $y$-Achse. $\\cos(x)=\\sin\\left(x+\\tfrac\\pi2\\right)$."
+       },
+       {
+        "titel": "Wichtige Werte",
+        "text": "$\\sin 0=0$, $\\sin\\tfrac\\pi2=1$, $\\sin\\pi=0$, $\\sin\\tfrac{3\\pi}{2}=-1$. $\\cos 0=1$, $\\cos\\tfrac\\pi2=0$, $\\cos\\pi=-1$. Nullstellen: $\\sin$ bei $k\\pi$, $\\cos$ bei $\\tfrac\\pi2+k\\pi$ ($k\\in\\mathbb{Z}$)."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Wie viel Grad sind $\\tfrac{\\pi}{3}$?",
+        "loesung": 60,
+        "toleranz": 0.001,
+        "weg": "$\\tfrac{\\pi}{3}\\cdot\\tfrac{180^\\circ}{\\pi}=60^\\circ$."
+       }
+      ]
+     },
+     {
+      "id": "tg-2",
+      "titel": "Parameter in Sinusfunktionen",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Die allgemeine Form",
+        "text": "Jeder Parameter hat eine Aufgabe. Gehe in dieser Reihenfolge vor: Skizze von $\\sin$, Spiegeln, Strecken, Periode, Verschieben, ablesen.",
+        "formel": "f(x)=a\\cdot\\sin\\big(b\\,(x-d)\\big)+c"
+       },
+       {
+        "titel": "a und c",
+        "text": "$|a|$ ist die Amplitude: Der Graph schwingt zwischen $c-|a|$ und $c+|a|$. Ein negatives $a$ spiegelt an der Mittellinie. $c$ verschiebt in $y$-Richtung, die Mittellinie ist $y=c$."
+       },
+       {
+        "titel": "b und d",
+        "text": "$b$ ändert die Periode: $p=\\tfrac{2\\pi}{b}$. Großes $b$ heißt schnelle Schwingung. $d$ verschiebt in $x$-Richtung (bei $x-d$ nach rechts).",
+        "formel": "p=\\frac{2\\pi}{b}"
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Welche Periode hat $f(x)=3\\sin(4x)$? (drei Nachkommastellen)",
+        "loesung": 1.5707963267948966,
+        "toleranz": 0.001,
+        "weg": "$p=\\tfrac{2\\pi}{4}=\\tfrac\\pi2\\approx 1{,}571$."
+       }
+      ]
+     },
+     {
+      "id": "tg-3",
+      "titel": "Sinusfunktionen ablesen",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Amplitude von $f(x)=-2\\sin(3x)+1$?",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$|a|=|-2|=2$. Das Minus spiegelt nur."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Größter Funktionswert von $f(x)=-2\\sin(3x)+1$?",
+        "loesung": 3,
+        "toleranz": 0.001,
+        "weg": "Mittellinie $y=1$, Amplitude $2$: Maximum $1+2=3$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Periode von $f(x)=\\cos\\left(\\tfrac{\\pi}{2}x\\right)$?",
+        "loesung": 4,
+        "toleranz": 0.001,
+        "weg": "$p=\\tfrac{2\\pi}{\\pi/2}=4$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Ein Sinus schwingt zwischen $-1$ und $5$ mit Periode $\\pi$. Welche Funktion passt?",
+        "optionen": [
+         "$3\\sin(2x)+2$",
+         "$5\\sin(2x)-1$",
+         "$3\\sin\\left(\\tfrac12x\\right)+2$",
+         "$6\\sin(\\pi x)+2$"
+        ],
+        "richtig": 0,
+        "weg": "Mittellinie $\\tfrac{-1+5}{2}=2$, Amplitude $3$, $b=\\tfrac{2\\pi}{\\pi}=2$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Berechne $f\\left(\\tfrac{\\pi}{4}\\right)$ für $f(x)=-2\\sin(2x)$.",
+        "loesung": -2,
+        "toleranz": 0.001,
+        "weg": "$-2\\sin\\left(\\tfrac\\pi2\\right)=-2\\cdot 1=-2$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Wie entsteht $g(x)=\\sin\\left(x-\\tfrac{\\pi}{2}\\right)$ aus $\\sin x$?",
+        "optionen": [
+         "um $\\tfrac\\pi2$ nach rechts verschoben",
+         "um $\\tfrac\\pi2$ nach links verschoben",
+         "um $\\tfrac\\pi2$ nach oben verschoben",
+         "Periode halbiert"
+        ],
+        "richtig": 0,
+        "weg": "$x-d$ mit $d=\\tfrac\\pi2$: Verschiebung nach rechts. Übrigens ist $g(x)=-\\cos x$."
+       }
+      ]
+     },
+     {
+      "id": "tg-4",
+      "titel": "Ableiten und Integrieren",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Ableitungen",
+        "text": "Ableiten geht im Kreis: $\\sin\\to\\cos\\to-\\sin\\to-\\cos\\to\\sin$. Bei $\\sin(bx)$ kommt mit der Kettenregel der Faktor $b$ dazu.",
+        "formel": "(\\sin x)'=\\cos x\\qquad(\\cos x)'=-\\sin x"
+       },
+       {
+        "titel": "Beispiel",
+        "text": "$f(x)=-2\\sin(2x)$. Äußere Ableitung $-2\\cos(2x)$, innere Ableitung $2$: $f'(x)=-4\\cos(2x)$."
+       },
+       {
+        "titel": "Stammfunktionen",
+        "text": "Rückwärts im Kreis. Bei innerer linearer Funktion $ax+b$ durch $a$ teilen.",
+        "formel": "\\int\\sin x\\,dx=-\\cos x+C\\qquad\\int\\cos x\\,dx=\\sin x+C"
+       },
+       {
+        "titel": "Lineare Verkettung",
+        "text": "$\\int\\sin(ax+b)\\,dx=-\\tfrac1a\\cos(ax+b)+C$ und $\\int\\cos(ax+b)\\,dx=\\tfrac1a\\sin(ax+b)+C$. Probe durch Ableiten."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "$f(x)=\\cos(3x)$. $f'(x)=\\;?$",
+        "optionen": [
+         "$-3\\sin(3x)$",
+         "$3\\sin(3x)$",
+         "$-\\sin(3x)$",
+         "$\\sin(3x)$"
+        ],
+        "richtig": 0,
+        "weg": "$(\\cos)'=-\\sin$, innere Ableitung $3$."
+       }
+      ]
+     },
+     {
+      "id": "tg-5",
+      "titel": "Sinus und Kosinus ableiten und integrieren",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$f(x)=\\sin(2x)$. Berechne $f'(0)$.",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$f'(x)=2\\cos(2x)$, $f'(0)=2$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Berechne $\\displaystyle\\int_0^{\\pi}\\sin x\\,dx$.",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$[-\\cos x]_0^\\pi=-\\cos\\pi+\\cos 0=1+1=2$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Stammfunktion von $f(x)=\\cos(2x)$?",
+        "optionen": [
+         "$\\tfrac12\\sin(2x)$",
+         "$2\\sin(2x)$",
+         "$-\\tfrac12\\sin(2x)$",
+         "$\\sin(2x)$"
+        ],
+        "richtig": 0,
+        "weg": "Durch die innere Ableitung $2$ teilen: $\\tfrac12\\sin(2x)$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$f(x)=\\sin x$. Wo liegt das erste Maximum für $x>0$? (drei Nachkommastellen)",
+        "loesung": 1.5707963267948966,
+        "toleranz": 0.001,
+        "weg": "$f'(x)=\\cos x=0$ bei $x=\\tfrac\\pi2$, $f''(\\tfrac\\pi2)=-1<0$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Berechne $\\displaystyle\\int_0^{\\pi/2}\\cos x\\,dx$.",
+        "loesung": 1,
+        "toleranz": 0.001,
+        "weg": "$[\\sin x]_0^{\\pi/2}=1-0=1$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$f(x)=x\\cdot\\sin x$. $f'(x)=\\;?$",
+        "optionen": [
+         "$\\sin x+x\\cos x$",
+         "$\\cos x$",
+         "$\\sin x-x\\cos x$",
+         "$x\\cos x$"
+        ],
+        "richtig": 0,
+        "weg": "Produktregel: $1\\cdot\\sin x+x\\cdot\\cos x$."
+       }
+      ]
+     },
+     {
+      "id": "tg-test",
+      "titel": "Einheitstest",
+      "typ": "test",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Periode von $f(x)=5\\sin(\\pi x)$?",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$p=\\tfrac{2\\pi}{\\pi}=2$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Kleinster Funktionswert von $f(x)=3\\cos(x)-1$?",
+        "loesung": -4,
+        "toleranz": 0.001,
+        "weg": "$-1-3=-4$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$f(x)=-2\\sin(2x)$. $f'(x)=\\;?$",
+        "optionen": [
+         "$-4\\cos(2x)$",
+         "$4\\cos(2x)$",
+         "$-2\\cos(2x)$",
+         "$4\\sin(2x)$"
+        ],
+        "richtig": 0,
+        "weg": "$-2\\cdot\\cos(2x)\\cdot 2$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Berechne $\\displaystyle\\int_0^{\\pi/4}\\cos(2x)\\,dx$.",
+        "loesung": 0.5,
+        "toleranz": 0.001,
+        "weg": "$\\left[\\tfrac12\\sin(2x)\\right]_0^{\\pi/4}=\\tfrac12\\sin\\tfrac\\pi2=\\tfrac12$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Wie viel ist $135^\\circ$ im Bogenmaß? (drei Nachkommastellen)",
+        "loesung": 2.356194490192345,
+        "toleranz": 0.001,
+        "weg": "$\\tfrac{135}{180}\\pi=\\tfrac{3\\pi}{4}\\approx 2{,}356$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Welche Symmetrie hat $f(x)=\\cos x$?",
+        "optionen": [
+         "achsensymmetrisch zur $y$-Achse",
+         "punktsymmetrisch zum Ursprung",
+         "keine",
+         "beides"
+        ],
+        "richtig": 0,
+        "weg": "$\\cos(-x)=\\cos x$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Wie groß ist die Fläche zwischen dem Graphen von $f(x)=2\\sin x$ und der $x$-Achse auf $[0;\\pi]$?",
+        "loesung": 4,
+        "toleranz": 0.001,
+        "weg": "$2\\cdot\\int_0^\\pi\\sin x\\,dx=2\\cdot 2=4$."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -2736,6 +3759,293 @@ window.LERNPFAD = [
         ],
         "richtig": 0,
         "weg": "Negative Änderungsrate heißt Abnahme. Der Bestand selbst kann trotzdem positiv sein."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "e-integral",
+    "titel": "e-Funktion und 1/x integrieren",
+    "thema": "efunktion",
+    "ziel": "Du bildest Stammfunktionen von e-Funktionen und von 1/x und rekonstruierst Bestände aus Änderungsraten mit e.",
+    "quelle": "Merkteil 13 S. 22–23 und 27–35",
+    "lektionen": [
+     {
+      "id": "ei-1",
+      "titel": "Stammfunktionen mit e",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Dieselben Regeln",
+        "text": "Für die e-Funktion gelten dieselben Integrationsregeln wie bei ganzrationalen Funktionen: Faktor bleibt stehen, Summen summandenweise. Neu sind drei Grundformeln ($C\\in\\mathbb{R}$)."
+       },
+       {
+        "titel": "Die drei Formeln",
+        "text": "Bei $e^{ax+b}$ teilt man durch die innere Ableitung $a$. Das ist die lineare Kettenregel rückwärts.",
+        "formel": "\\int e^{x}\\,dx=e^{x}+C\\qquad\\int e^{-x}\\,dx=-e^{-x}+C\\qquad\\int e^{ax+b}\\,dx=\\frac1a\\,e^{ax+b}+C"
+       },
+       {
+        "titel": "Probe",
+        "text": "Stammfunktionen immer durch Ableiten prüfen: $\\left(\\tfrac13e^{3x-1}\\right)'=\\tfrac13\\cdot 3\\cdot e^{3x-1}=e^{3x-1}$. Passt."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "Stammfunktion von $f(x)=e^{4x}$?",
+        "optionen": [
+         "$\\tfrac14e^{4x}$",
+         "$4e^{4x}$",
+         "$e^{4x}$",
+         "$\\tfrac{1}{4x}e^{4x}$"
+        ],
+        "richtig": 0,
+        "weg": "Durch die innere Ableitung $4$ teilen."
+       }
+      ]
+     },
+     {
+      "id": "ei-2",
+      "titel": "Integration von 1 durch x",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Die Lücke in der Potenzregel",
+        "text": "$\\int x^n\\,dx=\\tfrac{x^{n+1}}{n+1}$ klappt für $n=-1$ nicht, man würde durch $0$ teilen. Die Stammfunktion von $\\tfrac1x$ ist der Logarithmus.",
+        "formel": "\\int\\frac{1}{x}\\,dx=\\ln|x|+C\\qquad(x\\neq 0)"
+       },
+       {
+        "titel": "Warum Betragsstriche?",
+        "text": "Für $x>0$ kann man sie weglassen. Für $x<0$ braucht man sie, weil $\\ln$ nur für positive Zahlen definiert ist. Probe mit Kettenregel: $\\big(\\ln(-x)\\big)'=\\tfrac{1}{-x}\\cdot(-1)=\\tfrac1x$."
+       },
+       {
+        "titel": "Brüche zerlegen",
+        "text": "Stammfunktionen von Brüchen findet man oft, indem man $\\tfrac1x$ ausklammert oder aufteilt: $\\tfrac{x^2+3}{x}=x+\\tfrac3x$, also $\\int\\tfrac{x^2+3}{x}\\,dx=\\tfrac12x^2+3\\ln|x|+C$."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Berechne $\\displaystyle\\int_1^{e}\\frac1x\\,dx$.",
+        "loesung": 1,
+        "toleranz": 0.001,
+        "weg": "$[\\ln x]_1^e=\\ln e-\\ln 1=1-0=1$."
+       }
+      ]
+     },
+     {
+      "id": "ei-3",
+      "titel": "Integrale mit e und ln üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Berechne $\\displaystyle\\int_0^{1}e^{x}\\,dx$. (drei Nachkommastellen)",
+        "loesung": 1.718281828459045,
+        "toleranz": 0.001,
+        "weg": "$[e^x]_0^1=e-1\\approx 1{,}718$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Berechne $\\displaystyle\\int_0^{2}e^{-x}\\,dx$. (drei Nachkommastellen)",
+        "loesung": 0.8646647167633873,
+        "toleranz": 0.001,
+        "weg": "$[-e^{-x}]_0^2=-e^{-2}+1\\approx 0{,}865$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Stammfunktion von $f(x)=6e^{2x}$?",
+        "optionen": [
+         "$3e^{2x}$",
+         "$12e^{2x}$",
+         "$6e^{2x}$",
+         "$\\tfrac{6}{2x}e^{2x}$"
+        ],
+        "richtig": 0,
+        "weg": "$6\\cdot\\tfrac12e^{2x}=3e^{2x}$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Berechne $\\displaystyle\\int_1^{4}\\frac2x\\,dx$. (drei Nachkommastellen)",
+        "loesung": 2.772588722239781,
+        "toleranz": 0.001,
+        "weg": "$[2\\ln x]_1^4=2\\ln 4\\approx 2{,}773$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Stammfunktion von $f(x)=\\dfrac{1}{x}+e^{x}$ für $x>0$?",
+        "optionen": [
+         "$\\ln x+e^{x}$",
+         "$-\\tfrac{1}{x^2}+e^{x}$",
+         "$\\ln x+xe^{x}$",
+         "$\\tfrac1{x^2}+e^x$"
+        ],
+        "richtig": 0,
+        "weg": "Summandenweise: $\\ln x$ und $e^x$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Fläche zwischen $f(x)=e^{\\frac12x}$ und der $x$-Achse auf $[0;2]$? (drei Nachkommastellen)",
+        "loesung": 3.43656365691809,
+        "toleranz": 0.001,
+        "weg": "$F(x)=2e^{\\frac12x}$. $F(2)-F(0)=2e-2\\approx 3{,}437$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Berechne $\\displaystyle\\int_0^{1}e^{2x-1}\\,dx$. (drei Nachkommastellen)",
+        "loesung": 1.1752011936438014,
+        "toleranz": 0.001,
+        "weg": "$\\left[\\tfrac12e^{2x-1}\\right]_0^1=\\tfrac12(e-e^{-1})\\approx 1{,}175$."
+       }
+      ]
+     },
+     {
+      "id": "ei-4",
+      "titel": "Bestände mit e rekonstruieren",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Rate und Bestand",
+        "text": "Ist $r(t)$ eine Änderungsrate (zum Beispiel Zufluss in $\\tfrac{\\text{m}^3}{\\text{h}}$), dann ist der Bestand Anfangswert plus Integral der Rate.",
+        "formel": "B(t)=B(0)+\\int_0^{t}r(s)\\,ds"
+       },
+       {
+        "titel": "Vier typische Fragen",
+        "text": "Freizeitbad mit $300\\,\\text{m}^3$ um 8 Uhr. Bestand nimmt zu, wo $r(t)>0$. Nimmt ab, wo $r(t)<0$. Maximum des Bestands, wo $r$ von $+$ nach $-$ wechselt. Minimum, wo $r$ von $-$ nach $+$ wechselt, oder an den Rändern."
+       },
+       {
+        "titel": "Rate mit e",
+        "text": "Eine Pflanze wächst mit der Rate $r(t)=2e^{-0{,}5t}$ (cm pro Woche). Zuwachs in den ersten $4$ Wochen: $\\int_0^4 2e^{-0{,}5t}\\,dt=\\left[-4e^{-0{,}5t}\\right]_0^4=4-4e^{-2}\\approx 3{,}46$ cm."
+       },
+       {
+        "titel": "Wann wird ein Wert erreicht?",
+        "text": "Gesucht ist $t$ mit $B(0)+\\int_0^t r(s)\\,ds=\\text{Zielwert}$. Das Integral als Term in $t$ aufschreiben und die Gleichung lösen, oft mit $\\ln$ oder dem Taschenrechner."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Pflanze: $r(t)=2e^{-0{,}5t}$ cm pro Woche, Starthöhe $10$ cm. Höhe nach $4$ Wochen? (zwei Nachkommastellen)",
+        "loesung": 13.458658867053549,
+        "toleranz": 0.01,
+        "weg": "$10+4-4e^{-2}\\approx 13{,}46$ cm."
+       }
+      ]
+     },
+     {
+      "id": "ei-5",
+      "titel": "Bestände üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Zufluss $r(t)=50e^{-0{,}1t}$ Liter pro Minute. Wie viel fließt in den ersten $10$ Minuten zu? (ganze Liter)",
+        "loesung": 316.06027941427885,
+        "toleranz": 1,
+        "weg": "$\\left[-500e^{-0{,}1t}\\right]_0^{10}=500-500e^{-1}\\approx 316$ Liter."
+       },
+       {
+        "typ": "mc",
+        "frage": "Die Zuflussrate ist zwischen $t=2$ und $t=5$ negativ. Was passiert dort mit dem Bestand?",
+        "optionen": [
+         "er nimmt ab",
+         "er nimmt zu",
+         "er bleibt gleich",
+         "er ist negativ"
+        ],
+        "richtig": 0,
+        "weg": "Negative Rate heißt Abfluss: Der Bestand sinkt, kann aber trotzdem positiv sein."
+       },
+       {
+        "typ": "mc",
+        "frage": "Die Rate wechselt bei $t=3$ von positiv zu negativ. Was gilt bei $t=3$?",
+        "optionen": [
+         "Der Bestand ist maximal",
+         "Der Bestand ist minimal",
+         "Der Bestand ist null",
+         "Die Rate ist maximal"
+        ],
+        "richtig": 0,
+        "weg": "Bis $t=3$ kommt etwas dazu, danach fließt etwas ab. Also ist der Bestand bei $t=3$ am größten (lokal)."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Pflanze: $r(t)=2e^{-0{,}5t}$, Starthöhe $10$ cm. Welche Höhe nähert sie sich langfristig an?",
+        "loesung": 14,
+        "toleranz": 0.01,
+        "weg": "$\\int_0^t 2e^{-0{,}5s}\\,ds=4-4e^{-0{,}5t}\\to 4$. Also $10+4=14$ cm."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Pflanze: $r(t)=2e^{-0{,}5t}$, Starthöhe $10$ cm. Wann ist sie $13$ cm hoch? (zwei Nachkommastellen)",
+        "loesung": 2.772588722239781,
+        "toleranz": 0.01,
+        "weg": "$10+4-4e^{-0{,}5t}=13\\Rightarrow e^{-0{,}5t}=\\tfrac14\\Rightarrow t=2\\ln 4\\approx 2{,}77$ Wochen."
+       }
+      ]
+     },
+     {
+      "id": "ei-test",
+      "titel": "Einheitstest",
+      "typ": "test",
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "$\\displaystyle\\int e^{-3x}\\,dx=\\;?$",
+        "optionen": [
+         "$-\\tfrac13e^{-3x}+C$",
+         "$-3e^{-3x}+C$",
+         "$\\tfrac13e^{-3x}+C$",
+         "$e^{-3x}+C$"
+        ],
+        "richtig": 0,
+        "weg": "Durch $-3$ teilen."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Berechne $\\displaystyle\\int_1^{e^2}\\frac1x\\,dx$.",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$\\ln(e^2)-\\ln 1=2$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Warum steht in $\\ln|x|$ ein Betrag?",
+        "optionen": [
+         "damit die Stammfunktion auch für $x<0$ definiert ist",
+         "weil Flächen positiv sind",
+         "weil $\\tfrac1x$ immer positiv ist",
+         "aus Gewohnheit"
+        ],
+        "richtig": 0,
+        "weg": "$\\ln$ ist nur für positive Zahlen definiert, $\\tfrac1x$ aber auch für $x<0$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Berechne $\\displaystyle\\int_0^{\\ln 3}e^{x}\\,dx$.",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$e^{\\ln 3}-e^0=3-1=2$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Stammfunktion von $f(x)=\\dfrac{x+1}{x}$ für $x>0$?",
+        "optionen": [
+         "$x+\\ln x$",
+         "$\\tfrac12x^2+\\ln x$",
+         "$1+\\ln x$",
+         "$\\ln(x+1)$"
+        ],
+        "richtig": 0,
+        "weg": "$\\tfrac{x+1}{x}=1+\\tfrac1x$, Stammfunktion $x+\\ln x$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Wasser fließt mit $r(t)=20e^{-0{,}2t}$ $\\tfrac{\\text{m}^3}{\\text{h}}$ zu, anfangs $100\\,\\text{m}^3$. Bestand nach $5$ Stunden? (eine Nachkommastelle)",
+        "loesung": 163.21205588285576,
+        "toleranz": 0.1,
+        "weg": "$\\int_0^5 20e^{-0{,}2t}\\,dt=\\left[-100e^{-0{,}2t}\\right]_0^5=100-100e^{-1}\\approx 63{,}2$. Bestand $\\approx 163{,}2\\,\\text{m}^3$."
        }
       ]
      }
@@ -4089,6 +5399,921 @@ window.LERNPFAD = [
       ]
      }
     ]
+   },
+   {
+    "id": "ebenen",
+    "titel": "Ebenengleichungen",
+    "thema": "geometrie",
+    "ziel": "Du beschreibst Ebenen in Parameter-, Normalen- und Koordinatenform, rechnest um und bestimmst Spurpunkte.",
+    "quelle": "Lehrplan 4.2 (erhöhtes Niveau), noch nicht im Merkteil",
+    "lektionen": [
+     {
+      "id": "eb-1",
+      "titel": "Parameterform",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Aufbau",
+        "text": "Eine Ebene braucht einen Stützvektor $\\vec a$ (Ortsvektor eines Punktes) und zwei Spannvektoren $\\vec u$, $\\vec v$, die nicht kollinear sind. Jeder Punkt der Ebene entsteht für passende Zahlen $r$ und $s$.",
+        "formel": "E:\\ \\vec x=\\vec a+r\\cdot\\vec u+s\\cdot\\vec v"
+       },
+       {
+        "titel": "Aus drei Punkten",
+        "text": "Drei Punkte $A$, $B$, $C$, die nicht auf einer Geraden liegen, legen genau eine Ebene fest. Stützvektor $\\overrightarrow{OA}$, Spannvektoren $\\overrightarrow{AB}$ und $\\overrightarrow{AC}$."
+       },
+       {
+        "titel": "Beispiel",
+        "text": "$A(1\\mid0\\mid2)$, $B(3\\mid1\\mid2)$, $C(1\\mid2\\mid5)$:",
+        "formel": "E:\\ \\vec x=\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}+r\\cdot\\begin{pmatrix}2\\\\1\\\\0\\end{pmatrix}+s\\cdot\\begin{pmatrix}0\\\\2\\\\3\\end{pmatrix}"
+       },
+       {
+        "titel": "Punktprobe",
+        "text": "Liegt $P$ in $E$? Setze $\\overrightarrow{OP}$ für $\\vec x$ ein. Das gibt drei Gleichungen mit zwei Unbekannten $r$, $s$. Aus zwei Zeilen $r$ und $s$ bestimmen, in der dritten prüfen. Passt sie, liegt $P$ in $E$."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "Liegt $P(3\\mid3\\mid5)$ in der Ebene aus dem Beispiel?",
+        "optionen": [
+         "Ja, mit $r=1$ und $s=1$",
+         "Nein",
+         "Ja, mit $r=2$ und $s=0$",
+         "Das kann man nicht prüfen"
+        ],
+        "richtig": 0,
+        "weg": "$(1\\mid0\\mid2)+1\\cdot(2\\mid1\\mid0)+1\\cdot(0\\mid2\\mid3)=(3\\mid3\\mid5)$."
+       }
+      ]
+     },
+     {
+      "id": "eb-2",
+      "titel": "Normalen- und Koordinatenform",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Normalenvektor",
+        "text": "Ein Normalenvektor $\\vec n$ steht senkrecht auf der Ebene, also auf beiden Spannvektoren: $\\vec n\\cdot\\vec u=0$ und $\\vec n\\cdot\\vec v=0$. Am schnellsten mit dem Kreuzprodukt $\\vec n=\\vec u\\times\\vec v$."
+       },
+       {
+        "titel": "Normalenform",
+        "text": "Ein Punkt $X$ liegt genau dann in $E$, wenn $\\overrightarrow{AX}$ senkrecht auf $\\vec n$ steht.",
+        "formel": "E:\\ \\vec n\\cdot\\left(\\vec x-\\vec a\\right)=0"
+       },
+       {
+        "titel": "Koordinatenform",
+        "text": "Normalenform ausmultiplizieren. Die Koeffizienten vor $x_1$, $x_2$, $x_3$ sind genau die Koordinaten von $\\vec n$, und $d=\\vec n\\cdot\\vec a$.",
+        "formel": "E:\\ n_1x_1+n_2x_2+n_3x_3=d"
+       },
+       {
+        "titel": "Beispiel",
+        "text": "$\\vec u=(2\\mid1\\mid0)$, $\\vec v=(0\\mid2\\mid3)$: $\\vec n=\\vec u\\times\\vec v=(3\\mid-6\\mid4)$. Mit $A(1\\mid0\\mid2)$: $d=3\\cdot1-6\\cdot0+4\\cdot2=11$. Also $E:\\ 3x_1-6x_2+4x_3=11$. Punktprobe hier: einfach einsetzen."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$E:\\ 3x_1-6x_2+4x_3=11$. Für welches $a$ liegt $P(1\\mid a\\mid 2)$ in $E$?",
+        "loesung": 0,
+        "toleranz": 0.001,
+        "weg": "$3-6a+8=11\\Rightarrow a=0$."
+       }
+      ]
+     },
+     {
+      "id": "eb-3",
+      "titel": "Ebenengleichungen aufstellen",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "Welcher Vektor ist ein Normalenvektor von $E:\\ 2x_1-x_2+3x_3=4$?",
+        "optionen": [
+         "$\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}$",
+         "$\\begin{pmatrix}2\\\\1\\\\3\\end{pmatrix}$",
+         "$\\begin{pmatrix}4\\\\2\\\\3\\end{pmatrix}$",
+         "$\\begin{pmatrix}-1\\\\3\\\\4\\end{pmatrix}$"
+        ],
+        "richtig": 0,
+        "weg": "Die Koeffizienten vor $x_1$, $x_2$, $x_3$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Liegt $P(1\\mid1\\mid1)$ in $E:\\ 2x_1-x_2+3x_3=4$?",
+        "optionen": [
+         "Ja",
+         "Nein"
+        ],
+        "richtig": 0,
+        "weg": "$2-1+3=4$. Passt."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Ebene durch $A(1\\mid2\\mid3)$ mit $\\vec n=\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix}$ in Koordinatenform $2x_1+x_3=d$. Wie groß ist $d$?",
+        "loesung": 5,
+        "toleranz": 0.001,
+        "weg": "$d=\\vec n\\cdot\\vec a=2\\cdot1+0\\cdot2+1\\cdot3=5$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Spannvektoren $\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$ und $\\begin{pmatrix}0\\\\1\\\\0\\end{pmatrix}$. Welcher Normalenvektor passt?",
+        "optionen": [
+         "$\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$",
+         "$\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$",
+         "$\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$",
+         "$\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}$"
+        ],
+        "richtig": 0,
+        "weg": "$\\vec u\\times\\vec v=(0\\mid0\\mid1)$. Die Ebene ist parallel zur $x_1x_2$-Ebene."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$A(0\\mid0\\mid1)$, $B(1\\mid0\\mid1)$, $C(0\\mid1\\mid1)$ liegen in einer Ebene. Welchen Wert hat $x_3$ für jeden Punkt dieser Ebene?",
+        "loesung": 1,
+        "toleranz": 0.001,
+        "weg": "Alle drei Punkte haben $x_3=1$, die Spannvektoren haben $x_3$-Koordinate $0$. Also $E:\\ x_3=1$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Was bedeutet $\\vec n\\cdot(\\vec x-\\vec a)=0$?",
+        "optionen": [
+         "$\\overrightarrow{AX}$ steht senkrecht auf $\\vec n$",
+         "$\\vec x$ ist parallel zu $\\vec n$",
+         "$\\vec x$ und $\\vec a$ sind gleich lang",
+         "$\\vec n$ ist der Nullvektor"
+        ],
+        "richtig": 0,
+        "weg": "Skalarprodukt null heißt senkrecht. Genau die Punkte der Ebene erfüllen das."
+       }
+      ]
+     },
+     {
+      "id": "eb-4",
+      "titel": "Spurpunkte und besondere Lagen",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Spurpunkte",
+        "text": "Die Schnittpunkte mit den Koordinatenachsen. Zwei Koordinaten null setzen. $E:\\ 2x_1+3x_2+6x_3=6$: $S_1(3\\mid0\\mid0)$, $S_2(0\\mid2\\mid0)$, $S_3(0\\mid0\\mid1)$. Mit den Spurpunkten kann man die Ebene als Dreieck skizzieren."
+       },
+       {
+        "titel": "Achsenabschnittsform",
+        "text": "Teilt man durch $d$, stehen die Achsenabschnitte direkt im Nenner. Für das Beispiel: $\\tfrac{x_1}{3}+\\tfrac{x_2}{2}+\\tfrac{x_3}{1}=1$."
+       },
+       {
+        "titel": "Fehlende Variable",
+        "text": "Fehlt eine Variable, ist die Ebene parallel zu dieser Achse: $x_1+x_2=2$ ist parallel zur $x_3$-Achse. Fehlen zwei, ist sie parallel zu einer Koordinatenebene: $x_3=4$ ist parallel zur $x_1x_2$-Ebene. Ist $d=0$, geht die Ebene durch den Ursprung."
+       },
+       {
+        "titel": "Koordinatenform zu Parameterform",
+        "text": "Drei Punkte der Ebene suchen, etwa die Spurpunkte, und daraus die Parameterform bauen: $\\vec x=\\overrightarrow{OS_1}+r\\cdot\\overrightarrow{S_1S_2}+s\\cdot\\overrightarrow{S_1S_3}$."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$E:\\ 4x_1-2x_2+x_3=8$. An welcher Stelle schneidet $E$ die $x_1$-Achse?",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$x_2=x_3=0$: $4x_1=8\\Rightarrow x_1=2$."
+       }
+      ]
+     },
+     {
+      "id": "eb-5",
+      "titel": "Spurpunkte und Umrechnen üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$E:\\ 4x_1-2x_2+x_3=8$. An welcher Stelle schneidet $E$ die $x_3$-Achse?",
+        "loesung": 8,
+        "toleranz": 0.001,
+        "weg": "$x_1=x_2=0$: $x_3=8$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$E:\\ 4x_1-2x_2+x_3=8$. An welcher Stelle schneidet $E$ die $x_2$-Achse?",
+        "loesung": -4,
+        "toleranz": 0.001,
+        "weg": "$-2x_2=8\\Rightarrow x_2=-4$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Wie liegt $E:\\ 3x_2=6$?",
+        "optionen": [
+         "parallel zur $x_1x_3$-Ebene",
+         "parallel zur $x_1x_2$-Ebene",
+         "durch den Ursprung",
+         "parallel zur $x_2$-Achse"
+        ],
+        "richtig": 0,
+        "weg": "$E:\\ x_2=2$. Nur $x_2$ ist festgelegt, $x_1$ und $x_3$ sind frei."
+       },
+       {
+        "typ": "mc",
+        "frage": "Zu welcher Achse ist $E:\\ x_1+x_3=4$ parallel?",
+        "optionen": [
+         "$x_2$-Achse",
+         "$x_1$-Achse",
+         "$x_3$-Achse",
+         "zu keiner"
+        ],
+        "richtig": 0,
+        "weg": "$x_2$ fehlt, also parallel zur $x_2$-Achse."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$E:\\ \\vec x=\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}+r\\cdot\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}+s\\cdot\\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix}$. In Koordinatenform $x_1+x_2-x_3=d$. Wie groß ist $d$?",
+        "loesung": 1,
+        "toleranz": 0.001,
+        "weg": "$\\vec n=(1\\mid0\\mid1)\\times(0\\mid1\\mid1)=(-1\\mid-1\\mid1)$, also auch $(1\\mid1\\mid-1)$. $d=1+1-1=1$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Welche Ebene geht durch den Ursprung?",
+        "optionen": [
+         "$x_1-3x_2+x_3=0$",
+         "$x_1+x_2=1$",
+         "$x_3=2$",
+         "$2x_1+x_2+x_3=4$"
+        ],
+        "richtig": 0,
+        "weg": "$(0\\mid0\\mid0)$ einsetzen: nur bei $d=0$ passt es."
+       }
+      ]
+     },
+     {
+      "id": "eb-test",
+      "titel": "Einheitstest",
+      "typ": "test",
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "Normalenvektor von $E:\\ x_1-4x_2+2x_3=7$?",
+        "optionen": [
+         "$\\begin{pmatrix}1\\\\-4\\\\2\\end{pmatrix}$",
+         "$\\begin{pmatrix}1\\\\4\\\\2\\end{pmatrix}$",
+         "$\\begin{pmatrix}7\\\\-4\\\\2\\end{pmatrix}$",
+         "$\\begin{pmatrix}-4\\\\2\\\\7\\end{pmatrix}$"
+        ],
+        "richtig": 0,
+        "weg": "Koeffizienten ablesen."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Ebene durch $A(2\\mid1\\mid0)$ mit $\\vec n=\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}$: $x_1+x_2+x_3=d$. $d=\\;?$",
+        "loesung": 3,
+        "toleranz": 0.001,
+        "weg": "$2+1+0=3$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$E:\\ 3x_1+4x_2+6x_3=12$. Spurpunkt auf der $x_2$-Achse: $x_2=\\;?$",
+        "loesung": 3,
+        "toleranz": 0.001,
+        "weg": "$4x_2=12\\Rightarrow x_2=3$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$\\vec u=\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$, $\\vec v=\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$. $\\vec u\\times\\vec v=\\;?$",
+        "optionen": [
+         "$\\begin{pmatrix}1\\\\-1\\\\0\\end{pmatrix}$",
+         "$\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$",
+         "$\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}$",
+         "$\\begin{pmatrix}-1\\\\-1\\\\0\\end{pmatrix}$"
+        ],
+        "richtig": 0,
+        "weg": "$(1\\cdot1-0\\cdot0\\mid 0\\cdot0-1\\cdot1\\mid 1\\cdot0-1\\cdot0)=(1\\mid-1\\mid0)$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Liegt $P(2\\mid2\\mid2)$ in $E:\\ 3x_1-6x_2+4x_3=11$?",
+        "optionen": [
+         "Nein",
+         "Ja"
+        ],
+        "richtig": 0,
+        "weg": "$6-12+8=2\\neq 11$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Wie viele Punkte legen eine Ebene eindeutig fest?",
+        "optionen": [
+         "drei, die nicht auf einer Geraden liegen",
+         "zwei",
+         "drei beliebige",
+         "vier"
+        ],
+        "richtig": 0,
+        "weg": "Liegen sie auf einer Geraden, gibt es unendlich viele Ebenen durch sie."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$E:\\ \\tfrac{x_1}{2}+\\tfrac{x_2}{4}+\\tfrac{x_3}{5}=1$. Spurpunkt auf der $x_3$-Achse: $x_3=\\;?$",
+        "loesung": 5,
+        "toleranz": 0.001,
+        "weg": "Achsenabschnittsform: Der Nenner ist der Achsenabschnitt."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ebenen-lage",
+    "titel": "Lage und Winkel mit Ebenen",
+    "thema": "geometrie",
+    "ziel": "Du untersuchst Gerade und Ebene sowie zwei Ebenen auf ihre Lage, bestimmst Schnittpunkte, Schnittgeraden und Schnittwinkel.",
+    "quelle": "Lehrplan 4.2 (erhöhtes Niveau), noch nicht im Merkteil",
+    "lektionen": [
+     {
+      "id": "el-1",
+      "titel": "Gerade und Ebene",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Einsetzen",
+        "text": "Gerade in Parameterform, Ebene in Koordinatenform. Die Koordinaten der Geraden in die Ebenengleichung einsetzen. Es bleibt eine Gleichung für $t$."
+       },
+       {
+        "titel": "Drei Fälle",
+        "text": "Genau eine Lösung für $t$: Die Gerade schneidet $E$, $t$ in $g$ einsetzen gibt den Schnittpunkt. Falsche Aussage wie $1=9$: $g$ ist parallel zu $E$. Wahre Aussage wie $9=9$: $g$ liegt in $E$."
+       },
+       {
+        "titel": "Beispiel",
+        "text": "$E:\\ x_1+2x_2+2x_3=9$, $g:\\ \\vec x=(1\\mid0\\mid0)+t\\,(0\\mid1\\mid1)$. Einsetzen: $1+2t+2t=9\\Rightarrow t=2$. Schnittpunkt $S(1\\mid2\\mid2)$."
+       },
+       {
+        "titel": "Schnelltest",
+        "text": "Ist $\\vec n\\cdot\\vec u=0$, steht der Richtungsvektor senkrecht auf $\\vec n$. Dann ist $g$ parallel zu $E$ oder liegt in $E$. Punktprobe mit dem Stützpunkt entscheidet."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$g:\\ \\vec x=t\\cdot\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}$, $E:\\ x_1+x_2+x_3=6$. $x_1$-Koordinate des Schnittpunkts?",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$3t=6\\Rightarrow t=2$, $S(2\\mid2\\mid2)$."
+       }
+      ]
+     },
+     {
+      "id": "el-2",
+      "titel": "Zwei Ebenen",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Parallel oder identisch",
+        "text": "Sind die Normalenvektoren kollinear, sind die Ebenen parallel oder identisch. $x_1+2x_2-x_3=3$ und $2x_1+4x_2-2x_3=6$ sind identisch (zweite durch $2$ teilen). Mit $=5$ statt $=6$ wären sie echt parallel."
+       },
+       {
+        "titel": "Schnittgerade",
+        "text": "Sonst schneiden sich die Ebenen in einer Geraden. Eine Variable als Parameter $t$ setzen und die anderen durch $t$ ausdrücken. Der Richtungsvektor ist auch $\\vec n_1\\times\\vec n_2$."
+       },
+       {
+        "titel": "Beispiel",
+        "text": "$E_1:\\ x_1+x_2+x_3=3$, $E_2:\\ x_1-x_2=1$. Setze $x_2=t$: $x_1=1+t$, $x_3=3-(1+t)-t=2-2t$.",
+        "formel": "g:\\ \\vec x=\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}+t\\cdot\\begin{pmatrix}1\\\\1\\\\-2\\end{pmatrix}"
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "$E_1:\\ x_3=2$ und $E_2:\\ x_1=1$ schneiden sich. Welcher Richtungsvektor hat die Schnittgerade?",
+        "optionen": [
+         "$\\begin{pmatrix}0\\\\1\\\\0\\end{pmatrix}$",
+         "$\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$",
+         "$\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$",
+         "$\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$"
+        ],
+        "richtig": 0,
+        "weg": "$x_1=1$ und $x_3=2$ sind fest, nur $x_2$ ist frei: $g:\\ \\vec x=(1\\mid0\\mid2)+t\\,(0\\mid1\\mid0)$."
+       }
+      ]
+     },
+     {
+      "id": "el-3",
+      "titel": "Lagebeziehungen üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$g:\\ \\vec x=\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix}+t\\cdot\\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix}$, $E:\\ 2x_1+x_2-x_3=1$. $x_3$-Koordinate des Schnittpunkts?",
+        "loesung": 5,
+        "toleranz": 0.001,
+        "weg": "$2(2+t)+(-t)-(1+2t)=3-t=1\\Rightarrow t=2$. $S(4\\mid-2\\mid5)$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$\\vec n\\cdot\\vec u=0$ und der Stützpunkt von $g$ liegt nicht in $E$. Dann …",
+        "optionen": [
+         "ist $g$ parallel zu $E$",
+         "liegt $g$ in $E$",
+         "schneidet $g$ die Ebene",
+         "steht $g$ senkrecht auf $E$"
+        ],
+        "richtig": 0,
+        "weg": "Richtung parallel zur Ebene, aber kein gemeinsamer Punkt."
+       },
+       {
+        "typ": "mc",
+        "frage": "$g:\\ \\vec x=\\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix}+t\\cdot\\begin{pmatrix}1\\\\0\\\\-1\\end{pmatrix}$ und $E:\\ x_1+x_3=1$. Wie liegen sie?",
+        "optionen": [
+         "$g$ liegt in $E$",
+         "$g$ ist parallel zu $E$",
+         "$g$ schneidet $E$",
+         "$g$ steht senkrecht auf $E$"
+        ],
+        "richtig": 0,
+        "weg": "Einsetzen: $(1+t)+(-t)=1$, also $1=1$. Wahr für alle $t$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$E_1:\\ x_1+2x_2-x_3=3$, $E_2:\\ -2x_1-4x_2+2x_3=1$. Wie liegen sie?",
+        "optionen": [
+         "parallel",
+         "identisch",
+         "sie schneiden sich",
+         "orthogonal"
+        ],
+        "richtig": 0,
+        "weg": "$\\vec n_2=-2\\vec n_1$. $E_2$ geteilt durch $-2$: $x_1+2x_2-x_3=-\\tfrac12\\neq 3$. Also echt parallel."
+       },
+       {
+        "typ": "mc",
+        "frage": "Richtungsvektor der Schnittgeraden von $E_1:\\ x_1+x_2+x_3=3$ und $E_2:\\ x_1-x_2=1$?",
+        "optionen": [
+         "$\\begin{pmatrix}1\\\\1\\\\-2\\end{pmatrix}$",
+         "$\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}$",
+         "$\\begin{pmatrix}1\\\\-1\\\\0\\end{pmatrix}$",
+         "$\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$"
+        ],
+        "richtig": 0,
+        "weg": "$\\vec n_1\\times\\vec n_2=(1\\mid1\\mid1)\\times(1\\mid-1\\mid0)=(1\\mid1\\mid-2)$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$g:\\ \\vec x=\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}+t\\cdot\\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix}$, $E:\\ x_1+2x_2+2x_3=9$. Für welches $t$ schneiden sie sich?",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$1+4t=9\\Rightarrow t=2$."
+       }
+      ]
+     },
+     {
+      "id": "el-4",
+      "titel": "Schnittwinkel",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Gerade und Ebene",
+        "text": "Der Normalenvektor steht senkrecht auf der Ebene. Der Winkel zwischen $\\vec u$ und $\\vec n$ ist $90^\\circ-\\alpha$. Darum steht hier der Sinus.",
+        "formel": "\\sin\\alpha=\\frac{|\\vec u\\cdot\\vec n|}{|\\vec u|\\cdot|\\vec n|}"
+       },
+       {
+        "titel": "Ebene und Ebene",
+        "text": "Der Winkel zwischen zwei Ebenen ist der Winkel zwischen ihren Normalenvektoren. Der Betrag sorgt für höchstens $90^\\circ$.",
+        "formel": "\\cos\\alpha=\\frac{|\\vec n_1\\cdot\\vec n_2|}{|\\vec n_1|\\cdot|\\vec n_2|}"
+       },
+       {
+        "titel": "Orthogonal",
+        "text": "$g$ steht senkrecht auf $E$, wenn $\\vec u$ und $\\vec n$ kollinear sind. Zwei Ebenen sind orthogonal, wenn $\\vec n_1\\cdot\\vec n_2=0$."
+       },
+       {
+        "titel": "Beispiel",
+        "text": "$\\vec u=(0\\mid1\\mid1)$, $\\vec n=(1\\mid2\\mid2)$: $\\sin\\alpha=\\tfrac{4}{\\sqrt2\\cdot 3}\\approx 0{,}943$, also $\\alpha\\approx 70{,}5^\\circ$."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Winkel zwischen $g$ mit $\\vec u=\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$ und $E$ mit $\\vec n=\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$ in Grad?",
+        "loesung": 45,
+        "toleranz": 0.05,
+        "weg": "$\\sin\\alpha=\\tfrac{1}{1\\cdot\\sqrt2}$, also $\\alpha=45^\\circ$."
+       }
+      ]
+     },
+     {
+      "id": "el-5",
+      "titel": "Schnittwinkel üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Winkel zwischen $g$ mit $\\vec u=\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$ und der $x_1x_2$-Ebene in Grad?",
+        "loesung": 90,
+        "toleranz": 0.05,
+        "weg": "$\\vec n=(0\\mid0\\mid1)$ ist kollinear zu $\\vec u$: $\\sin\\alpha=1$, $\\alpha=90^\\circ$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Winkel zwischen $E_1$ mit $\\vec n_1=\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$ und $E_2$ mit $\\vec n_2=\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$ in Grad?",
+        "loesung": 45,
+        "toleranz": 0.05,
+        "weg": "$\\cos\\alpha=\\tfrac{1}{\\sqrt2}$, $\\alpha=45^\\circ$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Warum steht beim Winkel zwischen Gerade und Ebene der Sinus?",
+        "optionen": [
+         "Weil $\\vec n$ senkrecht zur Ebene steht und der Winkel zu $\\vec n$ gerade $90^\\circ-\\alpha$ ist",
+         "Weil Ebenen gekrümmt sind",
+         "Weil der Kosinus negativ werden kann",
+         "Das ist nur eine Konvention ohne Grund"
+        ],
+        "richtig": 0,
+        "weg": "$\\cos(90^\\circ-\\alpha)=\\sin\\alpha$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$E_1:\\ 2x_1-x_2+x_3=1$ und $E_2:\\ x_1+x_2-x_3=4$. Wie stehen sie zueinander?",
+        "optionen": [
+         "orthogonal",
+         "parallel",
+         "identisch",
+         "Winkel $45^circ$"
+        ],
+        "richtig": 0,
+        "weg": "$\\vec n_1\\cdot\\vec n_2=2-1-1=0$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Winkel zwischen $g$ mit $\\vec u=\\begin{pmatrix}1\\\\2\\\\2\\end{pmatrix}$ und der $x_1x_2$-Ebene in Grad? (eine Nachkommastelle)",
+        "loesung": 41.810314895778596,
+        "toleranz": 0.1,
+        "weg": "$\\sin\\alpha=\\tfrac{|2|}{3\\cdot1}=\\tfrac23$, $\\alpha\\approx 41{,}8^\\circ$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Winkel zwischen $E_1:\\ x_1+x_3=0$ und $E_2:\\ x_2+x_3=0$ in Grad?",
+        "loesung": 60,
+        "toleranz": 0.05,
+        "weg": "$\\cos\\alpha=\\tfrac{1}{\\sqrt2\\cdot\\sqrt2}=\\tfrac12$, $\\alpha=60^\\circ$."
+       }
+      ]
+     },
+     {
+      "id": "el-test",
+      "titel": "Einheitstest",
+      "typ": "test",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$g:\\ \\vec x=\\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix}+t\\cdot\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$, $E:\\ x_1=4$. Für welches $t$ schneiden sie sich?",
+        "loesung": 3,
+        "toleranz": 0.001,
+        "weg": "$1+t=4\\Rightarrow t=3$, $S(4\\mid1\\mid1)$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$\\vec n\\cdot\\vec u\\neq 0$. Dann …",
+        "optionen": [
+         "schneidet $g$ die Ebene in genau einem Punkt",
+         "ist $g$ parallel zu $E$",
+         "liegt $g$ in $E$",
+         "ist $g$ windschief zu $E$"
+        ],
+        "richtig": 0,
+        "weg": "Die Richtung ist nicht parallel zur Ebene, es gibt genau einen Schnittpunkt."
+       },
+       {
+        "typ": "mc",
+        "frage": "$E_1:\\ x_1+x_2=2$ und $E_2:\\ x_1+x_2=5$. Wie liegen sie?",
+        "optionen": [
+         "parallel",
+         "identisch",
+         "orthogonal",
+         "sie schneiden sich"
+        ],
+        "richtig": 0,
+        "weg": "Gleicher Normalenvektor, verschiedenes $d$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Winkel zwischen $g$ mit $\\vec u=\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$ und $E:\\ x_3=7$ in Grad?",
+        "loesung": 0,
+        "toleranz": 0.05,
+        "weg": "$\\vec u\\cdot\\vec n=0$, also $\\sin\\alpha=0$: $g$ ist parallel zu $E$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Winkel zwischen den Ebenen mit $\\vec n_1=\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$ und $\\vec n_2=\\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix}$ in Grad?",
+        "loesung": 60,
+        "toleranz": 0.05,
+        "weg": "$\\cos\\alpha=\\tfrac12$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$g:\\ \\vec x=\\begin{pmatrix}0\\\\0\\\\3\\end{pmatrix}+t\\cdot\\begin{pmatrix}1\\\\-1\\\\0\\end{pmatrix}$ und $E:\\ x_1+x_2+x_3=3$?",
+        "optionen": [
+         "$g$ liegt in $E$",
+         "$g$ ist parallel zu $E$",
+         "$g$ schneidet $E$ in $(0\\mid0\\mid3)$",
+         "$g$ steht senkrecht auf $E$"
+        ],
+        "richtig": 0,
+        "weg": "$t-t+3=3$ ist immer wahr."
+       },
+       {
+        "typ": "mc",
+        "frage": "Richtungsvektor der Schnittgeraden von $E_1:\\ x_1=0$ und $E_2:\\ x_2=0$?",
+        "optionen": [
+         "$\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$",
+         "$\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$",
+         "$\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$",
+         "$\\begin{pmatrix}0\\\\1\\\\0\\end{pmatrix}$"
+        ],
+        "richtig": 0,
+        "weg": "Das ist die $x_3$-Achse. $\\vec n_1\\times\\vec n_2=(1\\mid0\\mid0)\\times(0\\mid1\\mid0)=(0\\mid0\\mid1)$."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "abstaende",
+    "titel": "Abstände und Ebenenscharen",
+    "thema": "geometrie",
+    "ziel": "Du berechnest Abstände mit der Hesseschen Normalform und untersuchst Ebenenscharen.",
+    "quelle": "Lehrplan 4.2 (erhöhtes Niveau), noch nicht im Merkteil",
+    "lektionen": [
+     {
+      "id": "ad-1",
+      "titel": "Hessesche Normalform",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Idee",
+        "text": "Teilt man die Koordinatenform durch die Länge des Normalenvektors, wird $\\vec n$ zum Einheitsvektor $\\vec n_0$. Dann liefert Einsetzen eines Punktes direkt seinen Abstand.",
+        "formel": "\\frac{n_1x_1+n_2x_2+n_3x_3-d}{|\\vec n|}=0"
+       },
+       {
+        "titel": "Abstand Punkt und Ebene",
+        "text": "Koordinaten von $P$ einsetzen, Betrag nehmen. Das Vorzeichen ohne Betrag verrät, auf welcher Seite $P$ liegt.",
+        "formel": "d(P,E)=\\frac{|n_1p_1+n_2p_2+n_3p_3-d|}{|\\vec n|}"
+       },
+       {
+        "titel": "Beispiel",
+        "text": "$E:\\ 2x_1-x_2+2x_3=5$, $|\\vec n|=\\sqrt{4+1+4}=3$. $P(4\\mid1\\mid3)$: $\\tfrac{|8-1+6-5|}{3}=\\tfrac83$. Der Ursprung hat den Abstand $\\tfrac53$."
+       },
+       {
+        "titel": "Lotfußpunkt und Spiegeln",
+        "text": "Lotgerade $\\vec x=\\overrightarrow{OP}+t\\,\\vec n$ mit $E$ schneiden: Lotfußpunkt $F$. Den Spiegelpunkt $P'$ erhält man mit dem doppelten $t$."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Abstand von $P(1\\mid2\\mid3)$ zur $x_1x_2$-Ebene $x_3=0$?",
+        "loesung": 3,
+        "toleranz": 0.001,
+        "weg": "$\\vec n=(0\\mid0\\mid1)$, $|\\vec n|=1$: $d=|3|=3$."
+       }
+      ]
+     },
+     {
+      "id": "ad-2",
+      "titel": "Abstände zu Ebenen üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Abstand des Ursprungs zu $E:\\ x_1+2x_2+2x_3=9$?",
+        "loesung": 3,
+        "toleranz": 0.001,
+        "weg": "$\\tfrac{|0-9|}{\\sqrt{1+4+4}}=\\tfrac93=3$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Abstand von $P(3\\mid0\\mid4)$ zu $E:\\ 2x_1-x_2+2x_3=5$?",
+        "loesung": 3,
+        "toleranz": 0.001,
+        "weg": "$\\tfrac{|6-0+8-5|}{3}=\\tfrac93=3$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Hessesche Normalform von $E:\\ x_1+2x_2+2x_3=9$?",
+        "optionen": [
+         "$\\tfrac{x_1+2x_2+2x_3-9}{3}=0$",
+         "$\\tfrac{x_1+2x_2+2x_3-9}{9}=0$",
+         "$\\tfrac{x_1+2x_2+2x_3-9}{5}=0$",
+         "$x_1+2x_2+2x_3-9=0$"
+        ],
+        "richtig": 0,
+        "weg": "$|\\vec n|=\\sqrt{9}=3$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Abstand von $P(1\\mid1\\mid1)$ zu $E:\\ 4x_1+3x_3=2$?",
+        "loesung": 1,
+        "toleranz": 0.001,
+        "weg": "$|\\vec n|=5$. $\\tfrac{|4+3-2|}{5}=1$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$P(2\\mid4\\mid4)$, $E:\\ x_1+2x_2+2x_3=9$. $x_2$-Koordinate des Lotfußpunkts?",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "Lotgerade $(2+t\\mid4+2t\\mid4+2t)$ einsetzen: $18+9t=9\\Rightarrow t=-1$. $F(1\\mid2\\mid2)$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$P(2\\mid4\\mid4)$ an $E:\\ x_1+2x_2+2x_3=9$ gespiegelt ergibt …",
+        "optionen": [
+         "$(0\\mid0\\mid0)$",
+         "$(1\\mid2\\mid2)$",
+         "$(3\\mid6\\mid6)$",
+         "$(-2\\mid-4\\mid-4)$"
+        ],
+        "richtig": 0,
+        "weg": "Doppeltes $t=-2$: $(2-2\\mid4-4\\mid4-4)=(0\\mid0\\mid0)$."
+       }
+      ]
+     },
+     {
+      "id": "ad-3",
+      "titel": "Weitere Abstände",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Gerade oder Ebene parallel zu einer Ebene",
+        "text": "Erst Parallelität zeigen ($\\vec n\\cdot\\vec u=0$ bzw. kollineare Normalenvektoren). Dann den Abstand eines beliebigen Punktes der Geraden oder der zweiten Ebene zur Ebene berechnen. Schneiden sie sich, ist der Abstand $0$."
+       },
+       {
+        "titel": "Punkt und Gerade",
+        "text": "Wie bisher mit dem Lotfußpunktverfahren: $\\vec u\\cdot\\overrightarrow{PX_t}=0$ nach $t$ lösen, Lotfußpunkt $F$, dann $|\\overrightarrow{PF}|$."
+       },
+       {
+        "titel": "Windschiefe Geraden",
+        "text": "$g:\\ \\vec x=\\vec p+t\\vec u$, $h:\\ \\vec x=\\vec q+s\\vec v$. Normalenvektor $\\vec n=\\vec u\\times\\vec v$ steht auf beiden. Der Abstand ist die Länge der Projektion von $\\vec q-\\vec p$ auf $\\vec n$.",
+        "formel": "d(g,h)=\\frac{\\left|(\\vec q-\\vec p)\\cdot\\vec n\\right|}{|\\vec n|}"
+       },
+       {
+        "titel": "Beispiel",
+        "text": "$g:\\ \\vec x=t\\,(1\\mid0\\mid0)$, $h:\\ \\vec x=(0\\mid1\\mid2)+s\\,(0\\mid1\\mid0)$. $\\vec n=(0\\mid0\\mid1)$, $\\vec q-\\vec p=(0\\mid1\\mid2)$. $d=\\tfrac{|2|}{1}=2$."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Abstand der parallelen Ebenen $x_1+2x_2+2x_3=3$ und $x_1+2x_2+2x_3=12$?",
+        "loesung": 3,
+        "toleranz": 0.001,
+        "weg": "Punkt $(3\\mid0\\mid0)$ der ersten Ebene in die HNF der zweiten: $\\tfrac{|3-12|}{3}=3$."
+       }
+      ]
+     },
+     {
+      "id": "ad-4",
+      "titel": "Ebenenscharen",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Parameter in d",
+        "text": "$E_a:\\ x_1+x_2+x_3=a$. Der Normalenvektor hängt nicht von $a$ ab. Alle Ebenen sind parallel. Abstand zum Ursprung: $\\tfrac{|a|}{\\sqrt3}$."
+       },
+       {
+        "titel": "Parameter im Normalenvektor",
+        "text": "$E_a:\\ a\\,x_1+x_2+x_3=2$. Alle Punkte mit $x_1=0$ und $x_2+x_3=2$ liegen in jeder Ebene der Schar. Die Ebenen drehen sich um diese Trägergerade $\\vec x=(0\\mid2\\mid0)+t\\,(0\\mid-1\\mid1)$."
+       },
+       {
+        "titel": "Typische Fragen",
+        "text": "Welche Ebene enthält $P$? Punkt einsetzen, nach dem Parameter auflösen. Welche Ebene ist orthogonal zu $F$? $\\vec n_a\\cdot\\vec n_F=0$. Welche ist parallel zu $g$? $\\vec n_a\\cdot\\vec u=0$. Welche hat einen bestimmten Abstand? HNF mit Parameter."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$E_a:\\ a\\,x_1+x_2+x_3=2$. Für welches $a$ liegt $P(1\\mid0\\mid0)$ in $E_a$?",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$a\\cdot1+0+0=2\\Rightarrow a=2$."
+       }
+      ]
+     },
+     {
+      "id": "ad-5",
+      "titel": "Abstände und Scharen üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Abstand von $g:\\ \\vec x=\\begin{pmatrix}0\\\\0\\\\5\\end{pmatrix}+t\\cdot\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$ zu $E:\\ x_3=1$?",
+        "loesung": 4,
+        "toleranz": 0.001,
+        "weg": "$\\vec n\\cdot\\vec u=0$: parallel. Stützpunkt hat Abstand $|5-1|=4$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Abstand der windschiefen Geraden $g:\\ \\vec x=t\\cdot\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$ und $h:\\ \\vec x=\\begin{pmatrix}0\\\\0\\\\3\\end{pmatrix}+s\\cdot\\begin{pmatrix}0\\\\1\\\\0\\end{pmatrix}$?",
+        "loesung": 3,
+        "toleranz": 0.001,
+        "weg": "$\\vec n=(1\\mid0\\mid0)\\times(0\\mid1\\mid0)=(0\\mid0\\mid1)$, $(\\vec q-\\vec p)\\cdot\\vec n=3$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$E_a:\\ x_1+x_2+x_3=a$ mit $a>0$. Für welches $a$ hat $E_a$ vom Ursprung den Abstand $\\sqrt3$?",
+        "loesung": 3,
+        "toleranz": 0.001,
+        "weg": "$\\tfrac{a}{\\sqrt3}=\\sqrt3\\Rightarrow a=3$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$E_a:\\ a\\,x_1+x_2+x_3=2$. Für welches $a$ ist $E_a$ orthogonal zu $F:\\ x_1+x_2=0$?",
+        "loesung": -1,
+        "toleranz": 0.001,
+        "weg": "$(a\\mid1\\mid1)\\cdot(1\\mid1\\mid0)=a+1=0\\Rightarrow a=-1$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Alle Ebenen $E_a:\\ 2x_1-x_2+x_3=a$ sind …",
+        "optionen": [
+         "zueinander parallel",
+         "durch den Ursprung",
+         "orthogonal zueinander",
+         "um eine Gerade gedreht"
+        ],
+        "richtig": 0,
+        "weg": "Der Parameter steht nur in $d$, der Normalenvektor ist immer $(2\\mid-1\\mid1)$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Abstand von $P(5\\mid0\\mid0)$ zur Geraden $g:\\ \\vec x=t\\cdot\\begin{pmatrix}0\\\\1\\\\0\\end{pmatrix}$?",
+        "loesung": 5,
+        "toleranz": 0.001,
+        "weg": "Lotfußpunkt $F(0\\mid0\\mid0)$, $|\\overrightarrow{PF}|=5$."
+       }
+      ]
+     },
+     {
+      "id": "ad-test",
+      "titel": "Einheitstest",
+      "typ": "test",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Abstand des Ursprungs zu $E:\\ 2x_1+2x_2+x_3=6$?",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$|\\vec n|=3$, $\\tfrac{6}{3}=2$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Abstand von $P(1\\mid2\\mid0)$ zu $E:\\ x_3=5$?",
+        "loesung": 5,
+        "toleranz": 0.001,
+        "weg": "$|0-5|=5$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Was macht die Hessesche Normalform aus?",
+        "optionen": [
+         "Der Normalenvektor hat die Länge $1$",
+         "Die Ebene geht durch den Ursprung",
+         "Es gibt keinen Normalenvektor",
+         "$d$ ist immer positiv und gleich $1$"
+        ],
+        "richtig": 0,
+        "weg": "Man teilt durch $|\\vec n|$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Abstand der Ebenen $2x_1-x_2+2x_3=1$ und $2x_1-x_2+2x_3=10$?",
+        "loesung": 3,
+        "toleranz": 0.001,
+        "weg": "$\\tfrac{|10-1|}{3}=3$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Abstand von $g:\\ \\vec x=t\\cdot\\begin{pmatrix}0\\\\1\\\\0\\end{pmatrix}$ und $h:\\ \\vec x=\\begin{pmatrix}2\\\\0\\\\0\\end{pmatrix}+s\\cdot\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$?",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$\\vec n=(0\\mid1\\mid0)\\times(0\\mid0\\mid1)=(1\\mid0\\mid0)$. $(2\\mid0\\mid0)\\cdot\\vec n=2$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$E_a:\\ x_1+a\\,x_2+x_3=4$. Für welches $a$ liegt $P(2\\mid1\\mid0)$ in $E_a$?",
+        "loesung": 2,
+        "toleranz": 0.001,
+        "weg": "$2+a=4\\Rightarrow a=2$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Eine Gerade schneidet eine Ebene. Wie groß ist ihr Abstand?",
+        "optionen": [
+         "$0$",
+         "der Abstand des Stützpunkts",
+         "nicht definiert",
+         "$|\\vec n|$"
+        ],
+        "richtig": 0,
+        "weg": "Sie haben einen gemeinsamen Punkt."
+       }
+      ]
+     }
+    ]
    }
   ]
  },
@@ -4998,10 +7223,1039 @@ window.LERNPFAD = [
     ]
    },
    {
-    "id": "normalverteilung",
-    "titel": "Ausblick: Normalverteilung und Testen",
+    "id": "normal-dichte",
+    "titel": "Normalverteilung",
     "thema": "stochastik",
-    "ziel": "Du kennst die Sigma-Regeln, Prognose- und Konfidenzintervall und die Fehler beim Testen aus dem Formeldokument.",
+    "ziel": "Du unterscheidest diskrete und stetige Zufallsgrößen, kennst die Gaußsche Glockenkurve und berechnest Wahrscheinlichkeiten und Grenzen.",
+    "quelle": "Merkteil 13 S. 56–92",
+    "lektionen": [
+     {
+      "id": "nd-1",
+      "titel": "Von der Säule zur Glocke",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Viele Würfe",
+        "text": "Würfelt man $n$-mal und zählt die Sechsen, ist das binomialverteilt. Bei $n=60$ sieht man noch einzelne Säulen. Bei $n=200$ und mehr wird das Histogramm immer glatter und gleicht einer Glocke."
+       },
+       {
+        "titel": "Diskret oder stetig",
+        "text": "Diskrete Zufallsgrößen nehmen einzelne Werte an, „dazwischen nichts“, zum Beispiel die Anzahl der Sechsen (Binomialverteilung). Stetige Zufallsgrößen nehmen beliebige reelle Werte an, zum Beispiel die Körpergröße (Normalverteilung)."
+       },
+       {
+        "titel": "Dichtefunktion",
+        "text": "Bei stetigen Zufallsgrößen beschreibt eine Dichtefunktion $f$, wo die Werte liegen. Regeln: $f(x)\\geq 0$, die Fläche unter $f$ ist $1$, und $P(X=a)=0$. Wahrscheinlichkeiten gibt es nur für Intervalle.",
+        "formel": "P(a\\leq X\\leq b)=\\int_a^b f(x)\\,dx"
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "Die Körpergröße $X$ ist normalverteilt. Wie groß ist $P(X=180)$?",
+        "optionen": [
+         "$0$",
+         "etwa $0{,}04$",
+         "$\\tfrac{1}{180}$",
+         "$0{,}5$"
+        ],
+        "richtig": 0,
+        "weg": "Bei stetigen Zufallsgrößen hat ein einzelner Wert die Wahrscheinlichkeit $0$. Nur Intervalle wie $P(179{,}5\\leq X\\leq 180{,}5)$ sind sinnvoll."
+       }
+      ]
+     },
+     {
+      "id": "nd-2",
+      "titel": "Die Gaußsche Glockenkurve",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Beispiele",
+        "text": "Normalverteilt sind etwa Körpergröße, Intelligenzquotient, Geburtsgewicht, Messfehler und Längen von Bauteilen wie Schrauben."
+       },
+       {
+        "titel": "Die Funktion",
+        "text": "$X$ ist normalverteilt mit Erwartungswert $\\mu$ und Standardabweichung $\\sigma$, wenn ihre Dichte die Gaußsche Glockenfunktion ist. Ihre Stammfunktion $\\Phi_{\\mu;\\sigma}$ heißt Verteilungsfunktion (Gaußsche Integralfunktion).",
+        "formel": "\\varphi_{\\mu;\\sigma}(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\cdot e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}"
+       },
+       {
+        "titel": "Eigenschaften",
+        "text": "Maximum bei $x=\\mu$. Wendestellen bei $\\mu-\\sigma$ und $\\mu+\\sigma$. Achsensymmetrisch zur Geraden $x=\\mu$. Für $x\\to\\pm\\infty$ geht $\\varphi\\to 0$. Bei $\\mu$ gilt: Mittelwert = Median = Modus."
+       },
+       {
+        "titel": "Die Rolle von sigma",
+        "text": "$\\sigma$ gibt an, wie stark die Werte um $\\mu$ streuen. Kleines $\\sigma$: Glocke schmal und steil. Großes $\\sigma$: breit und flach. $\\sigma$ hat dieselbe Einheit wie die Daten. Faustregel 68-95-99,7: so viel Prozent liegen in $\\mu\\pm1\\sigma$, $\\mu\\pm2\\sigma$, $\\mu\\pm3\\sigma$."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Körpergröße mit $\\mu=180$ cm und $\\sigma=10$ cm. An welcher Stelle liegt die rechte Wendestelle der Glockenkurve?",
+        "loesung": 190,
+        "toleranz": 0.001,
+        "weg": "Wendestellen bei $\\mu\\pm\\sigma$, also $170$ und $190$."
+       }
+      ]
+     },
+     {
+      "id": "nd-3",
+      "titel": "Glockenkurve üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$\\mu=180$, $\\sigma=10$. Wie hoch ist das Maximum der Dichte? (vier Nachkommastellen)",
+        "loesung": 0.039894228040143274,
+        "toleranz": 0.0005,
+        "weg": "$\\varphi(\\mu)=\\tfrac{1}{10\\sqrt{2\\pi}}\\approx 0{,}0399$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Was passiert mit der Glocke, wenn $\\sigma$ größer wird?",
+        "optionen": [
+         "Sie wird breiter und flacher",
+         "Sie wird schmaler und höher",
+         "Sie verschiebt sich nach rechts",
+         "Die Fläche darunter wird größer"
+        ],
+        "richtig": 0,
+        "weg": "Die Fläche bleibt $1$. Mehr Streuung heißt breiter, also muss sie flacher werden."
+       },
+       {
+        "typ": "mc",
+        "frage": "Welche Zufallsgröße ist stetig?",
+        "optionen": [
+         "die Zeit bis zum nächsten Bus",
+         "die Anzahl der Sechsen bei 20 Würfen",
+         "die Zahl der Kinder in einer Familie",
+         "die Augensumme zweier Würfel"
+        ],
+        "richtig": 0,
+        "weg": "Zeit kann jeden reellen Wert annehmen. Die anderen sind Anzahlen."
+       },
+       {
+        "typ": "mc",
+        "frage": "Wie groß ist die gesamte Fläche unter einer Dichtefunktion?",
+        "optionen": [
+         "$1$",
+         "$\\mu$",
+         "$\\sigma$",
+         "unendlich"
+        ],
+        "richtig": 0,
+        "weg": "Alle Werte zusammen haben die Wahrscheinlichkeit $1$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "IQ mit $\\mu=100$ und $\\sigma=15$. Wie viel Prozent haben einen IQ zwischen $85$ und $115$? (eine Nachkommastelle)",
+        "loesung": 68.26894921370858,
+        "toleranz": 0.2,
+        "weg": "Das ist $\\mu\\pm\\sigma$: etwa $68{,}3\\,\\%$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Wo hat die Glockenkurve mit $\\mu=50$ und $\\sigma=4$ ihre Wendestellen?",
+        "optionen": [
+         "bei $46$ und $54$",
+         "bei $42$ und $58$",
+         "nur bei $50$",
+         "bei $48$ und $52$"
+        ],
+        "richtig": 0,
+        "weg": "$\\mu\\pm\\sigma=50\\pm4$."
+       }
+      ]
+     },
+     {
+      "id": "nd-4",
+      "titel": "Wahrscheinlichkeiten und Grenzen",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Intervalle",
+        "text": "$P(a\\leq X\\leq b)$ ist die Fläche unter der Glocke von $a$ bis $b$. Im Rechner: normCdf(a,b,μ,σ). Für $P(X\\leq b)$ ist die untere Grenze $-\\infty$. Ob $<$ oder $\\leq$, ist bei stetigen Größen egal."
+       },
+       {
+        "titel": "Gegenwahrscheinlichkeit",
+        "text": "$P(X>a)=1-P(X\\leq a)$. Oder direkt normCdf(a,∞,μ,σ)."
+       },
+       {
+        "titel": "Grenzen rückwärts",
+        "text": "Gesucht ist $a$ mit $P(X\\leq a)=0{,}4$? invNorm(0.4,μ,σ). invNorm rechnet die Fläche immer von links ($-\\infty$) bis $a$. Bei $P(X>a)=0{,}2$ also invNorm(0.8,μ,σ). Alternativ: normCdf mit solve."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Kaffeepackungen: $\\mu=500$ g, $\\sigma=5$ g. Berechne $P(X\\leq 510)$. (vier Nachkommastellen)",
+        "loesung": 0.9772498680518201,
+        "toleranz": 0.0005,
+        "weg": "$\\tfrac{510-500}{5}=2$ Standardabweichungen: $P\\approx 0{,}9772$."
+       }
+      ]
+     },
+     {
+      "id": "nd-5",
+      "titel": "Normalverteilung berechnen",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$\\mu=25$, $\\sigma=3$. Bestimme $a$ mit $P(X<a)=0{,}4$. (zwei Nachkommastellen)",
+        "loesung": 24.2399586905926,
+        "toleranz": 0.02,
+        "weg": "invNorm(0.4,25,3) $\\approx 24{,}24$. Etwas links von $\\mu$, weil $0{,}4<0{,}5$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$\\mu=25$, $\\sigma=3$. Bestimme $a$ mit $P(X>a)=0{,}2$. (zwei Nachkommastellen)",
+        "loesung": 27.524863700718736,
+        "toleranz": 0.02,
+        "weg": "$P(X\\leq a)=0{,}8$, invNorm(0.8,25,3) $\\approx 27{,}52$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Greifhöhe: $\\mu=178$ cm, $\\sigma=9$ cm. In welcher Höhe muss ein Produkt höchstens liegen, damit $90\\,\\%$ der Kunden es erreichen? (eine Nachkommastelle)",
+        "loesung": 166.46603591009864,
+        "toleranz": 0.1,
+        "weg": "Gesucht $a$ mit $P(X\\geq a)=0{,}9$, also $P(X<a)=0{,}1$: invNorm(0.1,178,9) $\\approx 166{,}5$ cm."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Greifhöhe: $\\mu=178$ cm, $\\sigma=9$ cm. Wie hoch liegt ein Produkt, das für genau $5\\,\\%$ der Kunden zu hoch ist? (eine Nachkommastelle)",
+        "loesung": 163.19631735743673,
+        "toleranz": 0.1,
+        "weg": "Zu hoch für Kunden mit Greifhöhe unter $a$: $P(X<a)=0{,}05$, $a\\approx 163{,}2$ cm."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Kaffee: $\\mu=500$ g, $\\sigma=5$ g. $P(495\\leq X\\leq 505)$? (drei Nachkommastellen)",
+        "loesung": 0.6826894921370859,
+        "toleranz": 0.001,
+        "weg": "$\\mu\\pm\\sigma$: $\\approx 0{,}683$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Kaffee: $\\mu=500$ g, $\\sigma=5$ g. $P(X>510)$? (vier Nachkommastellen)",
+        "loesung": 0.022750131948179875,
+        "toleranz": 0.0005,
+        "weg": "$1-P(X\\leq 510)\\approx 1-0{,}9772=0{,}0228$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$\\mu=25$, $\\sigma=3$. Welcher Befehl liefert $a$ mit $P(X>a)=0{,}2$?",
+        "optionen": [
+         "invNorm(0.8,25,3)",
+         "invNorm(0.2,25,3)",
+         "normCdf(0.2,25,3)",
+         "normPdf(0.8,25,3)"
+        ],
+        "richtig": 0,
+        "weg": "invNorm misst von links. Rechts $0{,}2$ heißt links $0{,}8$."
+       }
+      ]
+     },
+     {
+      "id": "nd-6",
+      "titel": "Satz von Moivre-Laplace",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Binomial wird normal",
+        "text": "Für große $n$ nähert sich die Binomialverteilung der Normalverteilung an. Man darf dann mit der Normalverteilung rechnen, mit denselben Kennwerten:",
+        "formel": "\\mu=n\\cdot p\\qquad\\sigma=\\sqrt{n\\cdot p\\cdot(1-p)}"
+       },
+       {
+        "titel": "Laplace-Bedingung",
+        "text": "Die Näherung ist gut, wenn $\\sigma>3$ gilt. Das heißt Laplace-Bedingung. Dann gelten auch die Sigma-Regeln für die Binomialverteilung."
+       },
+       {
+        "titel": "Beispiel",
+        "text": "$200$ Würfe, $X$ = Anzahl Sechsen: $\\mu=\\tfrac{200}{6}\\approx 33{,}3$, $\\sigma=\\sqrt{200\\cdot\\tfrac16\\cdot\\tfrac56}\\approx 5{,}27>3$. Die Bedingung ist erfüllt."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "$n=100$, $p=0{,}5$. Ist die Laplace-Bedingung erfüllt?",
+        "optionen": [
+         "Ja, $\\sigma=5>3$",
+         "Nein, $\\sigma=2{,}5$",
+         "Nein, $\\sigma=25$",
+         "Das hängt von $k$ ab"
+        ],
+        "richtig": 0,
+        "weg": "$\\sigma=\\sqrt{100\\cdot0{,}5\\cdot0{,}5}=\\sqrt{25}=5$."
+       }
+      ]
+     },
+     {
+      "id": "nd-test",
+      "titel": "Einheitstest",
+      "typ": "test",
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "Wo liegen die Wendestellen der Glockenkurve?",
+        "optionen": [
+         "bei $\\mu-\\sigma$ und $\\mu+\\sigma$",
+         "bei $\\mu$",
+         "bei $\\mu\\pm2\\sigma$",
+         "es gibt keine"
+        ],
+        "richtig": 0,
+        "weg": "Genau eine Standardabweichung links und rechts von $\\mu$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$X$ ist normalverteilt mit $\\mu=40$. Wie groß ist $P(X\\leq 40)$?",
+        "loesung": 0.5,
+        "toleranz": 0.001,
+        "weg": "Die Glocke ist symmetrisch zu $\\mu$, links davon liegt die halbe Fläche."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$\\mu=180$, $\\sigma=10$. $P(170\\leq X\\leq 190)$? (drei Nachkommastellen)",
+        "loesung": 0.6826894921370859,
+        "toleranz": 0.001,
+        "weg": "$\\mu\\pm\\sigma$: $\\approx 0{,}683$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$\\mu=180$, $\\sigma=10$. $P(X\\geq 200)$? (vier Nachkommastellen)",
+        "loesung": 0.022750131948179875,
+        "toleranz": 0.0005,
+        "weg": "$200=\\mu+2\\sigma$. $1-0{,}9772=0{,}0228$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "IQ: $\\mu=100$, $\\sigma=15$. Ab welchem IQ gehört man zu den besten $2\\,\\%$? (eine Nachkommastelle)",
+        "loesung": 130.8062336594772,
+        "toleranz": 0.1,
+        "weg": "invNorm(0.98,100,15) $\\approx 130{,}8$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Welche Verteilung ist diskret?",
+        "optionen": [
+         "Binomialverteilung",
+         "Normalverteilung",
+         "Gaußsche Glockenkurve",
+         "jede Dichtefunktion"
+        ],
+        "richtig": 0,
+        "weg": "Die Binomialverteilung zählt Treffer, nimmt also nur ganze Zahlen an."
+       },
+       {
+        "typ": "mc",
+        "frage": "$n=50$, $p=0{,}1$. Laplace-Bedingung?",
+        "optionen": [
+         "nicht erfüllt, $\\sigma\\approx 2{,}12$",
+         "erfüllt, $\\sigma=5$",
+         "erfüllt, $\\sigma=4{,}5$",
+         "nicht prüfbar"
+        ],
+        "richtig": 0,
+        "weg": "$\\sigma=\\sqrt{50\\cdot0{,}1\\cdot0{,}9}=\\sqrt{4{,}5}\\approx 2{,}12<3$."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "prognose",
+    "titel": "Sigma-Regeln und Prognoseintervalle",
+    "thema": "stochastik",
+    "ziel": "Du wendest die Sigma-Regeln an, bestimmst Prognoseintervalle für absolute und relative Häufigkeiten und prüfst, ob ein p zu einer Stichprobe passt.",
+    "quelle": "Merkteil 13 S. 93–136",
+    "lektionen": [
+     {
+      "id": "pi-1",
+      "titel": "Beurteilende Statistik",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Beschreiben oder beurteilen",
+        "text": "Deskriptive (beschreibende) Statistik stellt vorhandene Daten übersichtlich dar. Beurteilende Statistik schließt von einer Stichprobe auf die Grundgesamtheit, zum Beispiel von einer Wahlumfrage auf alle Wahlberechtigten."
+       },
+       {
+        "titel": "Grundgesamtheit und Stichprobe",
+        "text": "Grundgesamtheit: alle Objekte oder Personen, um die es geht. Stichprobe: der ausgewählte Teil, der wirklich befragt oder untersucht wird."
+       },
+       {
+        "titel": "Punktschätzung",
+        "text": "Relative Häufigkeiten $h$ schwanken zufällig um die Wahrscheinlichkeit $p$. Bei großem $n$ nimmt man $h$ als Schätzwert für $p$. Je größer $n$, desto zuverlässiger, aber $p$ ist damit nie sicher bekannt."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Bei $200$ Würfen fallen $38$ Sechsen. Welche Punktschätzung ergibt sich für $p$?",
+        "loesung": 0.19,
+        "toleranz": 0.001,
+        "weg": "$h=\\tfrac{38}{200}=0{,}19$."
+       }
+      ]
+     },
+     {
+      "id": "pi-2",
+      "titel": "Sigma-Regeln",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Die Tabelle",
+        "text": "Für normalverteilte Größen und für binomialverteilte mit $\\sigma>3$ (Laplace-Bedingung) gilt näherungsweise: $P(\\mu-c\\sigma\\leq X\\leq\\mu+c\\sigma)$ ist bei $c=1$ etwa $68{,}3\\,\\%$, bei $c=2$ etwa $95{,}4\\,\\%$, bei $c=3$ etwa $99{,}7\\,\\%$. Umgekehrt: $90\\,\\%$ bei $c=1{,}64$, $95\\,\\%$ bei $c=1{,}96$, $99\\,\\%$ bei $c=2{,}58$."
+       },
+       {
+        "titel": "Richtung 1: Schrittweite zu Wahrscheinlichkeit",
+        "text": "IQ mit $\\mu=100$, $\\sigma=15$: Rund $68{,}3\\,\\%$ haben einen IQ von $85$ bis $115$, rund $95{,}4\\,\\%$ von $70$ bis $130$, rund $99{,}7\\,\\%$ von $55$ bis $145$."
+       },
+       {
+        "titel": "Richtung 2: Wahrscheinlichkeit zu Schrittweite",
+        "text": "Kaffee $500$ g, $\\sigma=5$ g. $99\\,\\%$-Bereich: $[\\mu-2{,}58\\sigma;\\,\\mu+2{,}58\\sigma]=[487{,}1;\\,512{,}9]$. $99\\,\\%$ der Packungen wiegen zwischen $487{,}1$ g und $512{,}9$ g. Die Wahrscheinlichkeiten heißen Sicherheitswahrscheinlichkeiten."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "IQ: $\\mu=100$, $\\sigma=15$. Obere Grenze des $2\\sigma$-Bereichs?",
+        "loesung": 130,
+        "toleranz": 0.001,
+        "weg": "$100+2\\cdot15=130$."
+       }
+      ]
+     },
+     {
+      "id": "pi-3",
+      "titel": "Sigma-Regeln üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Kaffee: $\\mu=500$ g, $\\sigma=5$ g. Untere Grenze des $99\\,\\%$-Bereichs? (eine Nachkommastelle)",
+        "loesung": 487.1,
+        "toleranz": 0.05,
+        "weg": "$500-2{,}58\\cdot5=487{,}1$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$200$-mal würfeln, $X$ = Anzahl Einsen. Berechne $\\sigma$. (zwei Nachkommastellen)",
+        "loesung": 5.2704627669473,
+        "toleranz": 0.01,
+        "weg": "$\\sigma=\\sqrt{200\\cdot\\tfrac16\\cdot\\tfrac56}\\approx 5{,}27$. Größer als $3$, die Sigma-Regeln gelten."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$20$ rote und $15$ grüne Kugeln, $100$-mal mit Zurücklegen ziehen, $X$ = Anzahl grün. Erwartungswert? (zwei Nachkommastellen)",
+        "loesung": 42.857142857142854,
+        "toleranz": 0.01,
+        "weg": "$p=\\tfrac{15}{35}=\\tfrac37$, $\\mu=100\\cdot\\tfrac37\\approx 42{,}86$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$2\\,\\%$ aller Surfbretter sind fehlerhaft. Wie viele fehlerhafte sind bei $1000$ Brettern zu erwarten?",
+        "loesung": 20,
+        "toleranz": 0.001,
+        "weg": "$\\mu=1000\\cdot0{,}02=20$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Ein Händler will im Mittel mindestens $1500$ fehlerfreie Surfbretter ($98\\,\\%$ sind fehlerfrei). Wie viele muss er mindestens bestellen?",
+        "loesung": 1531,
+        "toleranz": 0.5,
+        "weg": "$n\\cdot0{,}98\\geq1500\\Rightarrow n\\geq1530{,}6$. Also $1531$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Wann darf man die Sigma-Regeln bei einer Binomialverteilung anwenden?",
+        "optionen": [
+         "wenn $\\sigma>3$ gilt",
+         "wenn $p=0{,}5$ ist",
+         "wenn $n>30$ ist",
+         "immer"
+        ],
+        "richtig": 0,
+        "weg": "Das ist die Laplace-Bedingung."
+       }
+      ]
+     },
+     {
+      "id": "pi-4",
+      "titel": "Prognoseintervalle für Anzahlen",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Was ist ein Prognoseintervall?",
+        "text": "Statt nur den Erwartungswert vorherzusagen, nimmt man ein symmetrisches Intervall um $\\mu$. Mit der Sicherheitswahrscheinlichkeit aus der Sigma-Regel liegt die Trefferanzahl darin. Man schließt von der Grundgesamtheit ($p$ bekannt) auf die Stichprobe.",
+        "formel": "\\left[\\mu-c\\cdot\\sigma;\\ \\mu+c\\cdot\\sigma\\right]"
+       },
+       {
+        "titel": "Vorgehen",
+        "text": "1. $\\mu$ und $\\sigma$ berechnen, Laplace-Bedingung prüfen. 2. Sigma-Regel wählen. 3. Grenzen berechnen. 4. Auf ganze Zahlen runden, nach innen, und mit dem Rechner prüfen. 5. Im Sachzusammenhang deuten."
+       },
+       {
+        "titel": "Beispiel",
+        "text": "$n=150$, $p=0{,}12$: $\\mu=18$, $\\sigma\\approx 3{,}98$. $95\\,\\%$: $[18-1{,}96\\cdot3{,}98;\\,18+1{,}96\\cdot3{,}98]=[10{,}2;\\,25{,}8]$, also $[11;\\,25]$."
+       },
+       {
+        "titel": "Abweichungen und Verträglichkeit",
+        "text": "Ein Ergebnis außerhalb des $95\\,\\%$-Prognoseintervalls heißt signifikante Abweichung, außerhalb des $99\\,\\%$-Intervalls hochsignifikant. Ein vermutetes $p$ ist mit einer Stichprobe verträglich, wenn die beobachtete Trefferzahl im Prognoseintervall zu $p$ liegt."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$n=150$, $p=0{,}12$. Obere Grenze des $95\\,\\%$-Prognoseintervalls, nach innen auf eine ganze Zahl gerundet?",
+        "loesung": 25,
+        "toleranz": 0.001,
+        "weg": "$18+1{,}96\\cdot3{,}98\\approx 25{,}8$, nach innen: $25$."
+       }
+      ]
+     },
+     {
+      "id": "pi-5",
+      "titel": "Prognoseintervalle üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "$95\\,\\%$-Prognoseintervall $[11;\\,25]$. Beobachtet werden $28$ Treffer. Das ist …",
+        "optionen": [
+         "eine signifikante Abweichung",
+         "genau erwartet",
+         "keine Abweichung",
+         "ein Rechenfehler"
+        ],
+        "richtig": 0,
+        "weg": "$28$ liegt außerhalb des $95\\,\\%$-Intervalls."
+       },
+       {
+        "typ": "mc",
+        "frage": "Früher waren $6\\,\\%$ Vegetarier. In einer neuen Umfrage unter $300$ Personen sind es $25$. Ist $p=0{,}06$ mit der Umfrage verträglich ($95\\,\\%$)?",
+        "optionen": [
+         "Ja",
+         "Nein"
+        ],
+        "richtig": 0,
+        "weg": "$\\mu=18$, $\\sigma\\approx 4{,}11$. Intervall $[18-1{,}96\\sigma;\\,18+1{,}96\\sigma]\\approx[9{,}9;\\,26{,}1]$. $25$ liegt drin."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$800$ Surfbretter, $2\\,\\%$ fehlerhaft. Obere Grenze des $99\\,\\%$-Prognoseintervalls, ungerundet? (zwei Nachkommastellen)",
+        "loesung": 26.216278774583238,
+        "toleranz": 0.02,
+        "weg": "$\\mu=16$, $\\sigma=\\sqrt{15{,}68}\\approx 3{,}96>3$. $16+2{,}58\\sigma\\approx 26{,}22$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Wann heißt eine Abweichung hochsignifikant?",
+        "optionen": [
+         "wenn sie außerhalb des $99\\,\\%$-Prognoseintervalls liegt",
+         "wenn sie außerhalb des $95\\,\\%$-Intervalls liegt",
+         "wenn sie größer als $\\mu$ ist",
+         "wenn $\\sigma>3$ ist"
+        ],
+        "richtig": 0,
+        "weg": "$95\\,\\%$: signifikant. $99\\,\\%$: hochsignifikant."
+       },
+       {
+        "typ": "mc",
+        "frage": "In welche Richtung schließt ein Prognoseintervall?",
+        "optionen": [
+         "von der Grundgesamtheit auf die Stichprobe",
+         "von der Stichprobe auf die Grundgesamtheit",
+         "von $\\sigma$ auf $\\mu$",
+         "von der Vergangenheit auf $p$"
+        ],
+        "richtig": 0,
+        "weg": "$p$ ist bekannt, vorhergesagt wird die künftige Stichprobe."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$n=500$, $p=0{,}4$. Untere Grenze des $95\\,\\%$-Prognoseintervalls, nach innen gerundet?",
+        "loesung": 179,
+        "toleranz": 0.001,
+        "weg": "$\\mu=200$, $\\sigma\\approx 10{,}95$. $200-1{,}96\\sigma\\approx 178{,}53$, nach innen: $179$."
+       }
+      ]
+     },
+     {
+      "id": "pi-6",
+      "titel": "Relative Häufigkeiten und 1 durch Wurzel n",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Alles durch n",
+        "text": "Relative Häufigkeit $h=\\tfrac{X}{n}$. Teilt man das Prognoseintervall für $X$ durch $n$, erhält man:",
+        "formel": "\\left[p-c\\cdot\\sqrt{\\frac{p\\,(1-p)}{n}};\\ p+c\\cdot\\sqrt{\\frac{p\\,(1-p)}{n}}\\right]"
+       },
+       {
+        "titel": "Ellipsendiagramm",
+        "text": "Für festes $n$ zeichnet man die Grenzen als Funktionen von $p$: Sie bilden eine Ellipse. Senkrecht über $p$ liest man die untere und obere Grenze für $h$ ab. Wichtig: Das $n$ muss fest sein."
+       },
+       {
+        "titel": "Das 1-durch-Wurzel-n-Gesetz",
+        "text": "Die Länge des Prognoseintervalls ist proportional zu $\\tfrac{1}{\\sqrt n}$. Willst du die Länge halbieren, musst du den Stichprobenumfang vervierfachen. Mit wachsendem $n$ wird das Intervall enger (Wurzeltrichter), schlechte Vermutungen für $p$ fallen eher auf."
+       },
+       {
+        "titel": "Münze",
+        "text": "$p=0{,}5$, $2\\sigma$-Regel: $n=100$: $[0{,}4;\\,0{,}6]$. $n=400$: $[0{,}45;\\,0{,}55]$. $n=1600$: $[0{,}475;\\,0{,}525]$."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$2$ grüne, $1$ rote Kugel, $600$-mal ziehen. Obere Grenze des $2\\sigma$-Intervalls für die relative Häufigkeit „rot“? (drei Nachkommastellen)",
+        "loesung": 0.3718233512793084,
+        "toleranz": 0.001,
+        "weg": "$\\tfrac13+2\\sqrt{\\tfrac{1/3\\cdot2/3}{600}}\\approx 0{,}333+0{,}038=0{,}372$."
+       }
+      ]
+     },
+     {
+      "id": "pi-7",
+      "titel": "Relative Häufigkeiten üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Münze, $p=0{,}5$, $n=400$. Obere Grenze des $2\\sigma$-Intervalls für $h$?",
+        "loesung": 0.55,
+        "toleranz": 0.001,
+        "weg": "$\\sqrt{\\tfrac{0{,}25}{400}}=0{,}025$, $0{,}5+2\\cdot0{,}025=0{,}55$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Münze, $p=0{,}5$, $n=1600$. Untere Grenze des $2\\sigma$-Intervalls für $h$?",
+        "loesung": 0.475,
+        "toleranz": 0.001,
+        "weg": "$\\sqrt{\\tfrac{0{,}25}{1600}}=0{,}0125$, $0{,}5-0{,}025=0{,}475$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Wie ändert sich die Länge des Prognoseintervalls, wenn man $n$ vervierfacht?",
+        "optionen": [
+         "sie halbiert sich",
+         "sie viertelt sich",
+         "sie verdoppelt sich",
+         "sie bleibt gleich"
+        ],
+        "richtig": 0,
+        "weg": "Länge $\\sim\\tfrac{1}{\\sqrt n}$, und $\\sqrt4=2$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Lego-Stein: $p=0{,}3$, $n=120$. Untere Grenze des $95\\,\\%$-Intervalls für $h$? (drei Nachkommastellen)",
+        "loesung": 0.2180073173996606,
+        "toleranz": 0.001,
+        "weg": "$0{,}3-1{,}96\\sqrt{\\tfrac{0{,}21}{120}}\\approx 0{,}3-0{,}082=0{,}218$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Was muss beim Ablesen im Ellipsendiagramm fest sein?",
+        "optionen": [
+         "der Stichprobenumfang $n$",
+         "die relative Häufigkeit $h$",
+         "die Wahrscheinlichkeit $p$",
+         "nichts"
+        ],
+        "richtig": 0,
+        "weg": "Jede Ellipse gehört zu genau einem $n$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Bei $n=100$ ist ein Prognoseintervall $0{,}2$ lang. Wie lang ist es bei $n=900$ (gleiches $p$)? (drei Nachkommastellen)",
+        "loesung": 0.06666666666666667,
+        "toleranz": 0.001,
+        "weg": "$\\sqrt{900}/\\sqrt{100}=3$, also ein Drittel: $\\approx 0{,}067$."
+       }
+      ]
+     },
+     {
+      "id": "pi-test",
+      "titel": "Einheitstest",
+      "typ": "test",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "Welcher Faktor $c$ gehört zur Sicherheitswahrscheinlichkeit $90\\,\\%$?",
+        "loesung": 1.64,
+        "toleranz": 0.001,
+        "weg": "$90\\,\\%$: $1{,}64\\sigma$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$n=500$, $p=0{,}4$. Obere Grenze des $95\\,\\%$-Prognoseintervalls, nach innen gerundet?",
+        "loesung": 221,
+        "toleranz": 0.001,
+        "weg": "$200+1{,}96\\cdot10{,}95\\approx 221{,}47$, nach innen: $221$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$n=40$, $p=0{,}5$. Laplace-Bedingung?",
+        "optionen": [
+         "erfüllt, $\\sigma\\approx 3{,}16$",
+         "nicht erfüllt, $\\sigma=2$",
+         "erfüllt, $\\sigma=10$",
+         "nicht erfüllt, $\\sigma=20$"
+        ],
+        "richtig": 0,
+        "weg": "$\\sqrt{40\\cdot0{,}25}=\\sqrt{10}\\approx 3{,}16>3$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$n=1000$, $p=0{,}5$. Obere Grenze des $95\\,\\%$-Intervalls für $h$? (drei Nachkommastellen)",
+        "loesung": 0.5309903210696502,
+        "toleranz": 0.001,
+        "weg": "$0{,}5+1{,}96\\cdot0{,}0158\\approx 0{,}531$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Wann ist ein vermutetes $p$ mit einer Stichprobe verträglich?",
+        "optionen": [
+         "wenn die Trefferzahl im Prognoseintervall zu $p$ liegt",
+         "wenn $h=p$ genau gilt",
+         "wenn $\\sigma>3$ ist",
+         "wenn die Stichprobe groß ist"
+        ],
+        "richtig": 0,
+        "weg": "So ist Verträglichkeit definiert."
+       },
+       {
+        "typ": "mc",
+        "frage": "Ein Ergebnis liegt außerhalb des $95\\,\\%$-, aber innerhalb des $99\\,\\%$-Prognoseintervalls. Die Abweichung ist …",
+        "optionen": [
+         "signifikant",
+         "hochsignifikant",
+         "nicht signifikant",
+         "unmöglich"
+        ],
+        "richtig": 0,
+        "weg": "Außerhalb $95\\,\\%$ heißt signifikant, für hochsignifikant müsste es auch außerhalb $99\\,\\%$ liegen."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Um welchen Faktor ändert sich die Länge des Prognoseintervalls von $n=100$ auf $n=400$?",
+        "loesung": 0.5,
+        "toleranz": 0.001,
+        "weg": "$\\tfrac{1}{\\sqrt4}=0{,}5$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Was macht die beurteilende Statistik?",
+        "optionen": [
+         "Sie schließt von einer Stichprobe auf die Grundgesamtheit",
+         "Sie stellt Daten nur übersichtlich dar",
+         "Sie befragt immer alle",
+         "Sie berechnet nur Mittelwerte"
+        ],
+        "richtig": 0,
+        "weg": "Beschreiben ist deskriptive Statistik."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "konfidenz",
+    "titel": "Konfidenzintervalle und Stichprobenumfang",
+    "thema": "stochastik",
+    "ziel": "Du schätzt ein unbekanntes p mit einem Konfidenzintervall, deutest es richtig und schätzt den nötigen Stichprobenumfang ab.",
+    "quelle": "Merkteil 13 S. 137–169",
+    "lektionen": [
+     {
+      "id": "ki-1",
+      "titel": "Die Idee",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Wer hat recht?",
+        "text": "$36$ von $100$ befragten Schülern fahren Rad. Der Schulleiter: „Also $36\\,\\%$ aller Schüler.“ Eine Schülerin: „Bei einer anderen Stichprobe wären es vielleicht $30\\,\\%$ oder $40\\,\\%$.“ Die Schülerin hat recht: $h=0{,}36$ ist nur eine Schätzung."
+       },
+       {
+        "titel": "Alle passenden p",
+        "text": "Man prüft für viele Vermutungen $p$, ob $h=0{,}36$ im $95\\,\\%$-Prognoseintervall zu $p$ liegt. Alle $p$, bei denen das klappt, bilden das $95\\,\\%$-Konfidenzintervall. Hier $[0{,}273;\\,0{,}458]$."
+       },
+       {
+        "titel": "Ablesen",
+        "text": "Im Ellipsendiagramm zu $n$ die waagerechte Gerade $h=0{,}36$ einzeichnen. Die Schnittpunkte mit der Ellipse sind die Grenzen. Lateinisch confidere heißt vertrauen: Diesen $p$ muss man nicht misstrauen."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "mc",
+        "frage": "$h=0{,}36$, $n=100$. Ist die Vermutung $p=0{,}30$ verträglich ($95\\,\\%$)?",
+        "optionen": [
+         "Ja",
+         "Nein"
+        ],
+        "richtig": 0,
+        "weg": "Prognoseintervall zu $p=0{,}3$: $0{,}3\\pm1{,}96\\sqrt{\\tfrac{0{,}21}{100}}\\approx[0{,}210;\\,0{,}390]$. $0{,}36$ liegt drin."
+       }
+      ]
+     },
+     {
+      "id": "ki-2",
+      "titel": "Konfidenzintervall berechnen",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Definition",
+        "text": "Bernoulli-Kette der Länge $n$, beobachtete relative Häufigkeit $h$. Das $95\\,\\%$-Konfidenzintervall enthält alle $p$, für die $h$ im $95\\,\\%$-Prognoseintervall zu $p$ liegt. Die Grenzen sind die Lösungen von:",
+        "formel": "h=p\\pm1{,}96\\cdot\\sqrt{\\frac{p\\,(1-p)}{n}}"
+       },
+       {
+        "titel": "Im Rechner",
+        "text": "solve(abs(h-p)=1.96*sqrt(p*(1-p)/n),p) mit Zahlen für $h$ und $n$. Für ein anderes Konfidenzniveau ersetzt man $1{,}96$ durch den Faktor aus den Sigma-Regeln, etwa $2{,}58$ für $99\\,\\%$."
+       },
+       {
+        "titel": "Richtig deuten",
+        "text": "Die Grenzen hängen von der Stichprobe ab, sie sind zufällig. $p$ selbst ist fest, aber unbekannt. Bei sehr vielen Stichproben würden etwa $95\\,\\%$ der so berechneten Intervalle das wahre $p$ überdecken."
+       },
+       {
+        "titel": "Prognose oder Konfidenz?",
+        "text": "Prognoseintervall: $p$ bekannt, Vorhersage für $h$ (Grundgesamtheit zu Stichprobe). Konfidenzintervall: $h$ beobachtet, Schätzung für $p$ (Stichprobe zu Grundgesamtheit)."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$h=0{,}36$, $n=100$. Untere Grenze des $95\\,\\%$-Konfidenzintervalls? (drei Nachkommastellen)",
+        "loesung": 0.2727107459049014,
+        "toleranz": 0.002,
+        "weg": "Gleichung lösen, ergibt $[0{,}273;\\,0{,}458]$."
+       }
+      ]
+     },
+     {
+      "id": "ki-3",
+      "titel": "Konfidenzintervalle üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$9$ von $75$ Äpfeln haben eine Druckstelle. Untere Grenze des $95\\,\\%$-Konfidenzintervalls für den Anteil? (drei Nachkommastellen)",
+        "loesung": 0.06443298969072164,
+        "toleranz": 0.002,
+        "weg": "$h=0{,}12$. Lösen ergibt $[0{,}064;\\,0{,}213]$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$9$ von $75$ Äpfeln haben eine Druckstelle. Obere Grenze des $95\\,\\%$-Konfidenzintervalls? (drei Nachkommastellen)",
+        "loesung": 0.2125984251968504,
+        "toleranz": 0.002,
+        "weg": "$\\approx 0{,}213$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Wie deutet man ein $95\\,\\%$-Konfidenzintervall richtig?",
+        "optionen": [
+         "Bei vielen Stichproben überdecken etwa $95\\,\\%$ der so berechneten Intervalle das wahre $p$",
+         "$95\\,\\%$ der Stichproben haben genau dieses $h$",
+         "$p$ schwankt zu $95\\,\\%$ in diesem Intervall",
+         "Das Intervall enthält $95\\,\\%$ der Daten"
+        ],
+        "richtig": 0,
+        "weg": "$p$ ist fest. Zufällig sind die Intervallgrenzen."
+       },
+       {
+        "typ": "mc",
+        "frage": "Was ist an einem Konfidenzintervall zufällig?",
+        "optionen": [
+         "seine Grenzen",
+         "die Wahrscheinlichkeit $p$",
+         "das Konfidenzniveau",
+         "der Faktor $1{,}96$"
+        ],
+        "richtig": 0,
+        "weg": "Die Grenzen hängen von der gezogenen Stichprobe ab."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$n=400$, $h=0{,}5$. Obere Grenze des $95\\,\\%$-Konfidenzintervalls? (drei Nachkommastellen)",
+        "loesung": 0.5487663834000448,
+        "toleranz": 0.002,
+        "weg": "$\\approx 0{,}549$."
+       },
+       {
+        "typ": "mc",
+        "frage": "$p$ ist bekannt, gesucht ist ein Bereich für das Ergebnis einer künftigen Stichprobe. Was brauchst du?",
+        "optionen": [
+         "ein Prognoseintervall",
+         "ein Konfidenzintervall",
+         "einen Stichprobenumfang",
+         "die Dichtefunktion"
+        ],
+        "richtig": 0,
+        "weg": "Von der Grundgesamtheit auf die Stichprobe: Prognose."
+       }
+      ]
+     },
+     {
+      "id": "ki-4",
+      "titel": "Stichprobenumfang schätzen",
+      "typ": "input",
+      "karten": [
+       {
+        "titel": "Wie groß muss n sein?",
+        "text": "Die relative Häufigkeit $h$ soll mit $95\\,\\%$ Sicherheit höchstens um $d$ von $p$ abweichen. Aus $1{,}96\\sqrt{\\tfrac{p(1-p)}{n}}\\leq d$ folgt $n\\geq\\tfrac{1{,}96^2\\,p(1-p)}{d^2}$."
+       },
+       {
+        "titel": "Ohne Vorwissen über p",
+        "text": "$p(1-p)$ ist höchstens $0{,}25$ (bei $p=0{,}5$). Damit ist man auf der sicheren Seite:",
+        "formel": "n\\geq\\left(\\frac{1{,}96}{2d}\\right)^2\\qquad\\text{gröber:}\\quad n\\geq\\frac{1}{d^2}"
+       },
+       {
+        "titel": "Beispiel Wahl",
+        "text": "Abweichung höchstens $4$ Prozentpunkte, also $d=0{,}04$. Grob: $n\\geq\\tfrac{1}{0{,}0016}=625$. Probe mit $h=0{,}5$: Konfidenzintervall $\\approx[0{,}461;\\,0{,}539]$, die Grenzen liegen etwa $4$ Prozentpunkte von $h$ weg."
+       }
+      ],
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$d=0{,}04$. Mindest-Stichprobenumfang nach $n\\geq\\left(\\tfrac{1{,}96}{2d}\\right)^2$?",
+        "loesung": 601,
+        "toleranz": 0.5,
+        "weg": "$\\left(\\tfrac{1{,}96}{0{,}08}\\right)^2=600{,}25$, also $n=601$."
+       }
+      ]
+     },
+     {
+      "id": "ki-5",
+      "titel": "Stichprobenumfang üben",
+      "typ": "uebung",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$d=0{,}02$. Stichprobenumfang nach der groben Regel $n\\geq\\tfrac{1}{d^2}$?",
+        "loesung": 2500,
+        "toleranz": 0.5,
+        "weg": "$\\tfrac{1}{0{,}0004}=2500$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$d=0{,}03$. Mindestumfang nach $n\\geq\\left(\\tfrac{1{,}96}{2d}\\right)^2$?",
+        "loesung": 1068,
+        "toleranz": 0.5,
+        "weg": "$\\left(\\tfrac{1{,}96}{0{,}06}\\right)^2\\approx 1067{,}1$, also $1068$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Man will die erlaubte Abweichung $d$ halbieren. Wie ändert sich $n$?",
+        "optionen": [
+         "vervierfachen",
+         "verdoppeln",
+         "halbieren",
+         "bleibt gleich"
+        ],
+        "richtig": 0,
+        "weg": "$n\\sim\\tfrac{1}{d^2}$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "Man weiß schon, dass $p\\approx 0{,}1$ ist. Welches $n$ braucht man für $d=0{,}03$ ($95\\,\\%$)?",
+        "loesung": 385,
+        "toleranz": 0.5,
+        "weg": "$\\tfrac{1{,}96^2\\cdot0{,}1\\cdot0{,}9}{0{,}03^2}\\approx 384{,}2$, also $385$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Warum rechnet man ohne Vorwissen mit $p(1-p)=0{,}25$?",
+        "optionen": [
+         "Das ist der größte mögliche Wert, so ist $n$ sicher groß genug",
+         "Weil $p$ immer $0{,}5$ ist",
+         "Weil es einfacher aussieht",
+         "Weil $d$ dann null wird"
+        ],
+        "richtig": 0,
+        "weg": "Bei $p=0{,}5$ ist die Streuung am größten."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$n=625$, $h=0{,}5$. Obere Grenze des $95\\,\\%$-Konfidenzintervalls? (drei Nachkommastellen)",
+        "loesung": 0.539080079963479,
+        "toleranz": 0.002,
+        "weg": "$\\approx 0{,}539$, also rund $4$ Prozentpunkte über $h$."
+       }
+      ]
+     },
+     {
+      "id": "ki-test",
+      "titel": "Einheitstest",
+      "typ": "test",
+      "aufgaben": [
+       {
+        "typ": "zahl",
+        "frage": "$n=400$, $h=0{,}2$. Untere Grenze des $95\\,\\%$-Konfidenzintervalls? (drei Nachkommastellen)",
+        "loesung": 0.1637364478713371,
+        "toleranz": 0.002,
+        "weg": "$\\approx 0{,}164$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$d=0{,}05$. Stichprobenumfang nach $n\\geq\\tfrac1{d^2}$?",
+        "loesung": 400,
+        "toleranz": 0.5,
+        "weg": "$\\tfrac{1}{0{,}0025}=400$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Welche $p$ enthält das Konfidenzintervall zu $h$?",
+        "optionen": [
+         "alle $p$, in deren Prognoseintervall $h$ liegt",
+         "nur $p=h$",
+         "alle $p$ zwischen $0$ und $1$",
+         "alle $p$ mit $\\sigma>3$"
+        ],
+        "richtig": 0,
+        "weg": "So ist es definiert."
+       },
+       {
+        "typ": "mc",
+        "frage": "Was passiert mit dem Konfidenzintervall, wenn man $99\\,\\%$ statt $95\\,\\%$ nimmt?",
+        "optionen": [
+         "Es wird breiter",
+         "Es wird schmaler",
+         "Es bleibt gleich",
+         "Es verschiebt sich"
+        ],
+        "richtig": 0,
+        "weg": "$2{,}58$ statt $1{,}96$: mehr Sicherheit kostet Genauigkeit."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$d=0{,}01$. Mindestumfang nach $n\\geq\\left(\\tfrac{1{,}96}{2d}\\right)^2$?",
+        "loesung": 9604,
+        "toleranz": 0.5,
+        "weg": "$\\left(\\tfrac{1{,}96}{0{,}02}\\right)^2=98^2=9604$."
+       },
+       {
+        "typ": "zahl",
+        "frage": "$n=200$, $h=0{,}3$. Obere Grenze des $95\\,\\%$-Konfidenzintervalls? (drei Nachkommastellen)",
+        "loesung": 0.3667919599332645,
+        "toleranz": 0.002,
+        "weg": "$\\approx 0{,}367$."
+       },
+       {
+        "typ": "mc",
+        "frage": "Man beobachtet $h$ und will $p$ schätzen. Welche Richtung ist das?",
+        "optionen": [
+         "von der Stichprobe auf die Grundgesamtheit",
+         "von der Grundgesamtheit auf die Stichprobe",
+         "von $p$ auf $\\sigma$",
+         "von $n$ auf $d$"
+        ],
+        "richtig": 0,
+        "weg": "Das ist der Kern der beurteilenden Statistik."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "normalverteilung",
+    "titel": "Kompakt: Formeldokument und Testen",
+    "thema": "stochastik",
+    "ziel": "Du wiederholst Sigma-Regeln, Prognose- und Konfidenzintervall kompakt nach dem Formeldokument und kennst die Fehler beim Testen.",
     "quelle": "Formeldokument S. 7–8",
     "lektionen": [
      {

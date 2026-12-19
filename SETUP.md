@@ -68,6 +68,12 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 2. Den kompletten Inhalt von `supabase/11-erklaeren-dm.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
    Das Skript legt den Erklär-Feed mit Bewertungen, den Speicher für Sprachaufnahmen (Bucket `erklaerungen`), die DM-Einstellungen, anonyme Fragen und die sieben Farbpaletten im Shop an. Es löscht nichts und darf mehrfach laufen.
 
+## 2k. Neue Inhalte aus Merkteil 13 und Lehrplan 11/12
+
+1. Im Supabase-Dashboard links **SQL Editor** öffnen, **New query**.
+2. Den kompletten Inhalt von `supabase/12-neue-inhalte.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+3. Das Skript trägt 14 neue Sammelkarten ein und schreibt den Achievement-Katalog neu (28 Einheiten). Verdiente Achievements bleiben erhalten.
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.

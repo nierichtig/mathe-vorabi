@@ -290,7 +290,8 @@
     const Y = function (y) { return H - R - (y - b.y0) / (b.y1 - b.y0) * (H - 2 * R); };
     function neu(tag, attrs) { const n = document.createElementNS(SVG, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); s.append(n); return n; }
     // Gitter und Achsen
-    for (let x = Math.ceil(b.x0); x <= b.x1; x++) neu("line", { x1: X(x), x2: X(x), y1: Y(b.y0), y2: Y(b.y1), class: x === 0 ? "achse" : "gitter" });
+    const xStep = b.xStep || 1;
+    for (let x = Math.ceil(b.x0 / xStep) * xStep; x <= b.x1 + 1e-9; x += xStep) neu("line", { x1: X(x), x2: X(x), y1: Y(b.y0), y2: Y(b.y1), class: Math.abs(x) < 1e-9 ? "achse" : "gitter" });
     const yStep = b.yStep || 1;
     for (let y = Math.ceil(b.y0 / yStep) * yStep; y <= b.y1 + 1e-9; y += yStep) neu("line", { x1: X(b.x0), x2: X(b.x1), y1: Y(y), y2: Y(y), class: Math.abs(y) < 1e-9 ? "achse" : "gitter" });
     function pfad(f, von, bis) {
@@ -466,6 +467,106 @@
             zeile("y-Achsenabschnitt", komma(a + c)),
             zeile("Asymptote", null, "y=" + texZahl(c)),
             zeile("Nullstelle", nullstelle == null ? "keine" : komma(nullstelle))
+          );
+        }
+        buehne.append(p.svg);
+        return { regler: r, zeichnen: zeichnen };
+      }
+    },
+    sinus: {
+      abschnitt: "analysis", oben: "Sinus und Kosinus", titel: "Sinusfunktion mit Parametern",
+      text: "Amplitude, Periode und Verschiebungen: Schieb die Regler und beobachte, was jeder Parameter macht.",
+      bauen: function (buehne, formel, werte) {
+        const p = plot({ x0: -7, x1: 7, y0: -4, y1: 4 });
+        const mittel = p.neu("line", { class: "hilfslinie hilfslinie--asymptote" });
+        p.neu("path", { class: "kurve kurve--zwei", d: p.pfad(Math.sin) });
+        const kurve = p.neu("path", { class: "kurve" });
+        const r = [
+          regler("Amplitude", "a", -3, 3, 0.1, 2, zeichnen),
+          regler("Frequenzfaktor", "b", 0.2, 3, 0.1, 1, zeichnen),
+          regler("Verschiebung nach rechts", "d", -3, 3, 0.1, 0, zeichnen),
+          regler("Verschiebung nach oben", "c", -2, 2, 0.1, 0, zeichnen)
+        ];
+        function zeichnen() {
+          const a = r[0].wert(), b = r[1].wert(), d = r[2].wert(), c = r[3].wert();
+          kurve.setAttribute("d", p.pfad(function (x) { return a * Math.sin(b * (x - d)) + c; }));
+          mittel.setAttribute("x1", p.X(-7)); mittel.setAttribute("x2", p.X(7));
+          mittel.setAttribute("y1", p.Y(c)); mittel.setAttribute("y2", p.Y(c));
+          p.svg.setAttribute("aria-label", "Graph von f(x) = a·sin(b(x − d)) + c mit a = " + komma(a) + ", b = " + komma(b) + ", d = " + komma(d) + ", c = " + komma(c) + ". Grau: sin(x)");
+          const innen = (Math.abs(b - 1) < 0.005 ? "" : texZahl(b)) + (Math.abs(d) < 0.005 ? "x" : "(x" + (d > 0 ? "-" : "+") + texZahl(Math.abs(d)) + ")");
+          const aTex = Math.abs(a - 1) < 0.005 ? "" : Math.abs(a + 1) < 0.005 ? "-" : texZahl(a) + "\\cdot ";
+          const cTex = Math.abs(c) < 0.005 ? "" : (c < 0 ? "-" : "+") + texZahl(Math.abs(c));
+          texSetzen(formel, "f(x)=" + aTex + "\\sin\\left(" + innen + "\\right)" + cTex);
+          werte.replaceChildren(
+            zeile("Amplitude", komma(Math.abs(a))),
+            zeile("Periode", null, "p=\\tfrac{2\\pi}{" + texZahl(b) + "}\\approx " + texZahl(2 * Math.PI / b)),
+            zeile("Wertebereich", null, "[" + texZahl(c - Math.abs(a)) + ";\\," + texZahl(c + Math.abs(a)) + "]")
+          );
+        }
+        buehne.append(p.svg);
+        return { regler: r, zeichnen: zeichnen };
+      }
+    },
+    trichter: {
+      abschnitt: "stochastik", oben: "Prognoseintervalle", titel: "Der Wurzeltrichter",
+      text: "Das 95-%-Prognoseintervall für die relative Häufigkeit wird mit wachsendem n enger. Vierfaches n heißt halbe Länge.",
+      bauen: function (buehne, formel, werte) {
+        const p = plot({ x0: 0, x1: 1000, y0: 0, y1: 1, xStep: 100, yStep: 0.1 });
+        const oben = p.neu("path", { class: "kurve" });
+        const unten = p.neu("path", { class: "kurve" });
+        const mitte = p.neu("line", { class: "hilfslinie hilfslinie--asymptote" });
+        const balken = p.neu("line", { class: "kurve kurve--zwei" });
+        const r = [
+          regler("Trefferwahrscheinlichkeit", "p", 0.05, 0.95, 0.05, 0.3, zeichnen),
+          regler("Stichprobenumfang", "n", 20, 1000, 10, 100, zeichnen)
+        ];
+        function zeichnen() {
+          const pw = r[0].wert(), n = r[1].wert();
+          const rand = function (k) { return 1.96 * Math.sqrt(pw * (1 - pw) / k); };
+          oben.setAttribute("d", p.pfad(function (k) { return k < 5 ? NaN : pw + rand(k); }, 5, 1000));
+          unten.setAttribute("d", p.pfad(function (k) { return k < 5 ? NaN : pw - rand(k); }, 5, 1000));
+          mitte.setAttribute("x1", p.X(0)); mitte.setAttribute("x2", p.X(1000)); mitte.setAttribute("y1", p.Y(pw)); mitte.setAttribute("y2", p.Y(pw));
+          const lo = Math.max(0, pw - rand(n)), hi = Math.min(1, pw + rand(n));
+          balken.setAttribute("x1", p.X(n)); balken.setAttribute("x2", p.X(n)); balken.setAttribute("y1", p.Y(lo)); balken.setAttribute("y2", p.Y(hi));
+          p.svg.setAttribute("aria-label", "Wurzeltrichter für p = " + komma(pw) + ", markiert bei n = " + n);
+          texSetzen(formel, "\\left[" + texZahl(pw) + "-1{,}96\\sqrt{\\tfrac{" + texZahl(pw) + "\\cdot" + texZahl(1 - pw) + "}{" + n + "}};\\;" + texZahl(pw) + "+1{,}96\\sqrt{\\tfrac{" + texZahl(pw) + "\\cdot" + texZahl(1 - pw) + "}{" + n + "}}\\right]");
+          werte.replaceChildren(
+            zeile("Prognoseintervall", "[" + komma(lo, 3) + "; " + komma(hi, 3) + "]"),
+            zeile("Länge", komma(hi - lo, 3)),
+            zeile("Länge bei 4n", komma(2 * rand(4 * n), 3))
+          );
+        }
+        buehne.append(p.svg);
+        return { regler: r, zeichnen: zeichnen };
+      }
+    },
+    konfidenz: {
+      abschnitt: "stochastik", oben: "Konfidenzintervalle", titel: "Konfidenzintervall in der Ellipse",
+      text: "Die Ellipse zeigt für jedes p das 95-%-Prognoseintervall. Die waagrechte Linie bei h schneidet sie genau an den Grenzen des Konfidenzintervalls.",
+      bauen: function (buehne, formel, werte) {
+        const p = plot({ x0: 0, x1: 1, y0: 0, y1: 1, xStep: 0.1, yStep: 0.1 });
+        const oben = p.neu("path", { class: "kurve" });
+        const unten = p.neu("path", { class: "kurve" });
+        const linie = p.neu("line", { class: "hilfslinie hilfslinie--asymptote" });
+        const ki = p.neu("line", { class: "kurve kurve--zwei" });
+        const r = [
+          regler("Stichprobenumfang", "n", 20, 1000, 10, 100, zeichnen),
+          regler("relative Häufigkeit", "h", 0.05, 0.95, 0.01, 0.36, zeichnen)
+        ];
+        function zeichnen() {
+          const n = r[0].wert(), h = r[1].wert(), c = 1.96;
+          const rand = function (q) { return c * Math.sqrt(q * (1 - q) / n); };
+          oben.setAttribute("d", p.pfad(function (q) { return q + rand(q); }, 0, 1));
+          unten.setAttribute("d", p.pfad(function (q) { return q - rand(q); }, 0, 1));
+          linie.setAttribute("x1", p.X(0)); linie.setAttribute("x2", p.X(1)); linie.setAttribute("y1", p.Y(h)); linie.setAttribute("y2", p.Y(h));
+          const c2 = c * c, w = c * Math.sqrt(h * (1 - h) / n + c2 / (4 * n * n)), nenner = 1 + c2 / n, m = h + c2 / (2 * n);
+          const lo = (m - w) / nenner, hi = (m + w) / nenner;
+          ki.setAttribute("x1", p.X(lo)); ki.setAttribute("x2", p.X(hi)); ki.setAttribute("y1", p.Y(h)); ki.setAttribute("y2", p.Y(h));
+          p.svg.setAttribute("aria-label", "Ellipsendiagramm für n = " + n + " mit waagrechter Linie bei h = " + komma(h));
+          texSetzen(formel, "|" + texZahl(h) + "-p|=1{,}96\\sqrt{\\tfrac{p(1-p)}{" + n + "}}");
+          werte.replaceChildren(
+            zeile("Konfidenzintervall", "[" + komma(lo, 3) + "; " + komma(hi, 3) + "]"),
+            zeile("Breite", komma(hi - lo, 3))
           );
         }
         buehne.append(p.svg);

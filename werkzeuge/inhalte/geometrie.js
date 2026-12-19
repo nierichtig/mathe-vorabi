@@ -279,5 +279,5 @@ const linAbh = einheit("lineare-abhaengigkeit", "Lineare Abhängigkeit", "geomet
 module.exports = {
   id: "geometrie",
   titel: "Analytische Geometrie",
-  einheiten: [raumVektoren, geraden, linAbh]
+  einheiten: [raumVektoren, geraden, linAbh, ...require("./geometrie-q.js")]
 };
