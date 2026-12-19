@@ -205,6 +205,30 @@
     });
   }
 
+  // Badge-Plätze im Profil: höchstens drei, verdiente ("erfolg:<id>:<stufe>") und gekaufte ("abzeichen:<id>").
+  function badges(aus) {
+    const a = aus || (konto && konto.ausgeruestet) || {};
+    if (Array.isArray(a.badges)) return a.badges.slice(0, 3);
+    return a.abzeichen ? [a.abzeichen] : [];
+  }
+  function badgesSetzen(ids) {
+    ids = ids.slice(0, 3);
+    if (!online()) {
+      return Promise.resolve(lokalAendern(function (k) { delete k.ausgeruestet.abzeichen; k.ausgeruestet.badges = ids; })).then(nachLaden);
+    }
+    return rpc("badges_setzen", { p_ids: ids }).then(function (neu) {
+      konto.ausgeruestet = neu || {};
+      const s = K().stand(); if (s) s.ausgeruestet = konto.ausgeruestet;
+      nachLaden();
+    });
+  }
+  // Nur im lokalen Modus: Belohnung für Achievements gutschreiben (online macht das die Datenbank).
+  function lokalGutschreiben(betrag, grund) {
+    if (online() || !(betrag > 0)) return;
+    lokalAendern(function (k) { lokalBuchen(k, betrag, grund); });
+    kopfAktualisieren();
+  }
+
   function verkaufen(ids) {
     if (!online()) {
       return Promise.resolve(lokalAendern(function (k) {
@@ -242,13 +266,13 @@
   }
 
   // ---------- Deko für Namen anderer (Rangliste, Profile) ----------
-  // p: Profilzeile mit ausgeruestet. Liefert { farbe, abzeichen, titel, rahmen } (Klassen und Texte).
+  // p: Profilzeile mit ausgeruestet. Liefert { farbe, badges, titel, rahmen } (Klassen und Texte).
   function deko(p) {
     const a = (p && (p.ausgeruestet || p.ausgeruestetDaten)) || {};
-    const ab = a.abzeichen ? artikel(a.abzeichen) : null, ti = a.titel ? artikel(a.titel) : null;
+    const ti = a.titel ? artikel(a.titel) : null;
     return {
       farbe: a.farbe ? "name--" + teil(a.farbe) : "",
-      abzeichen: ab ? ab.zeichen : "",
+      badges: badges(a),
       titel: ti ? ti.name : "",
       rahmen: a.rahmen ? "rahmen--" + teil(a.rahmen) : ""
     };
@@ -258,7 +282,7 @@
     const el = K().el, d = deko(p);
     return el("span", { class: "deko-name" }, [
       el("span", { class: "deko-name__name " + d.farbe, text: text }),
-      d.abzeichen ? el("span", { class: "deko-name__abzeichen", "aria-label": "Abzeichen " + d.abzeichen, text: d.abzeichen }) : null,
+      d.badges.length && window.MatheErfolge ? el("span", { class: "deko-name__badges" }, d.badges.map(function (b) { return window.MatheErfolge.badgeKnoten(b, "klein"); })) : null,
       d.titel ? el("span", { class: "deko-name__titel", text: d.titel }) : null
     ]);
   }
@@ -396,7 +420,11 @@
   }
 
   function besitzt(id) { return !!(konto && konto.besitz[id]); }
-  function ausgeruestetIn(a) { return konto && konto.ausgeruestet[a.art] === a.id; }
+  function ausgeruestetIn(a) {
+    if (!konto) return false;
+    if (a.art === "abzeichen") return badges().indexOf(a.id) >= 0;
+    return konto.ausgeruestet[a.art] === a.id;
+  }
 
   function vorschauFuer(a) {
     const el = K().el, s = K().stand();
@@ -434,6 +462,12 @@
       knoepfe.push(kaufKnopf(a, meldung));
     } else if (a.art === "palette") {
       knoepfe.push(el("span", { class: "shop-karte__status", text: "Gekauft. Einstellen beim Fraktal" }));
+    } else if (a.art === "abzeichen") {
+      knoepfe.push(el("button", { class: "btn btn--klein" + (an ? " btn--quiet" : " btn--primary"), type: "button", text: an ? "Ablegen" : "Ins Profil", onclick: function () {
+        const jetzt = badges();
+        if (!an && jetzt.length >= 3) { meldungZeigen(meldung, "Alle drei Badge-Plätze sind belegt. Leg im Profil zuerst eins ab.", true); return; }
+        badgesSetzen(an ? jetzt.filter(function (b) { return b !== a.id; }) : jetzt.concat([a.id])).then(function () { K().route(); }, function (f) { meldungZeigen(meldung, fehlerText(f), true); });
+      } }));
     } else {
       knoepfe.push(el("button", { class: "btn btn--klein" + (an ? " btn--quiet" : " btn--primary"), type: "button", text: an ? "Ablegen" : "Ausrüsten", onclick: function () {
         ausruesten(a.art, an ? null : a.id).then(function () { K().route(); }, function (f) { meldungZeigen(meldung, fehlerText(f), true); });
@@ -928,6 +962,7 @@
     route: route, angemeldet: angemeldet, abgemeldet: abgemeldet, laden: laden,
     konto: function () { return konto; },
     deko: deko, nameKnoten: nameKnoten, rahmen: rahmen, fraktalBild: fraktalBild, kartenKnoten: kartenKnoten,
+    badges: badges, badgesSetzen: badgesSetzen, lokalGutschreiben: lokalGutschreiben, artikel: artikel, fenster: fenster,
     profilSektion: profilSektion, tippKnopf: tippKnopf, lebenKnopf: lebenKnopf, preis: preis, strich: strich,
     videoGesehen: videoGesehen, videoStarten: videoStarten, videoAbschliessen: videoAbschliessen, fehlerText: fehlerText
   };
