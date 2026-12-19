@@ -895,6 +895,7 @@
         tageHuelle,
         el("p", { class: "sheet__fuss", text: "Jeder Tag mit mindestens einer gespeicherten Runde zählt. Der Tag endet um Mitternacht deutscher Zeit." })
       ]),
+      window.MatheErfolge ? window.MatheErfolge.profilSektion(k.online ? k.nutzer().id : null, null, true) : null,
       window.MatheShop ? window.MatheShop.profilSektion(k.online ? k.nutzer().id : null, null, true) : null
     ], "Profil");
     bildZeichnen();
@@ -940,7 +941,11 @@
         const bild = blatt.querySelector(".profil__bild");
         if (bild) bild.replaceChildren(Sh.rahmen(x, avatar(x, 112)));
         titel.replaceChildren(Sh.nameKnoten(x, x.name));
-        if (!blatt.nextElementSibling || !blatt.nextElementSibling.classList.contains("profil-sammlung")) blatt.after(Sh.profilSektion(x.id, x, false));
+        if (!blatt.nextElementSibling || !blatt.nextElementSibling.classList.contains("profil-badges")) {
+          const sammlung = Sh.profilSektion(x.id, x, false);
+          blatt.after(sammlung);
+          if (window.MatheErfolge) blatt.after(window.MatheErfolge.profilSektion(x.id, x, false));
+        }
       }
     }).catch(function (f) { blatt.replaceChildren(fehlerBlock(f, function () { ansichtPerson(id); })); });
   }

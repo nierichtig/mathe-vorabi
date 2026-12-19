@@ -11,7 +11,7 @@
   const TAB_VON = {
     start: "start", lernen: "lernen", feed: "feed", duelle: "duelle",
     statistik: "start", rangliste: "mehr", liga: "mehr", boss: "mehr", nachrichten: "mehr", profil: "mehr", themen: "mehr", mehr: "mehr", rechner: "mehr",
-    shop: "mehr", sammlung: "mehr", tausch: "mehr", videos: "lernen"
+    shop: "mehr", sammlung: "mehr", tausch: "mehr", videos: "lernen", erfolge: "mehr"
   };
   function tabMarkieren(name) {
     const tab = TAB_VON[name] || "";
@@ -137,6 +137,7 @@
     profil: "M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 10.5c4.6 0 8 2.4 8 6V21H4v-1.5c0-3.6 3.4-6 8-6Z",
     themen: "M4 4h7v7H4Zm9 0h7v7h-7ZM4 13h7v7H4Zm9 0h7v7h-7Z",
     rechner: "M7 2h10a2.5 2.5 0 0 1 2.5 2.5v15A2.5 2.5 0 0 1 17 22H7a2.5 2.5 0 0 1-2.5-2.5v-15A2.5 2.5 0 0 1 7 2Zm.5 2.5v4.5h9V4.5Zm0 7.5v2.4h2.4V12Zm3.3 0v2.4h2.4V12Zm3.3 0v2.4h2.4V12Zm-6.6 3.6V18h2.4v-2.4Zm3.3 0V18h2.4v-2.4Zm3.3 0V18h2.4v-2.4Z",
+    erfolge: "M7 3h10v6a5 5 0 0 1-10 0Zm0 2H3.5c0 3.4 1.6 5.2 4 5.8M17 5h3.5c0 3.4-1.6 5.2-4 5.8M10.5 14h3v4h-3Zm-3 4h9v3h-9Z",
     abmelden: "M10 4H5v16h5v-2.5H7.5v-11H10Zm4.5 3 5 5-5 5-1.8-1.8 2-1.9H9v-2.6h5.7l-2-1.9Z"
   };
   function symbol(name, klasse) {
@@ -368,6 +369,7 @@
     const eintraege = [
       { href: "#shop", bild: shopBild(), titel: "Shop", unter: (function () { const ko = window.MatheShop && window.MatheShop.konto(); return ko ? k.zahl(ko.gs) + " Gedankenstriche" : "Fraktale, Titel, Designs"; })() },
       { href: "#sammlung", bild: kartenBild(), titel: "Sammelkarten", unter: (function () { const ko = window.MatheShop && window.MatheShop.konto(); return ko && ko.tauschOffen ? (ko.tauschOffen === 1 ? "1 offenes Tauschangebot" : ko.tauschOffen + " offene Tauschangebote") : "Formeln, Sätze, Mathematiker"; })() },
+      { href: "#erfolge", symbol: "erfolge", titel: "Achievements", unter: (function () { const z = window.MatheErfolge && window.MatheErfolge.zusammenfassung(); return z ? z.geschafft + " von " + z.gesamt + " geschafft" : "Ziele, Stufen und Badges"; })() },
       { href: "#rechner", symbol: "rechner", titel: "Taschenrechner", unter: "TI-Nspire-Befehle üben" },
       { href: "#rangliste", symbol: "rangliste", titel: "Rangliste", unter: "XP und Elo im ganzen Kurs" },
       { href: "#liga", symbol: "liga", titel: "Liga", unter: "Wochen-XP, Auf- und Abstieg" },

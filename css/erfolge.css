@@ -1,0 +1,115 @@
+/* Achievements (#erfolge), Badges und Badge-Plätze. Schlicht: Kreis mit farbigem Ring und Liniensymbol. */
+
+/* ---------- Medaille ---------- */
+.medaille {
+  --g: 48px; --ring: var(--color-rule-2);
+  display: inline-grid; place-items: center; flex: none;
+  width: var(--g); height: var(--g); border-radius: 50%;
+  background: var(--grain), var(--color-card); color: var(--color-ink);
+  box-shadow: inset 0 0 0 calc(var(--g) * 0.07) var(--ring), 0 2px 0 var(--color-edge);
+}
+.medaille svg { width: 52%; height: 52%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.medaille--g-klein { --g: 1.45em; box-shadow: inset 0 0 0 2px var(--ring); vertical-align: -0.3em; }
+.medaille--g-klein svg { stroke-width: 2.2; width: 58%; height: 58%; }
+.medaille--g-mittel { --g: 44px; }
+.medaille--g-gross { --g: 60px; }
+
+.medaille--leicht { --ring: var(--color-mint-deep); }
+.medaille--mittel { --ring: var(--color-accent-2); }
+.medaille--schwer, .medaille--selten { --ring: oklch(52% 0.17 300); }
+.medaille--bronze { --ring: oklch(60% 0.1 55); }
+.medaille--silber { --ring: oklch(72% 0.012 250); }
+.medaille--gold { --ring: oklch(76% 0.15 85); }
+.medaille--platin { --ring: oklch(74% 0.06 200); }
+.medaille--diamant { --ring: oklch(62% 0.14 240); }
+.medaille--gesperrt { --ring: var(--color-gesperrt-deep); background: var(--color-gesperrt); color: var(--color-gesperrt-ink); box-shadow: inset 0 0 0 calc(var(--g) * 0.07) var(--ring); }
+.medaille--gekauft { --ring: var(--color-accent-deep); background: var(--grain), var(--color-accent); }
+.medaille__zeichen { font: 600 calc(var(--g) * 0.5)/1 "KaTeX_Main", Georgia, serif; color: var(--color-ink); }
+.medaille--g-klein .medaille__zeichen { font-size: 0.85em; }
+
+/* Badges neben Namen */
+.deko-name__badges { display: inline-flex; gap: 3px; align-self: center; }
+
+/* ---------- Seite ---------- */
+.erfolge-seite { display: grid; gap: var(--space-lg); }
+.erfolge-kopf { display: grid; gap: var(--space-md); }
+.erfolge-kopf__zahlen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.erfolge-kopf__badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+
+.balken { display: block; flex: 1; height: 10px; border-radius: 999px; background: var(--color-paper-3); overflow: hidden; }
+.balken--gross { height: 14px; }
+.balken__fuellung { display: block; height: 100%; border-radius: inherit; background: var(--color-accent); box-shadow: inset 0 -3px 0 var(--color-accent-deep); }
+
+.erfolge-filter button { padding: var(--space-xs) var(--space-lg); border: 0; border-radius: 999px; background: none; font: 600 var(--text-md)/1.2 var(--font-display); color: var(--color-muted); cursor: pointer; }
+.erfolge-filter button[aria-pressed="true"] { background: var(--grain), var(--color-card); color: var(--color-ink); box-shadow: 0 2px 0 var(--color-edge); }
+.erfolge-filter button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+.erfolge-gruppe { display: grid; gap: var(--space-sm); }
+.erfolge-gruppe__kopf { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); }
+.erfolge-gruppe__kopf h2 { font-size: var(--text-xl); }
+.erfolge-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+
+.erfolg { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); align-items: start; padding: var(--space-md); border-radius: var(--radius-stock); background: var(--grain), var(--color-card); box-shadow: inset 0 0 0 2px var(--color-rule); }
+.erfolg.ist-fertig { box-shadow: inset 0 0 0 2px var(--color-rule-2); }
+.erfolg__text { display: grid; gap: var(--space-2xs); min-width: 0; }
+.erfolg__name { font: 600 var(--text-lg)/1.2 var(--font-display); letter-spacing: var(--tracking-display); margin: 0; }
+.erfolg:not(.ist-frei) .erfolg__name { color: var(--color-ink-2); }
+.erfolg__wie { margin: 0; font-size: var(--text-sm); color: var(--color-muted); }
+.erfolg__fortschritt { display: flex; align-items: center; gap: var(--space-xs); margin-top: var(--space-2xs); }
+.erfolg__zahl { font-size: var(--text-xs); color: var(--color-muted); white-space: nowrap; }
+.erfolg__stufen { list-style: none; margin: 2px 0 0; padding: 0; display: flex; gap: 4px; }
+.erfolg__stufe { width: 18px; height: 6px; border-radius: 3px; background: var(--color-paper-3); }
+.erfolg__stufe.ist-frei.erfolg__stufe--bronze { background: oklch(60% 0.1 55); }
+.erfolg__stufe.ist-frei.erfolg__stufe--silber { background: oklch(72% 0.012 250); }
+.erfolg__stufe.ist-frei.erfolg__stufe--gold { background: oklch(76% 0.15 85); }
+.erfolg__stufe.ist-frei.erfolg__stufe--platin { background: oklch(74% 0.06 200); }
+.erfolg__stufe.ist-frei.erfolg__stufe--diamant { background: oklch(62% 0.14 240); }
+.erfolg__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-sm); margin-top: var(--space-2xs); font-size: var(--text-xs); color: var(--color-muted); }
+.erfolg__marke { font-weight: 600; color: var(--color-ink-2); }
+.erfolg__lohn { display: inline-flex; align-items: center; gap: 2px; }
+.erfolg__lohn .gs-preis { font-size: var(--text-xs); }
+.erfolg__badge-hinweis { padding: 1px var(--space-xs); border-radius: 999px; box-shadow: inset 0 0 0 1.5px oklch(52% 0.17 300); color: oklch(45% 0.17 300); font-weight: 600; }
+
+/* ---------- Badge-Plätze ---------- */
+.badge-plaetze { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+.badge-plaetze--klein { gap: var(--space-xs); }
+.badge-platz { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; border: 2px dashed var(--color-rule-2); color: var(--color-muted); font: 600 var(--text-sm)/1 var(--font-display); }
+.badge-plaetze--klein .badge-platz { width: 44px; height: 44px; }
+button.badge-platz--voll { border: 0; padding: 0; background: none; cursor: pointer; }
+button.badge-platz--voll:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.badge-gezeigt { margin: 0; display: grid; justify-items: center; gap: var(--space-2xs); width: 6.5rem; text-align: center; }
+.badge-gezeigt figcaption { font-size: var(--text-xs); color: var(--color-ink-2); line-height: 1.25; }
+.profil-badges .badge-plaetze { margin-bottom: var(--space-md); }
+
+.dialog--badges { width: min(40rem, calc(100vw - 2 * var(--space-md))); }
+.badge-auswahl { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); max-height: 46vh; overflow: auto; }
+.badge-wahl { width: 100%; display: grid; justify-items: center; gap: 4px; padding: var(--space-sm) var(--space-xs); border: 0; border-radius: var(--radius-stock); background: var(--color-paper-2); color: var(--color-ink); cursor: pointer; text-align: center; }
+.badge-wahl.ist-an { background: var(--grain), var(--color-card); box-shadow: inset 0 0 0 2px var(--color-ink); }
+.badge-wahl:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.badge-wahl__name { font: 600 var(--text-sm)/1.2 var(--font-display); }
+.badge-wahl__art { font-size: var(--text-xs); color: var(--color-muted); }
+
+/* ---------- Meldung beim Freischalten ---------- */
+.erfolg-meldung {
+  position: fixed; left: 50%; bottom: calc(var(--nav-h, 0px) + var(--space-md)); z-index: var(--z-toast);
+  display: flex; align-items: center; gap: var(--space-sm); width: min(26rem, calc(100vw - 2 * var(--space-md)));
+  padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card);
+  background: var(--grain), var(--color-card); color: var(--color-ink); text-decoration: none;
+  box-shadow: inset 0 0 0 2px var(--color-rule), var(--shadow-card);
+  translate: -50% 20px; opacity: 0; transition: translate var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+}
+.erfolg-meldung.ist-da { translate: -50% 0; opacity: 1; }
+.erfolg-meldung__text { display: grid; flex: 1; min-width: 0; }
+.erfolg-meldung__ueber { font-size: var(--text-xs); color: var(--color-muted); }
+.erfolg-meldung__name { font: 600 var(--text-md)/1.25 var(--font-display); }
+@media (prefers-reduced-motion: reduce) { .erfolg-meldung { transition: none; } }
+
+@media (max-width: 40rem) {
+  .erfolge-kopf__zahlen dd { font-size: var(--text-lg); white-space: nowrap; }
+  .erfolg { padding: var(--space-sm); gap: var(--space-sm); }
+  .medaille--g-gross { --g: 52px; }
+  .badge-gezeigt { width: 5.5rem; }
+}
+
+/* Dunkle App-Designs */
+html[data-design="tafel"] .medaille, html[data-design="nacht"] .medaille { color: oklch(20% 0.014 255); }
