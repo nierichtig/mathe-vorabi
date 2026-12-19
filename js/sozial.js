@@ -153,8 +153,30 @@
     return huelle;
   }
 
+  // Bild für anonyme Fragen: Fragezeichen statt Initiale.
+  function anonymBild(groesse) {
+    const el = K().el;
+    return el("span", { class: "avatar avatar--anonym", style: "--avatar:" + (groesse || 40) + "px" }, [
+      el("span", { class: "avatar__initiale", "aria-hidden": "true", text: "?" })
+    ]);
+  }
+
+  // ---------- Anonyme Fragen (supabase/11-erklaeren-dm.sql) ----------
+  let anonymFaeden = null;
+  let anonymGeladen = null;
+  function anonymLaden(neu) {
+    const k = K();
+    if (!k.online || !k.nutzer() || !k.nutzer().id) return Promise.resolve([]);
+    if (anonymGeladen && !neu) return anonymGeladen;
+    anonymGeladen = k.sb.rpc("anonym_laden").then(function (a) {
+      anonymFaeden = a.error ? [] : (a.data || []);
+      return anonymFaeden;
+    }, function () { anonymFaeden = []; return anonymFaeden; });
+    return anonymGeladen;
+  }
+
   function personAusZeile(r) {
-    return { id: r.id, name: r.name, xp: r.xp, avatarPfad: r.avatar_pfad, ausgeruestet: r.ausgeruestet, streak: effektiveStreak(r.streak, r.letzter_lerntag, r.streak_schutz), laengste: r.laengste_streak || 0 };
+    return { id: r.id, name: r.name, xp: r.xp, avatarPfad: r.avatar_pfad, ausgeruestet: r.ausgeruestet, streak: effektiveStreak(r.streak, r.letzter_lerntag, r.streak_schutz), laengste: r.laengste_streak || 0, dmModus: r.dm_modus || "alle", dmAnonym: r.dm_anonym !== false };
   }
 
   function personenLaden(neu) {
@@ -339,8 +361,12 @@
 
   async function ungelesenLaden() {
     const k = K();
-    const a = await k.sb.from("nachrichten").select("id", { count: "exact", head: true }).eq("an", k.nutzer().id).is("gelesen_am", null);
-    if (!a.error) { ungelesen = a.count || 0; badge(); }
+    const [a, f] = await Promise.all([
+      k.sb.from("nachrichten").select("id", { count: "exact", head: true }).eq("an", k.nutzer().id).is("gelesen_am", null),
+      anonymLaden(true)
+    ]);
+    const anon = f.reduce(function (s, x) { return s + x.nachrichten.filter(function (n) { return !n.eigen && !n.gelesen_am; }).length; }, 0);
+    if (!a.error) { ungelesen = (a.count || 0) + anon; badge(); }
   }
 
   function angemeldet() {
@@ -382,6 +408,8 @@
     personen = new Map();
     personenGeladen = null;
     alleNachrichten = null;
+    anonymFaeden = null;
+    anonymGeladen = null;
     badge();
     const z = document.getElementById("kopf-profil");
     if (z) z.replaceChildren();
@@ -392,6 +420,7 @@
     if (!a || typeof a !== "object" || typeof a.frage !== "string") return null;
     if (a.typ === "mc" && Array.isArray(a.optionen) && a.optionen.every(function (o) { return typeof o === "string"; }) && Number.isInteger(a.richtig)) return a;
     if (a.typ === "zahl" && typeof a.loesung === "number" && typeof a.toleranz === "number") return a;
+    if (a.typ === "text" && typeof a.loesung === "string" && Array.isArray(a.antworten) && a.antworten.every(function (o) { return typeof o === "string"; })) return a;
     return null;
   }
 
@@ -422,10 +451,16 @@
     const form = el("form", { class: "aufgabe", novalidate: "" });
     let lies;
     if (a.typ === "mc") {
-      form.append(el("fieldset", { class: "optionen" }, [el("legend", { class: "visually-hidden", text: "Antwort wählen" })].concat(a.optionen.map(function (o, i) {
-        return el("label", { class: "option", for: nr + "-" + i }, [el("input", { type: "radio", name: nr, id: nr + "-" + i, value: String(i) }), k.mathe(o)]);
+      // Gemischt, weil die richtige Antwort in den Daten oft vorne steht.
+      const reihe = k.mischen ? k.mischen(a.optionen.map(function (_, i) { return i; })) : a.optionen.map(function (_, i) { return i; });
+      form.append(el("fieldset", { class: "optionen" }, [el("legend", { class: "visually-hidden", text: "Antwort wählen" })].concat(reihe.map(function (i) {
+        return el("label", { class: "option", for: nr + "-" + i }, [el("input", { type: "radio", name: nr, id: nr + "-" + i, value: String(i) }), k.mathe(a.optionen[i])]);
       }))));
       lies = function () { const r = form.querySelector("input:checked"); return r ? Number(r.value) : null; };
+    } else if (a.typ === "text") {
+      const inp = el("input", { type: "text", id: nr + "-t", autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
+      form.append(el("div", { class: "feld" }, [el("label", { for: nr + "-t", text: "Deine Eingabe" }), inp]));
+      lies = function () { const v = inp.value.trim(); return v ? v : null; };
     } else {
       const inp = el("input", { type: "text", inputmode: "decimal", id: nr + "-z", autocomplete: "off" });
       // Viele Handy-Zahlentastaturen haben kein Minus: eigene Taste, die das Vorzeichen wechselt.
@@ -443,8 +478,11 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       const antwort = lies();
-      if (antwort === null) { hilfe.textContent = a.typ === "mc" ? "Wähle zuerst eine Antwort." : "Gib eine Zahl ein, zum Beispiel 1,61."; hilfe.classList.add("ist-fehler"); return; }
-      const richtig = a.typ === "mc" ? antwort === a.richtig : Math.abs(antwort - a.loesung) <= a.toleranz + 1e-9;
+      if (antwort === null) { hilfe.textContent = a.typ === "mc" ? "Wähle zuerst eine Antwort." : a.typ === "text" ? "Tippe zuerst etwas ein." : "Gib eine Zahl ein, zum Beispiel 1,61."; hilfe.classList.add("ist-fehler"); return; }
+      const norm = function (t) { return String(t).toLowerCase().replace(/\s+/g, "").replace(/[−–]/g, "-"); };
+      const richtig = a.typ === "mc" ? antwort === a.richtig
+        : a.typ === "text" ? a.antworten.concat([a.loesung]).some(function (x) { return norm(x) === norm(antwort); })
+        : Math.abs(antwort - a.loesung) <= a.toleranz + 1e-9;
       form.querySelectorAll("input, .vorzeichen").forEach(function (i) { i.disabled = true; });
       if (a.typ === "mc") form.querySelectorAll(".option").forEach(function (l) {
         const v = Number(l.querySelector("input").value);
@@ -452,68 +490,111 @@
       });
       hilfe.textContent = "";
       knopf.remove();
-      form.append(el("p", { class: "urteil " + (richtig ? "urteil--richtig" : "urteil--falsch"), role: "status", text: richtig ? "Richtig." : "Leider nicht." }));
+      form.append(el("p", { class: "urteil " + (richtig ? "urteil--richtig" : "urteil--falsch"), role: "status", text: richtig ? "Richtig." : a.typ === "text" ? "Leider nicht. Richtig wäre: " + a.loesung : "Leider nicht." }));
       if (typeof a.weg === "string") form.append(el("div", { class: "weg" }, [el("h3", { text: "Lösungsweg" }), k.mathe(a.weg, "p")]));
     });
     return form;
   }
 
+  // Aufgabe aus Lernpfad, Feed, Duell (mc/zahl) oder Rechner-Training (wahl/tippen/bauen) einfrieren.
   function schnappschuss(a, thema) {
-    const s = { thema: thema && thema.titel, themaId: thema && thema.id, typ: a.typ, frage: a.frage, weg: a.weg };
-    if (a.typ === "mc") { s.optionen = a.optionen; s.richtig = a.richtig; }
-    else { s.loesung = a.loesung; s.toleranz = a.toleranz; }
+    const s = { thema: thema && thema.titel, themaId: thema && thema.id, frage: a.frage, weg: a.weg || a.erklaerung || a.tipp };
+    if (a.typ === "mc") { s.typ = "mc"; s.optionen = a.optionen; s.richtig = a.richtig; }
+    else if (a.typ === "wahl") { s.typ = "mc"; s.optionen = a.optionen; s.richtig = Number.isInteger(a.richtig) ? a.richtig : 0; }
+    else if (a.typ === "tippen") { s.typ = "text"; s.loesung = a.loesung || (a.antworten || [])[0]; s.antworten = a.antworten || []; }
+    else if (a.typ === "bauen" && Array.isArray(a.teile)) { s.typ = "text"; s.loesung = a.teile.join(""); s.antworten = []; }
+    else { s.typ = "zahl"; s.loesung = a.loesung; s.toleranz = a.toleranz || 0.001; }
+    if (typeof s.weg !== "string") delete s.weg;
     return s;
   }
 
-  function teilenKnopf(a, thema) {
+  // Knopf "Teilen" unter einer Aufgabe: schickt sie per DM, mit Frage, auf Wunsch anonym.
+  function teilenKnopf(a, thema, klasse) {
     const k = K();
-    if (!k || !k.online || !k.nutzer() || !aufgabeAusSchnappschuss(schnappschuss(a, thema))) return null;
-    return k.el("button", { class: "btn btn--quiet", type: "button", text: "Aufgabe teilen", onclick: function () { teilenDialog(a, thema); } });
+    if (!k || !k.online || !k.nutzer() || !k.nutzer().id || !aufgabeAusSchnappschuss(schnappschuss(a, thema))) return null;
+    return k.el("button", { class: klasse || "btn btn--quiet btn--klein", type: "button", text: "Teilen oder fragen", onclick: function () { frageDialog({ aufgabe: schnappschuss(a, thema) }); } });
   }
+  function teilenDialog(a, thema) { frageDialog({ aufgabe: schnappschuss(a, thema) }); }
 
-  function teilenDialog(a, thema) {
+  // o: { aufgabe?: Schnappschuss, an?: uuid, anonym?: boolean }
+  function frageDialog(o) {
     const k = K(), el = k.el;
+    o = o || {};
     const ich = k.nutzer().id;
-    const auswahl = el("select", { id: "teilen-an", required: "" }, [el("option", { value: "", text: "Wird geladen …" })]);
-    const text = el("textarea", { id: "teilen-text", rows: "3", maxlength: "1000", placeholder: "Zum Beispiel: Wie kommt man hier auf die Lösung?" });
+    const auswahl = el("select", { id: "frage-an", required: "" }, [el("option", { value: "", text: "Wird geladen …" })]);
+    const text = el("textarea", { id: "frage-text", rows: "3", maxlength: "1000", placeholder: o.aufgabe ? "Zum Beispiel: Wie kommt man hier auf die Lösung?" : "Deine Frage" });
+    const anonym = el("input", { type: "checkbox", id: "frage-anonym", class: "schalter__eingabe" });
+    anonym.checked = !!o.anonym;
+    const anonymHinweis = el("p", { class: "feld__hilfe", "aria-live": "polite" });
     const meldung = el("p", { class: "feld__hilfe", "aria-live": "polite" });
     const senden = el("button", { class: "btn btn--primary", type: "submit", text: "Senden" });
     const abbrechen = el("button", { class: "btn btn--quiet", type: "button", text: "Abbrechen", onclick: function () { dlg.close(); } });
+    const titel = o.aufgabe ? "Aufgabe teilen" : o.anonym ? "Anonyme Frage" : "Frage stellen";
+    const karte = o.aufgabe ? aufgabeKarte(o.aufgabe) : null;
+    if (karte) { const ak = karte.querySelector(".aktionen"); if (ak) ak.remove(); }
     const form = el("form", { class: "dialog__form", novalidate: "" }, [
-      el("h2", { id: "teilen-titel", text: "Aufgabe teilen" }),
-      aufgabeKarte(schnappschuss(a, thema)),
-      el("div", { class: "feld feld--breit" }, [el("label", { for: "teilen-an", text: "An" }), auswahl]),
-      el("div", { class: "feld feld--breit" }, [el("label", { for: "teilen-text", text: "Nachricht (freiwillig)" }), text]),
+      el("h2", { id: "frage-titel", text: titel }),
+      karte,
+      el("div", { class: "feld feld--breit" }, [el("label", { for: "frage-an", text: "An" }), auswahl]),
+      el("div", { class: "feld feld--breit" }, [el("label", { for: "frage-text", text: o.aufgabe ? "Frage oder Nachricht (freiwillig)" : "Frage" }), text]),
+      el("label", { class: "schalter", for: "frage-anonym" }, [anonym, el("span", { class: "schalter__bahn", "aria-hidden": "true" }), el("span", { text: "Anonym senden" })]),
+      anonymHinweis,
       meldung,
       el("div", { class: "aktionen" }, [senden, abbrechen])
     ]);
-    form.querySelector(".geteilt .aktionen").remove();
-    const dlg = el("dialog", { class: "dialog", "aria-labelledby": "teilen-titel" }, [form]);
+    const dlg = el("dialog", { class: "dialog", "aria-labelledby": "frage-titel" }, [form]);
     dlg.addEventListener("close", function () { dlg.remove(); });
     document.body.append(dlg);
     dlg.showModal();
 
+    function hinweis() {
+      const p = personen.get(auswahl.value);
+      anonymHinweis.classList.remove("ist-fehler");
+      if (anonym.checked && p && !p.dmAnonym) { anonymHinweis.classList.add("ist-fehler"); anonymHinweis.textContent = p.name + " nimmt keine anonymen Fragen an."; }
+      else anonymHinweis.textContent = anonym.checked ? "Die andere Person sieht deinen Namen nicht und kann trotzdem antworten." : "";
+    }
+    anonym.addEventListener("change", hinweis);
+    auswahl.addEventListener("change", hinweis);
+
     personenLaden().then(function (p) {
       const andere = Array.from(p.values()).filter(function (x) { return x.id !== ich; });
       auswahl.replaceChildren.apply(auswahl, [el("option", { value: "", text: andere.length ? "Person wählen" : "Noch niemand sonst im Kurs" })]
-        .concat(andere.map(function (x) { return el("option", { value: x.id, text: x.name }); })));
-      if (chatPartner && p.has(chatPartner)) auswahl.value = chatPartner;
-      auswahl.focus();
+        .concat(andere.map(function (x) {
+          const zu = x.dmModus === "niemand";
+          return el("option", { value: x.id, text: x.name + (zu ? " (keine Nachrichten)" : ""), disabled: zu ? "" : null });
+        })));
+      const vor = o.an || (chatPartner && p.has(chatPartner) ? chatPartner : null);
+      if (vor && p.has(vor) && p.get(vor).dmModus !== "niemand") auswahl.value = vor;
+      hinweis();
+      (auswahl.value ? text : auswahl).focus();
     }).catch(function (f) { meldung.textContent = k.fehlerText(f); meldung.classList.add("ist-fehler"); });
 
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       meldung.classList.add("ist-fehler");
-      if (!auswahl.value) { meldung.textContent = "Wähle aus, wem du die Aufgabe schickst."; auswahl.focus(); return; }
+      if (!auswahl.value) { meldung.textContent = "Wähle aus, wem du schreibst."; auswahl.focus(); return; }
+      const inhalt = text.value.trim() || null;
+      if (!o.aufgabe && !inhalt) { meldung.textContent = "Schreib deine Frage."; text.focus(); return; }
       senden.disabled = true;
       senden.setAttribute("aria-busy", "true");
-      const antwort = await k.sb.from("nachrichten").insert({ an: auswahl.value, text: text.value.trim() || null, aufgabe: schnappschuss(a, thema) });
+      let fehler = null, fadenId = null;
+      if (anonym.checked) {
+        const r = await k.sb.rpc("anonym_senden", { p_faden: null, p_an: auswahl.value, p_text: inhalt, p_aufgabe: o.aufgabe || null });
+        fehler = r.error; fadenId = r.data;
+        anonymGeladen = null;
+      } else {
+        const r = await k.sb.from("nachrichten").insert({ an: auswahl.value, text: inhalt, aufgabe: o.aufgabe || null }).select().single();
+        fehler = r.error;
+        if (!fehler && r.data) nachrichtMerken(r.data);
+      }
       senden.removeAttribute("aria-busy");
-      if (antwort.error) { senden.disabled = false; meldung.textContent = k.fehlerText(antwort.error); return; }
+      if (fehler) { senden.disabled = false; meldung.textContent = k.fehlerText(fehler); return; }
       const name = personen.get(auswahl.value) ? personen.get(auswahl.value).name : "";
       meldung.classList.remove("ist-fehler");
-      meldung.textContent = "Geschickt" + (name ? " an " + name : "") + ".";
-      setTimeout(function () { if (dlg.open) dlg.close(); }, 900);
+      meldung.replaceChildren("Geschickt" + (name ? " an " + name : "") + (anonym.checked ? ", anonym" : "") + ". ",
+        el("a", { href: anonym.checked ? "#chat-anon-" + fadenId : "#chat-" + auswahl.value, text: "Zum Chat", onclick: function () { dlg.close(); } }));
+      senden.hidden = true;
+      abbrechen.textContent = "Schließen";
     });
   }
 
@@ -564,6 +645,7 @@
           el("h2", { id: "wahl-titel", text: "Neue Nachricht" }),
           el("button", { class: "btn btn--quiet btn--klein", type: "button", text: "Schließen", onclick: function () { dlg.close(); } })
         ]),
+        el("button", { class: "btn btn--klein dm__anonym-knopf", type: "button", onclick: function () { dlg.close(); frageDialog({ anonym: true }); } }, [anonymBild(28), "Anonyme Frage stellen"]),
         liste
       ])
     ]);
@@ -575,7 +657,7 @@
       if (!andere.length) { liste.replaceChildren(el("li", { class: "laden", text: "Noch niemand sonst aus dem Kurs hat ein Konto." })); return; }
       liste.replaceChildren.apply(liste, andere.map(function (x) {
         return el("li", null, [el("a", { class: "dm__wahlzeile", href: "#chat-" + x.id, onclick: function () { dlg.close(); } }, [
-          avatar(x, 44), el("span", { class: "dm__name", text: x.name })
+          avatar(x, 44), el("span", { class: "dm__name", text: x.name }), x.dmModus === "niemand" ? el("span", { class: "dm__unter", text: "keine Nachrichten" }) : null
         ])]);
       }));
       const erstes = liste.querySelector("a");
@@ -589,6 +671,7 @@
     if (!k.online) return nurOnline("Nachrichten");
     const ich = k.nutzer().id;
     if (partnerId === ich) { location.hash = "#profil"; return; }
+    const anonId = partnerId && /^anon-\d+$/.test(partnerId) ? Number(partnerId.slice(5)) : null;
     chatPartner = partnerId;
     chatAnhaengen = null;
     chatGelesen = null;
@@ -607,27 +690,38 @@
         return;
       }
       const g = gespraecheAus(alleNachrichten, ich);
-      ungelesen = Array.from(g.values()).reduce(function (s, x) { return s + x.neu; }, 0);
+      const eintraege = Array.from(g.entries()).map(function (e) {
+        const person = personen.get(e[0]) || { name: "Unbekannt" };
+        return { schluessel: e[0], href: "#chat-" + e[0], name: person.name, bild: avatar(person, 52), eigen: e[1].letzte.von === ich, letzte: e[1].letzte, neu: e[1].neu };
+      }).concat((anonymFaeden || []).filter(function (f) { return f.nachrichten.length; }).map(function (f) {
+        const letzte = f.nachrichten[f.nachrichten.length - 1];
+        const partner = f.ich_frage ? personen.get(f.partner) || { name: "Unbekannt" } : null;
+        return {
+          schluessel: "anon-" + f.id, href: "#chat-anon-" + f.id,
+          name: f.ich_frage ? partner.name + " (anonym gefragt)" : "Anonyme Frage",
+          bild: f.ich_frage ? avatar(partner, 52) : anonymBild(52), eigen: letzte.eigen, letzte: letzte,
+          neu: f.nachrichten.filter(function (n) { return !n.eigen && !n.gelesen_am; }).length
+        };
+      })).sort(function (a, b) { return new Date(b.letzte.gesendet_am) - new Date(a.letzte.gesendet_am); });
+      ungelesen = eintraege.reduce(function (s, x) { return s + x.neu; }, 0);
       badge();
-      if (!g.size) {
+      if (!eintraege.length) {
         liste.replaceChildren(el("li", { class: "dm__leer" }, [
           el("p", { text: "Noch keine Unterhaltungen." }),
           el("button", { class: "btn btn--primary", type: "button", text: "Nachricht schreiben", onclick: function () { personWaehlen(ich); } })
         ]));
         return;
       }
-      liste.replaceChildren.apply(liste, Array.from(g.entries()).map(function (e) {
-        const person = personen.get(e[0]) || { name: "Unbekannt" };
-        const x = e[1];
-        const aktuell = e[0] === partnerId;
-        const attrs = { class: "dm__gespraech" + (x.neu ? " ist-neu" : ""), href: "#chat-" + e[0] };
+      liste.replaceChildren.apply(liste, eintraege.map(function (x) {
+        const aktuell = x.schluessel === partnerId;
+        const attrs = { class: "dm__gespraech" + (x.neu ? " ist-neu" : ""), href: x.href };
         if (aktuell) attrs["aria-current"] = "page";
         return el("li", null, [el("a", attrs, [
-          avatar(person, 52),
+          x.bild,
           el("span", { class: "dm__gtext" }, [
-            el("span", { class: "dm__name", text: person.name }),
+            el("span", { class: "dm__name", text: x.name }),
             el("span", { class: "dm__vorschau" }, [
-              el("span", { class: "dm__vorschautext" }, [x.letzte.von === ich ? "Du: " : "", vorschau(x.letzte)]),
+              el("span", { class: "dm__vorschautext" }, [x.eigen ? "Du: " : "", vorschau(x.letzte)]),
               el("span", { class: "dm__trenner", "aria-hidden": "true", text: "·" }),
               el("span", { class: "dm__wann", text: wann(x.letzte.gesendet_am) })
             ])
@@ -647,17 +741,18 @@
       chat.append(el("div", { class: "dm__platzhalter" }, [
         el("span", { class: "dm__platzhalter-icon" }, [icon(ICON_SENDEN)]),
         el("p", { class: "dm__platzhalter-titel", text: "Deine Nachrichten" }),
-        el("p", { text: "Schreib jemandem aus dem Kurs oder schick eine Aufgabe zum Knobeln." }),
+        el("p", { text: "Schreib jemandem aus dem Kurs, schick eine Aufgabe zum Knobeln oder stell eine Frage, auch anonym." }),
         el("button", { class: "btn btn--primary", type: "button", text: "Nachricht schreiben", onclick: function () { personWaehlen(ich); } })
       ]));
     } else {
-      chatAufbauen(chat, partnerId, ich);
+      chatAufbauen(chat, partnerId, ich, anonId);
     }
 
     zeichneListe();
     Promise.all([
       personenLaden(true),
-      k.sb.from("nachrichten").select("id, von, an, text, aufgabe, gesendet_am, gelesen_am").order("gesendet_am", { ascending: false }).limit(500)
+      k.sb.from("nachrichten").select("id, von, an, text, aufgabe, gesendet_am, gelesen_am").order("gesendet_am", { ascending: false }).limit(500),
+      anonymLaden()
     ]).then(function (r) {
       if (r[1].error) throw r[1].error;
       alleNachrichten = r[1].data;
@@ -672,9 +767,9 @@
     catch (e) { return false; }
   }
 
-  function chatAufbauen(chat, partnerId, ich) {
+  function chatAufbauen(chat, partnerId, ich, anonId) {
     const k = K(), el = k.el;
-    const kopfPerson = el("a", { class: "dm__person", href: "#person-" + partnerId }, [
+    const kopfPerson = el(anonId ? "span" : "a", { class: "dm__person", href: anonId ? null : "#person-" + partnerId }, [
       el("span", { class: "avatar", style: "--avatar:40px" }),
       el("span", { class: "dm__gtext" }, [el("span", { class: "dm__name", text: " " }), el("span", { class: "dm__unter", text: " " })])
     ]);
@@ -731,7 +826,7 @@
         class: "dm__zeile " + (eigen ? "dm__zeile--eigen" : "dm__zeile--fremd") + (fortsetzung ? "" : " ist-anfang") + " ist-ende" + (n.aufgabe ? " hat-aufgabe" : ""),
         "data-id": String(n.id)
       }, [
-        eigen ? null : el("span", { class: "dm__miniavatar" }, [avatar(person, 28)]),
+        eigen ? null : el("span", { class: "dm__miniavatar" }, [n.von === "anonym" ? anonymBild(28) : avatar(person, 28)]),
         el("div", { class: "dm__blase" + (inhalt.length === 1 && inhalt[0].classList.contains("dm__text--emoji") ? " dm__blase--emoji" : ""), title: zeitFormat.format(new Date(n.gesendet_am)) }, [
           el("span", { class: "visually-hidden", text: (eigen ? "Du" : person.name) + ", " + zeitFormat.format(new Date(n.gesendet_am)) + ": " })
         ].concat(inhalt))
@@ -773,6 +868,15 @@
       if (!inhalt) { text.focus(); return; }
       senden.disabled = true;
       meldung.textContent = "";
+      if (anonId) {
+        const r = await k.sb.rpc("anonym_senden", { p_faden: anonId, p_an: null, p_text: inhalt, p_aufgabe: null });
+        if (r.error) { meldung.textContent = k.fehlerText(r.error); senden.disabled = false; return; }
+        text.value = "";
+        groesse();
+        await anonymNeuLaden();
+        text.focus();
+        return;
+      }
       const a = await k.sb.from("nachrichten").insert({ an: partnerId, text: inhalt }).select().single();
       if (a.error) { meldung.textContent = k.fehlerText(a.error); senden.disabled = false; return; }
       text.value = "";
@@ -780,12 +884,65 @@
       chatAnhaengen(a.data);
       text.focus();
     }
+
+    // Anonyme Fäden: Nachrichten in die Form der normalen bringen. Die andere Seite heißt "anonym",
+    // wenn ich gefragt wurde, sonst ist es die Person, die ich anonym gefragt habe.
+    function anonymZuNachrichten(f) {
+      return f.nachrichten.map(function (n) {
+        return { id: "a" + n.id, von: n.eigen ? ich : (f.ich_frage ? f.partner : "anonym"), an: n.eigen ? "x" : ich, text: n.text, aufgabe: n.aufgabe, gesendet_am: n.gesendet_am, gelesen_am: n.gelesen_am };
+      });
+    }
+    let anonTimer = null;
+    async function anonymNeuLaden() {
+      const liste = await anonymLaden(true);
+      if (chatPartner !== partnerId) { clearInterval(anonTimer); return; }
+      const f = liste.find(function (x) { return x.id === anonId; });
+      if (!f) return;
+      anonymZuNachrichten(f).forEach(function (n) { if (!verlauf.querySelector('[data-id="' + n.id + '"]')) { anhaengen(n); nachUnten(); } else if (n.von === ich && n.gelesen_am && letzteEigene && letzteEigene.id === n.id) { letzteEigene = n; gesehenZeigen(); } });
+      if (f.nachrichten.some(function (n) { return !n.eigen && !n.gelesen_am; })) {
+        k.sb.rpc("anonym_gelesen", { p_faden: anonId }).then(function () {
+          f.nachrichten.forEach(function (n) { if (!n.eigen) n.gelesen_am = n.gelesen_am || new Date().toISOString(); });
+          if (listeNeuZeichnen) listeNeuZeichnen();
+        });
+      }
+      if (listeNeuZeichnen) listeNeuZeichnen();
+    }
     form.addEventListener("submit", function (e) { e.preventDefault(); abschicken(); });
     text.addEventListener("keydown", function (e) {
       if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); abschicken(); }
     });
 
     verlauf.append(el("li", { class: "laden dm__chatleer", text: "Wird geladen …" }));
+    if (anonId) {
+      Promise.all([personenLaden(), anonymLaden(true)]).then(function (r) {
+        if (chatPartner !== partnerId) return;
+        const f = r[1].find(function (x) { return x.id === anonId; });
+        if (!f) {
+          verlauf.replaceChildren(el("li", { class: "dm__chatleer", text: "Diese Frage gibt es nicht mehr." }));
+          form.hidden = true;
+          return;
+        }
+        const partner = f.ich_frage ? r[0].get(f.partner) || { name: "Unbekannt" } : null;
+        kopfPerson.replaceChildren(f.ich_frage ? avatar(partner, 40) : anonymBild(40), el("span", { class: "dm__gtext" }, [
+          el("span", { class: "dm__name", text: f.ich_frage ? partner.name : "Anonyme Frage" }),
+          el("span", { class: "dm__unter", text: f.ich_frage ? "Du fragst anonym. " + partner.name + " sieht deinen Namen nicht." : "Du siehst nicht, wer fragt. Deine Antwort kommt trotzdem an." })
+        ]));
+        document.title = "Anonyme Frage – Mathe-Vorabi";
+        verlauf.replaceChildren();
+        anonymNeuLaden();
+        anonTimer = setInterval(function () { if (chatPartner !== partnerId) { clearInterval(anonTimer); return; } if (document.visibilityState === "visible") anonymNeuLaden(); }, 8000);
+        if (window.matchMedia("(pointer: fine)").matches) text.focus({ preventScroll: true });
+      }).catch(function (f) { verlauf.replaceChildren(el("li", null, [fehlerBlock(f, function () { ansichtPostfach(partnerId); })])); });
+      return;
+    }
+    // Darf ich hier schreiben? (DM-Einstellungen der anderen Person, supabase/11-erklaeren-dm.sql)
+    k.sb.rpc("dm_darf", { p_an: partnerId }).then(function (a) {
+      if (a.error || !a.data || a.data.normal !== false || chatPartner !== partnerId) return;
+      const p = personen.get(partnerId);
+      form.hidden = true;
+      meldung.classList.remove("ist-fehler");
+      meldung.textContent = (p ? p.name : "Diese Person") + " empfängt gerade keine Nachrichten von dir.";
+    });
     Promise.all([
       personenLaden(),
       k.sb.from("nachrichten").select("id, von, an, text, aufgabe, gesendet_am, gelesen_am")
@@ -831,7 +988,7 @@
   const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
   function route(h) {
     let m;
-    m = h.match(new RegExp("^chat-(" + UUID + ")$"));
+    m = h.match(new RegExp("^chat-(" + UUID + "|anon-\\d+)$"));
     const postfach = h === "nachrichten" || !!m;
     document.body.classList.toggle("ist-postfach", postfach && K().online);
     const leiste = document.querySelector(".topbar");
@@ -854,6 +1011,10 @@
     streakHinweis: streakHinweis,
     effektiveStreak: effektiveStreak,
     teilenKnopf: teilenKnopf,
+    teilenDialog: teilenDialog,
+    frageDialog: frageDialog,
+    personenLaden: personenLaden,
+    anonymBild: anonymBild,
     avatar: avatar,
     flamme: flamme,
     kopfProfil: kopfProfil,

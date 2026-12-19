@@ -640,7 +640,8 @@
           el("p", { class: "urteil", text: richtig ? "Richtig" + (xp ? ", +" + xp + " XP" : "") : "Nicht ganz" }),
           hinweis ? el("p", { class: "rechner-urteil__hinweis", text: hinweis }) : null,
           (a.typ !== "wahl" || istCode(loesung)) ? bildschirm([{ ein: loesung, aus: "" }]).knoten : null,
-          k.mathe(a.erklaerung, "p")
+          k.mathe(a.erklaerung, "p"),
+          window.MatheSozial ? window.MatheSozial.teilenKnopf(a, { titel: "Taschenrechner" + (x.b && x.b.titel ? " · " + x.b.titel : ""), id: null }) : null
         ].filter(Boolean));
         const weiter = el("button", { class: "btn btn--primary", type: "button", text: nr + 1 < aufgaben.length ? "Weiter" : "Auswerten", onclick: function () { nr++; zeige(); } });
         aktionen.replaceChildren(weiter);

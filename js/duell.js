@@ -590,7 +590,7 @@
         form.insertBefore(el("p", { class: "urteil " + (richtig ? "urteil--richtig" : "urteil--falsch"), role: "status",
           text: richtig ? "Richtig." : antwort == null ? "Zeit abgelaufen." : "Leider falsch." }), aktionenZeile);
         form.insertBefore(el("div", { class: "weg" }, [el("h3", { text: "Lösungsweg" }), k.mathe(a.weg, "p")]), aktionenZeile);
-        aktionenZeile.replaceChildren(weiter);
+        aktionenZeile.replaceChildren(weiter, window.MatheSozial ? window.MatheSozial.teilenKnopf(a, null) : null);
         weiter.focus();
       }
 

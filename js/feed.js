@@ -245,7 +245,8 @@
       const loesung = a.typ === "zahl" && !richtig ? " Lösung: " + komma(a.loesung, 4) + "." : "";
       ergebnis.replaceChildren(
         el("p", { class: "feed-ergebnis__urteil" }, [richtig ? "Richtig!" : "Leider falsch." + loesung, " ", xpText]),
-        a.weg ? M.mathe(a.weg, "p") : null
+        a.weg ? M.mathe(a.weg, "p") : null,
+        window.MatheSozial ? window.MatheSozial.teilenKnopf(a, x.einheit ? { titel: x.einheit.titel, id: x.einheit.id } : null) : null
       );
       verbuchen(x.id, richtig, xpText);
     });

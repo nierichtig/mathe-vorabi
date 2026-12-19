@@ -639,6 +639,69 @@
       privatMeldung.textContent = privat.checked ? "Nur du siehst jetzt deinen Kalender und deine Statistik." : "Alle im Kurs sehen deinen Kalender und deine Statistik.";
     });
 
+    // Nachrichten: wer darf mir schreiben (supabase/11-erklaeren-dm.sql)
+    const dmMeldung = el("p", { class: "feld__hilfe", "aria-live": "polite" });
+    const dmModi = [["alle", "Alle aus dem Kurs"], ["ausgewaehlte", "Alle außer ausgewählten Personen"], ["niemand", "Niemand"]];
+    const dmRadios = dmModi.map(function (m) { return el("input", { type: "radio", name: "dm-modus", id: "dm-" + m[0], value: m[0], disabled: "" }); });
+    const dmListe = el("ul", { class: "dm-sperrliste", "aria-label": "Personen, die dir nicht schreiben dürfen" });
+    const dmListeHuelle = el("div", { class: "dm-sperren", hidden: "" }, [el("p", { class: "dm-sperren__titel", text: "Diese Personen dürfen dir nicht schreiben:" }), dmListe]);
+    const dmAnonym = el("input", { type: "checkbox", id: "dm-anonym", class: "schalter__eingabe", disabled: "" });
+    function dmFehler(f) {
+      dmMeldung.classList.add("ist-fehler");
+      dmMeldung.textContent = istOhneSkript(f) || /dm_modus|dm_anonym|dm_sperren/.test((f && f.message) || "") ? "Dafür muss Tristan supabase/11-erklaeren-dm.sql in Supabase ausführen." : k.fehlerText(f);
+    }
+    function dmModusSetzen(modus) { dmListeHuelle.hidden = modus !== "ausgewaehlte"; }
+    dmRadios.forEach(function (r) {
+      r.addEventListener("change", async function () {
+        if (!r.checked) return;
+        dmMeldung.classList.remove("ist-fehler");
+        dmModusSetzen(r.value);
+        const a = await k.sb.from("profile").update({ dm_modus: r.value }).eq("id", k.nutzer().id);
+        if (a.error) return dmFehler(a.error);
+        S().personenNeu();
+        dmMeldung.textContent = r.value === "alle" ? "Alle aus dem Kurs können dir schreiben." : r.value === "niemand" ? "Niemand kann dir jetzt neue Nachrichten schicken." : "Hake an, wer dir nicht schreiben darf.";
+      });
+    });
+    dmAnonym.addEventListener("change", async function () {
+      dmMeldung.classList.remove("ist-fehler");
+      const a = await k.sb.from("profile").update({ dm_anonym: dmAnonym.checked }).eq("id", k.nutzer().id);
+      if (a.error) { dmAnonym.checked = !dmAnonym.checked; return dmFehler(a.error); }
+      S().personenNeu();
+      dmMeldung.textContent = dmAnonym.checked ? "Andere können dir anonyme Fragen schicken." : "Anonyme Fragen sind jetzt aus.";
+    });
+    function dmLaden() {
+      Promise.all([
+        k.sb.from("profile").select("dm_modus, dm_anonym").eq("id", k.nutzer().id).maybeSingle(),
+        k.sb.from("dm_sperren").select("gesperrt"),
+        S().personenLaden ? S().personenLaden(true) : Promise.resolve(new Map())
+      ]).then(function (r) {
+        if (r[0].error) return dmFehler(r[0].error);
+        if (r[1].error) return dmFehler(r[1].error);
+        const modus = (r[0].data && r[0].data.dm_modus) || "alle";
+        dmRadios.forEach(function (x) { x.disabled = false; x.checked = x.value === modus; });
+        dmAnonym.disabled = false;
+        dmAnonym.checked = !(r[0].data && r[0].data.dm_anonym === false);
+        dmModusSetzen(modus);
+        const gesperrt = new Set(r[1].data.map(function (x) { return x.gesperrt; }));
+        const andere = Array.from(r[2].values()).filter(function (x) { return x.id !== k.nutzer().id; });
+        dmListe.replaceChildren.apply(dmListe, andere.length ? andere.map(function (x) {
+          const box = el("input", { type: "checkbox", id: "dm-sperre-" + x.id });
+          box.checked = gesperrt.has(x.id);
+          box.addEventListener("change", async function () {
+            box.disabled = true;
+            dmMeldung.classList.remove("ist-fehler");
+            const a = box.checked
+              ? await k.sb.from("dm_sperren").insert({ gesperrt: x.id })
+              : await k.sb.from("dm_sperren").delete().eq("gesperrt", x.id);
+            box.disabled = false;
+            if (a.error) { box.checked = !box.checked; return dmFehler(a.error); }
+            dmMeldung.textContent = box.checked ? x.name + " kann dir nicht mehr schreiben." : x.name + " kann dir wieder schreiben.";
+          });
+          return el("li", null, [el("label", { class: "dm-sperre", for: "dm-sperre-" + x.id }, [box, S().avatar(x, 32), el("span", { text: x.name })])]);
+        }) : [el("li", { class: "feld__hilfe", text: "Noch niemand sonst im Kurs." })]);
+      }).catch(dmFehler);
+    }
+
     function abschnitt(titel, inhalt, id) {
       return el("section", { class: "einstellung", "aria-labelledby": id }, [el("h2", { id: id, class: "einstellung__titel", text: titel })].concat(inhalt));
     }
@@ -654,12 +717,21 @@
           el("label", { class: "schalter", for: "statistik-privat" }, [privat, el("span", { class: "schalter__bahn", "aria-hidden": "true" }), el("span", { text: "Kalender und Statistik vor anderen verbergen" })]),
           privatMeldung
         ], "e-sicht") : null,
+        k.online ? abschnitt("Nachrichten", [
+          el("fieldset", { class: "dm-modus" }, [el("legend", { text: "Wer darf dir schreiben?" })].concat(dmModi.map(function (m, i) {
+            return el("label", { class: "dm-modus__wahl", for: "dm-" + m[0] }, [dmRadios[i], el("span", { text: m[1] })]);
+          }))),
+          dmListeHuelle,
+          el("label", { class: "schalter", for: "dm-anonym" }, [dmAnonym, el("span", { class: "schalter__bahn", "aria-hidden": "true" }), el("span", { text: "Anonyme Fragen erlauben" })]),
+          dmMeldung
+        ], "e-dm") : null,
         k.online && k.nutzer() && abmelden ? abschnitt("Konto", [el("button", { class: "btn btn--quiet", type: "button", text: "Abmelden", onclick: function () { abmelden.click(); } })], "e-konto") : null
       ])
     ], "Einstellungen");
     bildZeichnen();
     sammlungZeichnen();
     if (Sh()) Sh().laden().then(function () { if (location.hash === "#einstellungen") { sammlungZeichnen(); bildZeichnen(); } }, function () { /* egal */ });
+    if (k.online) dmLaden();
     if (k.online) {
       k.sb.from("profile").select("statistik_privat").eq("id", k.nutzer().id).maybeSingle().then(function (a) {
         if (a.error) { privatMeldung.textContent = istOhneSkript(a.error) ? "Dafür muss Tristan supabase/10-profil.sql in Supabase ausführen." : k.fehlerText(a.error); return; }
