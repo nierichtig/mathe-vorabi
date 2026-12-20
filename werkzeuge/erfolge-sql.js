@@ -4,7 +4,7 @@
 const fs = require("fs");
 const path = require("path");
 global.window = {};
-for (const f of ["erfolge-daten.js", "lernpfad-daten.js"]) {
+for (const f of ["erfolge-daten.js", "lernpfad-daten.js", "shorts-daten.js"]) {
   eval(fs.readFileSync(path.join(__dirname, "..", "js", f), "utf8"));
 }
 const E = window.ERFOLGE;
@@ -15,7 +15,8 @@ const METRIKEN = [
   "boss", "liga", "liga_sieg", "gold_sieg", "boss_mvp", "endboss",
   "feed_richtig", "feed_minuten", "nachrichten", "kommentare", "likes", "geteilt", "profilbild",
   "karten", "gs_verdient", "kaeufe", "ausgeruestet", "tausch", "geschenkt", "fraktal_stufe", "fraktal_gold", "karten_legendaer",
-  "nachteule", "frueh", "neujahr", "remis", "duell_knapp", "rache", "tag_314", "lektion_versuche", "meme_likes"
+  "nachteule", "frueh", "neujahr", "remis", "duell_knapp", "rache", "tag_314", "lektion_versuche", "meme_likes",
+  "shorts", "shorts_alle"
 ];
 const q = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const ids = new Set();
@@ -51,12 +52,52 @@ const block = [
   "-- KATALOG-ENDE"
 ].join("\n");
 
-// Steht in 09 (Ersteinrichtung) und in 12 (Nachtrag für die neuen Einheiten aus Merkteil 13).
-for (const name of ["09-erfolge.sql", "12-neue-inhalte.sql"]) {
+// Steht in 09 (Ersteinrichtung), in 12 (Nachtrag Merkteil 13) und in 13 (Shorts).
+for (const name of ["09-erfolge.sql", "12-neue-inhalte.sql", "13-shorts-teilen.sql"]) {
   const datei = path.join(__dirname, "..", "supabase", name);
   const alt = fs.readFileSync(datei, "utf8");
   const neu = alt.replace(/-- KATALOG-ANFANG[\s\S]*?-- KATALOG-ENDE/, block);
   if (neu === alt && !alt.includes(block)) throw new Error("Marker im SQL-Skript nicht gefunden: " + name);
   fs.writeFileSync(datei, neu);
+}
+// 13-shorts-teilen.sql: Liste der Shorts und erfolg_metriken mit den Shorts-Zahlen.
+{
+  const einheitThema = {};
+  window.LERNPFAD.forEach((a) => a.einheiten.forEach((ein) => { einheitThema[ein.id] = ein.thema; }));
+  const shorts = (window.SHORTS || []).map((x) => {
+    if (!einheitThema[x.einheit]) throw new Error("Short " + x.id + ": unbekannte Einheit " + x.einheit);
+    return `  (${q(x.id)}, ${q(x.einheit)}, ${q(einheitThema[x.einheit])}, ${x.sekunden})`;
+  });
+  const shortsBlock = [
+    "-- SHORTS-ANFANG (erzeugt von werkzeuge/erfolge-sql.js, nicht von Hand ändern)",
+    "insert into public.shorts (id, einheit, thema, sekunden) values",
+    shorts.join(",\n"),
+    "on conflict (id) do update set einheit = excluded.einheit, thema = excluded.thema, sekunden = excluded.sekunden;",
+    "-- SHORTS-ENDE"
+  ].join("\n");
+
+  const basis = fs.readFileSync(path.join(__dirname, "..", "supabase", "09-erfolge.sql"), "utf8");
+  const m = basis.match(/create or replace function public\.erfolg_metriken\(p_user uuid\)[\s\S]*?\n\$\$;\n/);
+  if (!m) throw new Error("erfolg_metriken in 09-erfolge.sql nicht gefunden");
+  const videoZeile = /( *)'videos', \(select count\(\*\) from public\.video_stand[^\n]*\n/;
+  if (!videoZeile.test(m[0])) throw new Error("Zeile 'videos' in erfolg_metriken nicht gefunden");
+  const funktion = m[0].replace(videoZeile, (z, ein) => z +
+    `${ein}'shorts', (select count(*) from public.short_stand s where s.user_id = p_user and s.abgeschlossen_am is not null),\n` +
+    `${ein}'shorts_alle', case when (select count(*) from public.shorts) > 0\n` +
+    `${ein}                  and (select count(*) from public.short_stand s where s.user_id = p_user and s.abgeschlossen_am is not null)\n` +
+    `${ein}                      >= (select count(*) from public.shorts) then 1 else 0 end,\n`);
+  const metrikBlock = [
+    "-- METRIKEN-ANFANG (erzeugt von werkzeuge/erfolge-sql.js aus 09-erfolge.sql, nicht von Hand ändern)",
+    funktion.trimEnd(),
+    "revoke execute on function public.erfolg_metriken(uuid) from public, anon, authenticated;",
+    "-- METRIKEN-ENDE"
+  ].join("\n");
+
+  const datei = path.join(__dirname, "..", "supabase", "13-shorts-teilen.sql");
+  const alt = fs.readFileSync(datei, "utf8");
+  const neu = alt.replace(/-- SHORTS-ANFANG[\s\S]*?-- SHORTS-ENDE/, () => shortsBlock)
+    .replace(/-- METRIKEN-ANFANG[\s\S]*?-- METRIKEN-ENDE/, () => metrikBlock);
+  fs.writeFileSync(datei, neu);
+  console.log(`${shorts.length} Shorts in 13-shorts-teilen.sql geschrieben.`);
 }
 console.log(`${E.liste.length} Achievements, ${zeilen.length} Katalogzeilen, ${lektionen.length} Lektionen geschrieben.`);

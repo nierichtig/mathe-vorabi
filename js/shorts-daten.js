@@ -7,7 +7,8 @@ window.SHORTS = [
   "einheit": "ableitung",
   "thema": "analysis",
   "kicker": "Analysis · Ableitung",
-  "sekunden": 45
+  "sekunden": 45,
+  "musik": "Chills · HoliznaCC0"
  },
  {
   "id": "e-funktion-eigene-ableitung",
@@ -15,7 +16,8 @@ window.SHORTS = [
   "einheit": "e-funktion",
   "thema": "analysis",
   "kicker": "Analysis · e-Funktion",
-  "sekunden": 38
+  "sekunden": 38,
+  "musik": "Clouds · HoliznaCC0"
  },
  {
   "id": "kettenregel",
@@ -23,7 +25,8 @@ window.SHORTS = [
   "einheit": "ableitung",
   "thema": "analysis",
   "kicker": "Analysis · Ableitungsregeln",
-  "sekunden": 44
+  "sekunden": 44,
+  "musik": "Meditating Beat · Kevin MacLeod (FreePD)"
  },
  {
   "id": "hoch-tief-sattelpunkt",
@@ -31,7 +34,8 @@ window.SHORTS = [
   "einheit": "kurvendiskussion",
   "thema": "analysis",
   "kicker": "Analysis · Kurvendiskussion",
-  "sekunden": 40
+  "sekunden": 40,
+  "musik": "Lost In Thought · HoliznaCC0"
  },
  {
   "id": "ln-umkehrfunktion",
@@ -39,7 +43,8 @@ window.SHORTS = [
   "einheit": "e-funktion",
   "thema": "analysis",
   "kicker": "Analysis · e-Funktion und ln",
-  "sekunden": 40
+  "sekunden": 40,
+  "musik": "Study and Relax · Kevin MacLeod (FreePD)"
  },
  {
   "id": "integral-streifen",
@@ -47,7 +52,8 @@ window.SHORTS = [
   "einheit": "integral",
   "thema": "integral",
   "kicker": "Integral · Integral und Hauptsatz",
-  "sekunden": 37
+  "sekunden": 37,
+  "musik": "Keeping Cool · HoliznaCC0"
  },
  {
   "id": "flaeche-unter-x-achse",
@@ -55,7 +61,8 @@ window.SHORTS = [
   "einheit": "flaechen",
   "thema": "integral",
   "kicker": "Integral · Flächen berechnen",
-  "sekunden": 32
+  "sekunden": 32,
+  "musik": "Think About It · Kevin MacLeod (FreePD)"
  },
  {
   "id": "flaeche-zwischen-graphen",
@@ -63,7 +70,8 @@ window.SHORTS = [
   "einheit": "flaechen",
   "thema": "integral",
   "kicker": "Integral · Flächen berechnen",
-  "sekunden": 31
+  "sekunden": 31,
+  "musik": "Bus Stop · HoliznaCC0"
  },
  {
   "id": "skalarprodukt-rechter-winkel",
@@ -71,7 +79,8 @@ window.SHORTS = [
   "einheit": "raum-vektoren",
   "thema": "geometrie",
   "kicker": "Geometrie · Raum und Vektoren",
-  "sekunden": 42
+  "sekunden": 42,
+  "musik": "Groovin · Kevin MacLeod (FreePD)"
  },
  {
   "id": "baumdiagramm-pfadregeln",
@@ -79,7 +88,8 @@ window.SHORTS = [
   "einheit": "zufallsgroessen",
   "thema": "stochastik",
   "kicker": "Stochastik · Zufallsgrößen",
-  "sekunden": 38
+  "sekunden": 38,
+  "musik": "Funshine · Kevin MacLeod (FreePD)"
  },
  {
   "id": "sigma-regeln",
@@ -87,6 +97,7 @@ window.SHORTS = [
   "einheit": "prognose",
   "thema": "stochastik",
   "kicker": "Stochastik · Sigma-Regeln",
-  "sekunden": 40
+  "sekunden": 40,
+  "musik": "Good Vibes · HoliznaCC0"
  }
 ];

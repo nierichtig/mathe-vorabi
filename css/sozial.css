@@ -192,3 +192,6 @@ body.ist-postfach .footer { display: none; }
 .dm-sperre input { width: 20px; height: 20px; accent-color: var(--color-accent-3); flex: none; }
 .dm__wahlzeile .dm__unter { margin-left: auto; font-size: var(--text-xs); color: var(--color-muted); }
 .lektion__teilen { justify-self: start; margin-top: var(--space-xs); }
+.geteilt--beitrag[data-abschnitt] { border-left-color: var(--f, var(--color-accent)); }
+.geteilt--beitrag .geteilt__thema { color: var(--color-ink-2); }
+.geteilt--beitrag .geteilt__frage { font-size: var(--text-md); }

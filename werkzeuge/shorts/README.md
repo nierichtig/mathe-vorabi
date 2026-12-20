@@ -2,7 +2,8 @@
 
 Kurze Erklärvideos (9:16, 30 bis 60 s). Das Bild rendert der Browser live aus einem JSON-Skript
 (`js/shorts-player.js`), der Ton ist eine fertig gemischte MP3. In der App: `#shorts` und `#short-<id>`,
-außerdem oben in der Videoliste jeder Lernpfad-Einheit.
+außerdem oben in der Videoliste jeder Lernpfad-Einheit und als Karte im Feed (Beitrag `v:<id>`).
+XP: 10 pro Short, einmal, ab 80 % wirklich gelaufener Sekunden (`supabase/13-shorts-teilen.sql`).
 
 ## Neues Short
 
@@ -13,9 +14,11 @@ außerdem oben in der Videoliste jeder Lernpfad-Einheit.
 
    Der Materialordner enthält `musik/` (mit `katalog.json`), `sfx/` und `stimmen/de_DE-thorsten-high.onnx`.
    Er liegt nicht im Repo, weil er rund 120 MB groß ist (Projektdateien: `shorts/`).
-3. Ansehen: `werkzeuge/shorts/player.html?ids=<id>,<id2>` über einen lokalen Server,
+3. Datenbank nachziehen: `node werkzeuge/erfolge-sql.js` schreibt die Liste der Shorts in
+   `supabase/13-shorts-teilen.sql`. Das Skript danach in Supabase erneut ausführen, sonst gibt es für das neue Short keine XP.
+4. Ansehen: `werkzeuge/shorts/player.html?ids=<id>,<id2>` über einen lokalen Server,
    oder alles in eine Datei packen: `node werkzeuge/shorts/vorschau.mjs vorschau.html --libs <node_modules>`.
-4. Optional als MP4: `node werkzeuge/shorts/aufnehmen.cjs vorschau.html mp4/`.
+5. Optional als MP4: `node werkzeuge/shorts/aufnehmen.cjs vorschau.html mp4/`.
 
 Voraussetzungen: `pip install piper-tts`, ffmpeg, für Vorschau und MP4 Node mit Playwright sowie
 `npm i katex@0.16.11 @fontsource/outfit@5.1.0`.

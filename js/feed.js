@@ -59,7 +59,7 @@
     if (document.visibilityState === "visible") zeitStart = Date.now();
     else zeitMelden();
   });
-  function imFeed() { return /^#feed/.test(location.hash); }
+  function imFeed() { return /^#(feed|beitrag-)/.test(location.hash); }
 
   // ---------- Inhalte sammeln ----------
   function mischen(a) { return A().mischen(a); }
@@ -86,22 +86,31 @@
     return { art: "interaktiv", key: "i:" + typ, typ: typ, abschnitt: { id: d.abschnitt, titel: d.oben }, titel: d.titel };
   }
   function memes() { return window.MEMES || []; }
+  function shortEintrag(sh) {
+    const L = window.Lernpfad;
+    let ort = null;
+    (L && L.einheiten ? L.einheiten() : []).forEach(function (x) { if (x.einheit.id === sh.einheit) ort = x; });
+    return { art: "short", key: "v:" + sh.id, short: sh, abschnitt: ort ? ort.abschnitt : { id: sh.thema, titel: sh.kicker.split(" · ")[0] }, einheit: ort ? ort.einheit : null, titel: sh.titel };
+  }
+  function shorts() { return window.SHORTS || []; }
   function memeEintrag(m) {
     return { art: "meme", key: "m:" + m.id, meme: m, abschnitt: { id: m.abschnitt, titel: "Meme" }, titel: m.titel };
   }
   // Beitrag zu einem Schlüssel wiederfinden (für die Liste "Gelikt").
   function nachKey(key) {
     if (/^m:/.test(key)) { const m = memes().find(function (x) { return "m:" + x.id === key; }); return m ? memeEintrag(m) : null; }
+    if (/^v:/.test(key)) { const sh = shorts().find(function (x) { return "v:" + x.id === key; }); return sh ? shortEintrag(sh) : null; }
     if (/^i:/.test(key)) return INTERAKTIV[key.slice(2)] ? interaktivEintrag(key.slice(2)) : null;
     const p = pools();
     if (/^s:/.test(key)) return p.slides.find(function (x) { return x.key === key; }) || null;
     return p.alle.find(function (x) { return x.key === key; }) || null;
   }
 
-  // Reihenfolge: Slideshow, eine Aufgabe zur selben Einheit, ein Meme, eine beliebige Aufgabe; jede zweite Runde eine interaktive Seite.
+  // Reihenfolge: Slideshow, eine Aufgabe zur selben Einheit, ein Short, ein Meme, eine beliebige Aufgabe;
+  // jede zweite Runde eine interaktive Seite. Noch nicht gesehene Shorts kommen zuerst.
   function quelle() {
     const p = pools();
-    let slides = [], alle = [], inter = [], mem = [], runde = 0;
+    let slides = [], alle = [], inter = [], mem = [], sho = [], runde = 0;
     const benutzt = new Set();
     function naechsteSlide() { if (!slides.length) slides = mischen(p.slides); return slides.pop(); }
     function naechsteAufgabe(einheitId) {
@@ -116,6 +125,16 @@
     }
     function naechsteInteraktiv() { if (!inter.length) inter = mischen(Object.keys(INTERAKTIV)); return interaktivEintrag(inter.pop()); }
     function naechstesMeme() { if (!mem.length) mem = mischen(memes().slice()); const m = mem.pop(); return m ? memeEintrag(m) : null; }
+    function naechstesShort() {
+      if (!sho.length) {
+        const S = window.MatheShorts;
+        const gemischt = mischen(shorts().slice());
+        // pop() nimmt von hinten: gesehene nach vorn, ungesehene nach hinten.
+        sho = gemischt.filter(function (x) { return S && S.gesehen(x.id); }).concat(gemischt.filter(function (x) { return !(S && S.gesehen(x.id)); }));
+      }
+      const sh = sho.pop();
+      return sh ? shortEintrag(sh) : null;
+    }
     return function () {
       const block = [];
       const s = naechsteSlide();
@@ -123,6 +142,8 @@
       if (s) block.push(s);
       const a1 = naechsteAufgabe(s ? s.einheit.id : null);
       if (a1) block.push(a1);
+      const v = naechstesShort();
+      if (v) block.push(v);
       const m = naechstesMeme();
       if (m) block.push(m);
       if (runde % 2 === 1) block.push(naechsteInteraktiv());
@@ -604,6 +625,7 @@
   let meineLikes = null;      // Map: Beitrag -> Zeitpunkt
   const zahlen = {};          // Beitrag -> { likes, kommentare }
   let ohneTabellen = false;   // 05-feed-sozial.sql noch nicht ausgeführt
+  let ohneGeteilt = false;    // 13-shorts-teilen.sql noch nicht ausgeführt
 
   function uid() { const n = K().nutzer(); return n && n.id; }
   function online() { return K().online && !!uid() && !ohneTabellen; }
@@ -627,18 +649,21 @@
     if (!keys.length) return;
     if (!online()) {
       const komm = lokaleKommentare();
-      keys.forEach(function (k) { zahlen[k] = { likes: meineLikes && meineLikes.has(k) ? 1 : 0, kommentare: (komm[k] || []).length }; anzeigen(k); });
+      keys.forEach(function (k) { zahlen[k] = { likes: meineLikes && meineLikes.has(k) ? 1 : 0, kommentare: (komm[k] || []).length, geteilt: 0 }; anzeigen(k); });
       return;
     }
     const sb = K().sb;
     Promise.all([
       sb.from("feed_likes").select("beitrag").in("beitrag", keys),
-      sb.from("feed_kommentare").select("beitrag").in("beitrag", keys)
+      sb.from("feed_kommentare").select("beitrag").in("beitrag", keys),
+      ohneGeteilt ? Promise.resolve({ data: [] }) : sb.from("feed_geteilt").select("beitrag").in("beitrag", keys)
     ]).then(function (r) {
       if (r[0].error || r[1].error) return;
-      keys.forEach(function (k) { zahlen[k] = { likes: 0, kommentare: 0 }; });
+      if (r[2].error) { ohneGeteilt = true; r[2] = { data: [] }; }
+      keys.forEach(function (k) { zahlen[k] = { likes: 0, kommentare: 0, geteilt: 0 }; });
       r[0].data.forEach(function (z) { zahlen[z.beitrag].likes++; });
       r[1].data.forEach(function (z) { zahlen[z.beitrag].kommentare++; });
+      r[2].data.forEach(function (z) { zahlen[z.beitrag].geteilt++; });
       keys.forEach(anzeigen);
     });
   }
@@ -652,6 +677,7 @@
       like.setAttribute("aria-pressed", geliked ? "true" : "false");
       like.querySelector(".feed-aktion__zahl").textContent = kurzZahl(z.likes);
       k.querySelector(".feed-aktion--kommentar .feed-aktion__zahl").textContent = kurzZahl(z.kommentare);
+      k.querySelector(".feed-aktion--teilen .feed-aktion__zahl").textContent = kurzZahl(z.geteilt || 0);
     });
   }
 
@@ -787,7 +813,20 @@
   }
   const HERZ = "M12 20.6s-8.4-4.9-8.4-11a4.7 4.7 0 0 1 8.4-2.9 4.7 4.7 0 0 1 8.4 2.9c0 6.1-8.4 11-8.4 11Z";
   const BLASE = "M12 3.5c5 0 9 3.3 9 7.6s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L4.5 20.5l1.4-4c-1.8-1.4-2.9-3.3-2.9-5.4 0-4.3 4-7.6 9-7.6Z";
-  const BUCH = "M4 5.5c2.6-.9 5.2-.6 7.6 1v12.4c-2.4-1.4-5-1.7-7.6-.9Zm16 0c-2.6-.9-5.2-.6-7.6 1v12.4c2.4-1.4 5-1.7 7.6-.9Z";
+  const TEILEN = "M13.2 4.2 21.5 11.6 13.2 19v-4.3c-4.9 0-8.1 1.5-10.7 5 .9-5.6 4.1-10.2 10.7-11.1Z";
+  const PLUS = "M10.75 5h2.5v5.75H19v2.5h-5.75V19h-2.5v-5.75H5v-2.5h5.75Z";
+  const PLAY = "M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.9-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3C8.9 3.9 8 4.4 8 5.2Z";
+  const NOTE = "M9 17.2V6.4l11-2.2v11.1a2.7 2.7 0 1 1-1.8-2.5V7.4L10.8 8.9v8.9A2.7 2.7 0 1 1 9 17.2Z";
+  // Sprechblase mit drei Punkten (Punkte ausgespart).
+  function blaseSymbol() {
+    const s = symbolPfad(BLASE);
+    [8, 12, 16].forEach(function (cx) {
+      const c = document.createElementNS(SVG, "circle");
+      c.setAttribute("cx", String(cx)); c.setAttribute("cy", "11.1"); c.setAttribute("r", "1.35"); c.setAttribute("class", "loch");
+      s.append(c);
+    });
+    return s;
+  }
 
   // ---------- Meme ----------
   function meme(x) {
@@ -796,32 +835,135 @@
     return { klasse: "meme", inhalt: el("figure", { class: "feed-meme" }, [bild]) };
   }
 
+  // ---------- Short ----------
+  // Die 1080×1920-Bühne wird auf die Karte skaliert. Tippen hält an oder spielt weiter.
+  function shortTeil(x) {
+    const el = K().el, S = window.MatheShorts;
+    const buehne = el("div", { class: "feed-short__buehne" });
+    const play = el("span", { class: "feed-short__play", "aria-hidden": "true" }, [symbolPfad(PLAY)]);
+    const fuellung = el("span");
+    const balken = el("div", { class: "feed-short__balken", "aria-hidden": "true" }, [fuellung]);
+    const huelle = el("div", { class: "feed-short", role: "button", tabindex: "0", "aria-label": x.titel + ": abspielen oder anhalten" }, [buehne, play, balken]);
+    if (!S) return { klasse: "short", inhalt: huelle };
+    const P = S.abspieler(x.short.id, buehne, {
+      ohneTonAnhalten: true,
+      beiZustand: function (s) { huelle.classList.toggle("spielt", s); },
+      beiZeit: function (t, g) { fuellung.style.transform = "scaleX(" + (g ? t / g : 0) + ")"; },
+      beiXp: function (xp) { S.xpHinweis(huelle, xp); }
+    });
+    function passe() {
+      const w = huelle.clientWidth, h = huelle.clientHeight;
+      if (!w || !h) return;
+      const s = Math.min(w / 1080, h / 1920);
+      buehne.style.transform = "translate(" + Math.round((w - 1080 * s) / 2) + "px, 0) scale(" + s + ")";
+    }
+    if (window.ResizeObserver) new ResizeObserver(passe).observe(huelle);
+    huelle.addEventListener("click", function () { P.umschalten(); });
+    huelle.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); P.umschalten(); }
+    });
+    return {
+      klasse: "short", inhalt: huelle, ueberlagert: true,
+      aktiv: function (an) {
+        if (an) { passe(); P.spiele(); }
+        else { P.zuruecksetzen(); }
+      },
+      weg: function () { P.stopp(); }
+    };
+  }
+
+  // ---------- Teilen per DM ----------
+  function teilenZahlHoch(key) {
+    const z = zahlen[key] || (zahlen[key] = { likes: 0, kommentare: 0, geteilt: 0 });
+    z.geteilt = (z.geteilt || 0) + 1;
+    anzeigen(key);
+    if (online() && !ohneGeteilt) K().sb.from("feed_geteilt").insert({ beitrag: key }).then(function () {}, function () {});
+  }
+  function schnappschuss(x) {
+    const art = x.art === "slides" ? "Slideshow" : x.art === "aufgabe" ? "Aufgabe" : x.art === "meme" ? "Meme" : x.art === "short" ? "Short" : "Interaktiv";
+    const titel = x.art === "slides" ? x.lektion.titel : x.art === "aufgabe" ? x.aufgabe.frage : x.titel;
+    return { typ: "beitrag", key: x.key, art: art, titel: String(titel).slice(0, 300), oben: oberzeile(x), abschnitt: x.abschnitt.id };
+  }
+  function beitragTeilen(x) {
+    const S = window.MatheSozial, k = K();
+    if (!S || !k.online || !k.nutzer() || !k.nutzer().id) {
+      hinweisZeigen("Teilen geht, wenn du angemeldet bist.");
+      return;
+    }
+    S.frageDialog({ beitrag: schnappschuss(x), geteilt: function () { teilenZahlHoch(x.key); } });
+  }
+  function hinweisZeigen(text) {
+    const el = K().el;
+    const alt = document.querySelector(".feed-toast");
+    if (alt) alt.remove();
+    const t = el("p", { class: "feed-toast", role: "status", text: text });
+    document.body.append(t);
+    setTimeout(function () { t.remove(); }, 2800);
+  }
+
   // ---------- Karte im Vollbild ----------
+  function oberzeile(x) {
+    return x.einheit ? x.einheit.titel : x.art === "meme" ? x.meme.thema : x.abschnitt.titel;
+  }
+  function kuerzel(text) {
+    const w = String(text).replace(/[^A-Za-zÄÖÜäöüß0-9 -]/g, " ").split(/[\s-]+/).filter(Boolean);
+    return ((w[0] || "?")[0] + (w[1] ? w[1][0] : (w[0] || "")[1] || "")).toUpperCase();
+  }
+  function hashtags(x) {
+    const t = ["#" + x.abschnitt.id];
+    if (x.einheit) t.push("#" + x.einheit.id);
+    if (x.art === "meme") t.push("#meme");
+    if (x.art === "short") t.push("#short");
+    return t.join(" ");
+  }
+  function aktionKnopf(klasse, label, symbol, zahl, beiKlick) {
+    const el = K().el;
+    return el("button", { class: "feed-aktion feed-aktion--" + klasse, type: "button", "aria-label": label, onclick: beiKlick },
+      [el("span", { class: "feed-aktion__knopf" }, [symbol]), el("span", { class: "feed-aktion__zahl num", text: zahl })]);
+  }
+
   function karte(x) {
     const el = K().el;
-    const teil = x.art === "slides" ? slideshow(x) : x.art === "aufgabe" ? aufgabe(x) : x.art === "meme" ? meme(x) : interaktiv(x);
-    const oben = x.art === "interaktiv" ? x.abschnitt.titel : x.art === "meme" ? x.meme.thema : x.einheit.titel;
+    const teil = x.art === "slides" ? slideshow(x) : x.art === "aufgabe" ? aufgabe(x) : x.art === "meme" ? meme(x)
+      : x.art === "short" ? shortTeil(x) : interaktiv(x);
     const titel = x.art === "slides" ? x.lektion.titel : x.art === "aufgabe" ? "Kurze Aufgabe" : x.titel;
-    const like = el("button", { class: "feed-aktion feed-aktion--like", type: "button", "aria-pressed": "false", "aria-label": "Gefällt mir", onclick: function () {
+    const name = oberzeile(x);
+
+    // Rund oben: Einheit als Profilbild, das Plus öffnet Lektion oder Videos.
+    const ziel = x.lektion ? "#lektion-" + x.lektion.id : x.art === "short" ? "#videos-" + x.short.einheit : null;
+    const zielText = x.lektion ? "Lektion öffnen" : "Alle Videos zu " + name;
+    const profilInhalt = [el("span", { class: "feed-profil__bild", text: kuerzel(name) }), ziel ? el("span", { class: "feed-profil__plus" }, [symbolPfad(PLUS)]) : null];
+    const profil = ziel ? el("a", { class: "feed-profil", href: ziel, "aria-label": zielText, title: zielText }, profilInhalt)
+      : el("span", { class: "feed-profil", "aria-hidden": "true" }, profilInhalt);
+
+    const like = aktionKnopf("like", "Gefällt mir", symbolPfad(HERZ), "0", function () {
       likeUmschalten(x.key);
       if (like.getAttribute("aria-pressed") === "true") { like.classList.remove("ist-neu"); void like.offsetWidth; like.classList.add("ist-neu"); }
-    } }, [el("span", { class: "feed-aktion__knopf" }, [symbolPfad(HERZ)]), el("span", { class: "feed-aktion__zahl num", text: "0" })]);
-    const komm = el("button", { class: "feed-aktion feed-aktion--kommentar", type: "button", "aria-label": "Kommentare", onclick: function () { kommentarBlatt(x, komm); } },
-      [el("span", { class: "feed-aktion__knopf" }, [symbolPfad(BLASE)]), el("span", { class: "feed-aktion__zahl num", text: "0" })]);
-    const lektion = x.lektion ? el("a", { class: "feed-aktion feed-aktion--lektion", href: "#lektion-" + x.lektion.id, "aria-label": "Lektion öffnen" },
-      [el("span", { class: "feed-aktion__knopf" }, [symbolPfad(BUCH)]), el("span", { class: "feed-aktion__zahl", text: "Lektion" })]) : null;
+    });
+    like.setAttribute("aria-pressed", "false");
+    const komm = aktionKnopf("kommentar", "Kommentare", blaseSymbol(), "0", function () { kommentarBlatt(x, komm); });
+    const teilen = aktionKnopf("teilen", "Per Nachricht teilen", symbolPfad(TEILEN), "0", function () { beitragTeilen(x); });
+    const scheibe = x.art === "short" ? el("span", { class: "feed-scheibe", "aria-hidden": "true" }, [el("span", { class: "feed-scheibe__mitte" })]) : null;
 
-    return el("article", { class: "feed-karte feed-karte--" + teil.klasse, "data-abschnitt": x.abschnitt.id, "data-key": x.key, "aria-label": titel }, [
-      el("div", { class: "feed-karte__buehne" }, [teil.inhalt]),
-      el("div", { class: "feed-karte__unten" }, [
-        el("div", { class: "feed-karte__text" }, [
-          el("p", { class: "feed-karte__oben" }, [el("span", { class: "feed-karte__marke", text: x.abschnitt.titel }), x.art === "interaktiv" ? null : " · " + oben]),
-          el("h2", { class: "feed-karte__titel", text: titel }),
-          teil.unten ? el("div", { class: "feed-karte__extra" }, teil.unten) : teil.chip ? el("span", { class: "feed-chip", text: teil.chip }) : null
+    const musik = x.art === "short" && x.short.musik ? el("p", { class: "feed-karte__ton" }, [symbolPfad(NOTE), el("span", { text: x.short.musik })]) : null;
+
+    const artikel = el("article", { class: "feed-karte feed-karte--" + teil.klasse + (teil.ueberlagert ? " feed-karte--ueberlagert" : ""), "data-abschnitt": x.abschnitt.id, "data-key": x.key, "aria-label": titel }, [
+      el("div", { class: "feed-karte__flaeche" }, [
+        el("div", { class: "feed-karte__buehne" }, [teil.inhalt]),
+        el("div", { class: "feed-karte__unten" }, [
+          el("div", { class: "feed-karte__text" }, [
+            el("p", { class: "feed-karte__name", text: name }),
+            el("h2", { class: "feed-karte__titel" }, [titel + " ", el("span", { class: "feed-karte__tags", text: hashtags(x) })]),
+            teil.unten ? el("div", { class: "feed-karte__extra" }, teil.unten) : teil.chip ? el("span", { class: "feed-chip", text: teil.chip }) : null,
+            musik
+          ])
         ])
       ]),
-      el("div", { class: "feed-aktionen" }, [like, komm, lektion])
+      el("div", { class: "feed-aktionen" }, [profil, like, komm, teilen, scheibe])
     ]);
+    artikel._aktiv = teil.aktiv || null;
+    artikel._weg = teil.weg || null;
+    return artikel;
   }
 
   // ---------- Blättern: Wischen, Pfeiltasten, Mausrad ----------
@@ -940,12 +1082,24 @@
     return b;
   }
 
-  // eintraege: feste Liste (Gelikt) oder null für den endlosen Feed.
-  function ansicht(eintraege, start) {
+  // Laufende Shorts anhalten, wenn die Ansicht wechselt.
+  let spurJetzt = null;
+  function alleAnhalten() {
+    if (!spurJetzt) return;
+    Array.prototype.forEach.call(spurJetzt.children, function (p) { const a = p.firstChild; if (a && a._weg) a._weg(); });
+    spurJetzt = null;
+  }
+  function aktivieren(spur, i) {
+    Array.prototype.forEach.call(spur.children, function (p, j) { const a = p.firstChild; if (a && a._aktiv) a._aktiv(j === i); });
+  }
+
+  // eintraege: feste Liste (Gelikt) oder null für den endlosen Feed. erster: Beitrag, der im endlosen Feed oben steht.
+  function ansicht(eintraege, start, erster) {
     const k = K(), el = k.el;
     k.navMarkieren("feed");
     document.body.classList.add("im-feed");
     if (offenesBlatt) offenesBlatt.schliessen();
+    alleAnhalten();
     const endlos = !eintraege;
     const naechster = endlos ? quelle() : null;
     const spur = el("div", { class: "feed-spur" });
@@ -979,13 +1133,16 @@
     }
 
     k.seite([el("h1", { class: "visually-hidden", text: "Feed" }), el("div", { class: "feed-seite" }, [tabs(endlos ? "alle" : "likes"), fenster, navi])], "Feed");
-    if (endlos) nachladen(); else anhaengen(eintraege);
+    spurJetzt = spur;
+    if (endlos) { if (erster) anhaengen([erster]); nachladen(); } else anhaengen(eintraege);
     blaettern = blaetterer(fenster, spur, function (i) {
       if (endlos && i >= spur.children.length - 3) { nachladen(); blaettern.neu(); }
       knoepfe(i);
+      aktivieren(spur, i);
     });
     if (start) blaettern.gehe(start);
     knoepfe(blaettern.index());
+    aktivieren(spur, blaettern.index());
     zeitLaeuft();
   }
 
@@ -994,6 +1151,7 @@
     const k = K(), el = k.el;
     k.navMarkieren("feed");
     document.body.classList.add("im-feed");
+    alleAnhalten();
     blaettern = null;
     const raster = el("div", { class: "feed-likes", "aria-live": "polite" }, [el("p", { class: "laden", text: "Wird geladen." })]);
     k.seite([el("h1", { class: "visually-hidden", text: "Gelikt" }), el("div", { class: "feed-seite feed-seite--likes" }, [tabs("likes"), raster])], "Gelikt");
@@ -1009,7 +1167,7 @@
         return;
       }
       raster.replaceChildren(el("ul", { class: "feed-likes__liste" }, liste.map(function (x, i) {
-        const art = x.art === "slides" ? "Slideshow" : x.art === "aufgabe" ? "Aufgabe" : x.art === "meme" ? "Meme" : "Interaktiv";
+        const art = x.art === "slides" ? "Slideshow" : x.art === "aufgabe" ? "Aufgabe" : x.art === "meme" ? "Meme" : x.art === "short" ? "Short" : "Interaktiv";
         const titel = x.art === "slides" ? x.lektion.titel : x.art === "aufgabe" ? A().mathe(x.aufgabe.frage, "span") : x.titel;
         return el("li", null, [el("button", { class: "feed-kachel", type: "button", "data-abschnitt": x.abschnitt.id, onclick: function () { ansicht(liste, i); } }, [
           el("span", { class: "feed-kachel__art", text: art }),
@@ -1022,7 +1180,7 @@
 
   // Feed verlassen: Klasse weg, Zeit melden.
   window.addEventListener("hashchange", function () {
-    if (!imFeed()) { document.body.classList.remove("im-feed"); blaettern = null; if (offenesBlatt) offenesBlatt.schliessen(); zeitStopp(); }
+    if (!imFeed()) { alleAnhalten(); document.body.classList.remove("im-feed"); blaettern = null; if (offenesBlatt) offenesBlatt.schliessen(); zeitStopp(); }
   });
   window.addEventListener("pagehide", zeitMelden);
 
@@ -1030,9 +1188,18 @@
     route: function (h) {
       if (h === "feed") { ansicht(); return true; }
       if (h === "feed-likes") { ansichtLikes(); return true; }
+      const m = h.match(/^beitrag-(.+)$/);
+      if (m) {
+        let key = m[1];
+        try { key = decodeURIComponent(key); } catch (e) { /* so lassen */ }
+        const x = nachKey(key);
+        if (!x) return false;
+        ansicht(null, 0, x);
+        return true;
+      }
       return false;
     },
     heuteSekunden: heuteSekunden,
-    abgemeldet: function () { meineLikes = null; ohneTabellen = false; }
+    abgemeldet: function () { meineLikes = null; ohneTabellen = false; ohneGeteilt = false; }
   };
 })();

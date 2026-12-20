@@ -143,12 +143,22 @@ def baue(skript_pfad, material):
     print(f"  {gesamt:.1f} s, {mp3.stat().st_size / 1e6:.2f} MB")
 
 
-def schreibe_index():
+def schreibe_index(material=None):
+    # Musiknamen für die Zeile "♫ Titel · Von" im Feed kommen aus musik/katalog.json im Materialordner.
+    namen = {}
+    katalog = Path(material) / "musik" / "katalog.json" if material else None
+    if katalog and katalog.exists():
+        for t in json.loads(katalog.read_text(encoding="utf-8"))["tracks"]:
+            namen[t["datei"]] = f"{t['titel']} · {t['von']}"
     eintraege = []
     for p in sorted((REPO / "shorts").glob("*.json")):
         s = json.loads(p.read_text(encoding="utf-8"))
-        eintraege.append({"id": s["id"], "titel": s["titel"], "einheit": s["einheit"], "thema": s["thema"],
-                          "kicker": s.get("kicker", ""), "sekunden": round(s["zeiten"]["gesamt"]), "nr": s.get("nr", 999)})
+        e = {"id": s["id"], "titel": s["titel"], "einheit": s["einheit"], "thema": s["thema"],
+             "kicker": s.get("kicker", ""), "sekunden": round(s["zeiten"]["gesamt"]), "nr": s.get("nr", 999)}
+        datei = (s.get("musik") or {}).get("datei")
+        if datei in namen:
+            e["musik"] = namen[datei]
+        eintraege.append(e)
     eintraege.sort(key=lambda e: (e["nr"], e["id"]))
     for e in eintraege:
         del e["nr"]
@@ -161,14 +171,19 @@ def schreibe_index():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("skripte", nargs="+")
+    ap.add_argument("skripte", nargs="*")
+    ap.add_argument("--nur-index", action="store_true", help="nur js/shorts-daten.js neu schreiben")
     ap.add_argument("--material", default=os.environ.get("SHORTS_MATERIAL", ""))
     args = ap.parse_args()
+    if args.nur_index:
+        schreibe_index(args.material)
+        return
     if not args.material:
         sys.exit("Materialordner fehlt: --material oder SHORTS_MATERIAL setzen")
     for s in args.skripte:
         baue(s, Path(args.material))
-    schreibe_index()
+    schreibe_index(args.material)
+    print("Danach: node werkzeuge/erfolge-sql.js (trägt die Shorts in supabase/13-shorts-teilen.sql ein)")
 
 
 if __name__ == "__main__":
