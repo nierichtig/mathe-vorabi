@@ -1,0 +1,338 @@
+{
+ "id": "steckbriefaufgabe",
+ "nr": 21,
+ "titel": "Steckbrief: aus 4 Bedingungen eine Funktion",
+ "thema": "analysis",
+ "einheit": "rekonstruktion",
+ "kicker": "Analysis · Rekonstruktion",
+ "musik": {
+  "datei": "freepd-city-sunshine.mp3",
+  "ab": 10,
+  "lautstaerke_db": -13
+ },
+ "graph": {
+  "funktionen": {
+   "f": "-x*x*x + 3*x*x"
+  },
+  "bereich": {
+   "x": [
+    -1.2,
+    3.4
+   ],
+   "y": [
+    -1.6,
+    5.4
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Gesucht ist eine Funktion dritten Grades mit Tiefpunkt im Ursprung und Hochpunkt bei zwei und vier. Wie kommt man an die Gleichung?",
+   "titel": "Gesucht: die Funktion zum Steckbrief",
+   "markiert": "Steckbrief",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "punkt",
+      "x": 0,
+      "y": 0,
+      "name": "T(0 | 0)",
+      "seite": "rechts",
+      "ab": "Tiefpunkt"
+     },
+     {
+      "typ": "punkt",
+      "x": 2,
+      "y": 4,
+      "name": "H(2 | 4)",
+      "seite": "oben",
+      "ab": "Hochpunkt"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "Tiefpunkt",
+     "db": -9
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "Hochpunkt",
+     "db": -9
+    }
+   ]
+  },
+  {
+   "id": "ansatz",
+   "sprecher": "Dritter Grad heißt: vier Unbekannte a, b, c und d. Also brauchen wir genau vier Bedingungen.",
+   "titel": "Vier Unbekannte",
+   "markiert": "Vier",
+   "buehne": {
+    "typ": "formel",
+    "tex": "f(x) = ax^3 + bx^2 + cx + d",
+    "unter": "4 Unbekannte · 4 Bedingungen",
+    "unter_markiert": "4 Bedingungen",
+    "unter_ab": "vier Bedingungen"
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-short-pop.mp3",
+     "bei": "vier Bedingungen",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "bedingungen",
+   "sprecher": "Jeder Punkt liefert eine Gleichung, jeder Extrempunkt zusätzlich f Strich gleich null. Das gibt zusammen vier.",
+   "titel": "Bedingungen übersetzen",
+   "markiert": "übersetzen",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "f(0) = 0 \\;\\Rightarrow\\; d = 0",
+     "f'(0) = 0 \\;\\Rightarrow\\; c = 0",
+     "f(2) = 4 \\;\\Rightarrow\\; 8a + 4b = 4",
+     "f'(2) = 0 \\;\\Rightarrow\\; 12a + 4b = 0"
+    ],
+    "zeilen_ab": [
+     "Jeder Punkt",
+     "zusätzlich",
+     "Das gibt",
+     "zusammen vier"
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Jeder Punkt",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "zusätzlich",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Das gibt",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "zusammen vier",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "loesen",
+   "sprecher": "Die unteren zwei Gleichungen voneinander abziehen. Es folgt a gleich minus eins und b gleich drei.",
+   "titel": "Gleichungssystem lösen",
+   "markiert": "lösen",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "4a = -4 \\;\\Rightarrow\\; a = -1",
+     "8 \\cdot (-1) + 4b = 4 \\;\\Rightarrow\\; b = 3",
+     "f(x) = -x^3 + 3x^2"
+    ],
+    "zeilen_ab": [
+     "abziehen",
+     "b gleich",
+     "b gleich drei"
+    ],
+    "markiert_zeile": 2
+   },
+   "sfx": [
+    {
+     "datei": "tick_001.wav",
+     "bei": "abziehen",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "b gleich",
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "b gleich drei",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "probe",
+   "sprecher": "Die Probe am Graphen: Er geht genau durch beide Punkte und hat dort waagrechte Tangenten.",
+   "titel": "Probe am Graphen",
+   "markiert": "Probe",
+   "buehne": {
+    "typ": "graph",
+    "formel": "f(x) = -x^3 + 3x^2",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "zeichnen": true,
+      "label_x": 3.1,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "typ": "punkt",
+      "x": 0,
+      "y": 0,
+      "name": "T(0 | 0)",
+      "seite": "rechts"
+     },
+     {
+      "typ": "punkt",
+      "x": 2,
+      "y": 4,
+      "name": "H(2 | 4)",
+      "seite": "oben"
+     },
+     {
+      "typ": "tangente",
+      "f": "f",
+      "x0": 0,
+      "von": -0.7,
+      "bis": 0.7,
+      "farbe": "blau",
+      "ab": "waagrechte"
+     },
+     {
+      "typ": "tangente",
+      "f": "f",
+      "x0": 2,
+      "von": 1.3,
+      "bis": 2.7,
+      "farbe": "blau",
+      "ab": "waagrechte"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.2,
+     "db": -11
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "waagrechte",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Merk dir die Übersetzung: Punkt heißt f von x gleich y. Extrempunkt heißt zusätzlich f Strich gleich null. Wendepunkt heißt f zwei Strich gleich null.",
+   "titel": "Die Übersetzungstabelle",
+   "markiert": "Übersetzung",
+   "buehne": {
+    "typ": "liste",
+    "punkte": [
+     {
+      "tex": "P(x_0 \\mid y_0): \\; f(x_0) = y_0",
+      "ab": "Punkt heißt"
+     },
+     {
+      "tex": "\\text{Extrempunkt: } f'(x_0) = 0",
+      "ab": "Extrempunkt"
+     },
+     {
+      "tex": "\\text{Wendepunkt: } f''(x_0) = 0",
+      "ab": "Wendepunkt"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "tick_001.wav",
+     "bei": "Punkt heißt",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Extrempunkt",
+     "db": -10
+    },
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": "Wendepunkt",
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 42.72,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 7.608,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.908
+   },
+   {
+    "id": "ansatz",
+    "start": 7.608,
+    "dauer": 6.366,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.666
+   },
+   {
+    "id": "bedingungen",
+    "start": 13.974,
+    "dauer": 6.435,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.735
+   },
+   {
+    "id": "loesen",
+    "start": 20.409,
+    "dauer": 5.855,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.155
+   },
+   {
+    "id": "probe",
+    "start": 26.264,
+    "dauer": 5.216,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.516
+   },
+   {
+    "id": "merksatz",
+    "start": 31.48,
+    "dauer": 11.24,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 8.94
+   }
+  ]
+ },
+ "ton": "steckbriefaufgabe.mp3"
+}

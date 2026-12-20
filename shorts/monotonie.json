@@ -1,0 +1,393 @@
+{
+ "id": "monotonie",
+ "nr": 16,
+ "titel": "Monotonie an f′ ablesen",
+ "thema": "analysis",
+ "einheit": "kurvendiskussion",
+ "kicker": "Analysis · Kurvendiskussion",
+ "musik": {
+  "datei": "holizna-april-showers.mp3",
+  "ab": 8,
+  "lautstaerke_db": -13
+ },
+ "graph": {
+  "funktionen": {
+   "f": "(x*x*x/3 - x*x - 3*x)/3",
+   "fs": "(x*x - 2*x - 3)/3"
+  },
+  "bereich": {
+   "x": [
+    -2.6,
+    4.6
+   ],
+   "y": [
+    -3.6,
+    3.0
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Wo steigt ein Graph, wo fällt er? Das musst du nicht am Graphen raten. Die Ableitung sagt es dir genau.",
+   "titel": "Wo steigt f, wo fällt f?",
+   "markiert": "steigt",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 4.3,
+      "label_dx": -10,
+      "label_dy": -30,
+      "zeichnen": true
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    }
+   ]
+  },
+  {
+   "id": "ableitung",
+   "sprecher": "Zeichne f Strich dazu. Die Nullstellen von f Strich liegen bei minus eins und drei.",
+   "titel": "f′ dazu zeichnen",
+   "markiert": "f′",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 4.3,
+      "label_dx": -10,
+      "label_dy": -30
+     },
+     {
+      "typ": "kurve",
+      "f": "fs",
+      "label": "f′",
+      "farbe": "blau",
+      "breite": 5,
+      "label_x": 4.1,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0,
+      "zeichnen": true,
+      "ab": 0.2
+     },
+     {
+      "typ": "punkt",
+      "x": -1,
+      "y": 0,
+      "farbe": "blau",
+      "ab": "minus eins"
+     },
+     {
+      "typ": "punkt",
+      "x": 3,
+      "y": 0,
+      "farbe": "blau",
+      "ab": "drei."
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "minus eins",
+     "db": -9
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "drei.",
+     "db": -9
+    }
+   ]
+  },
+  {
+   "id": "plus",
+   "sprecher": "Wo f Strich über der x-Achse liegt, also positiv ist, steigt f. Das ist links von minus eins und rechts von drei.",
+   "titel": "f′ > 0: f steigt",
+   "markiert": "steigt",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "id": "plus",
+      "typ": "flaeche",
+      "f": "fs",
+      "a": -2.6,
+      "b": 4.6,
+      "vorzeichen": true,
+      "deckkraft": 0.25,
+      "ab": 0.2
+     },
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 4.3,
+      "label_dx": -10,
+      "label_dy": -30
+     },
+     {
+      "typ": "kurve",
+      "f": "fs",
+      "label": "f′",
+      "farbe": "blau",
+      "breite": 5,
+      "label_x": 4.1,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "typ": "punkt",
+      "x": -1,
+      "y": 0,
+      "farbe": "blau"
+     },
+     {
+      "typ": "punkt",
+      "x": 3,
+      "y": 0,
+      "farbe": "blau"
+     },
+     {
+      "typ": "text",
+      "x": -2.0,
+      "y": 1.6,
+      "text": "steigt",
+      "groesse": 36,
+      "farbe": "minze",
+      "ab": "links"
+     },
+     {
+      "typ": "text",
+      "x": 3.9,
+      "y": 1.6,
+      "text": "steigt",
+      "groesse": 36,
+      "farbe": "minze",
+      "ab": "rechts von"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.2,
+     "db": -11
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "links",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "rechts von",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "minus",
+   "sprecher": "Wo f Strich negativ ist, fällt f. Hier also zwischen minus eins und drei.",
+   "titel": "f′ < 0: f fällt",
+   "markiert": "fällt",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "id": "plus",
+      "typ": "flaeche",
+      "f": "fs",
+      "a": -2.6,
+      "b": 4.6,
+      "vorzeichen": true,
+      "deckkraft": 0.25
+     },
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 4.3,
+      "label_dx": -10,
+      "label_dy": -30
+     },
+     {
+      "typ": "kurve",
+      "f": "fs",
+      "label": "f′",
+      "farbe": "blau",
+      "breite": 5,
+      "label_x": 4.1,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "typ": "punkt",
+      "x": -1,
+      "y": 0,
+      "farbe": "blau"
+     },
+     {
+      "typ": "punkt",
+      "x": 3,
+      "y": 0,
+      "farbe": "blau"
+     },
+     {
+      "typ": "text",
+      "x": -2.0,
+      "y": 1.6,
+      "text": "steigt",
+      "groesse": 36,
+      "farbe": "minze"
+     },
+     {
+      "typ": "text",
+      "x": 3.9,
+      "y": 1.6,
+      "text": "steigt",
+      "groesse": 36,
+      "farbe": "minze"
+     },
+     {
+      "typ": "text",
+      "x": 1.0,
+      "y": 1.0,
+      "text": "fällt",
+      "groesse": 36,
+      "farbe": "koralle",
+      "ab": "fällt"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "fällt",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "intervalle",
+   "sprecher": "Aufschreiben in Intervallen: Streng monoton steigend bis minus eins und ab drei. Streng monoton fallend dazwischen.",
+   "titel": "In Intervallen aufschreiben",
+   "markiert": "Intervallen",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "f'(x) = \\tfrac{1}{3}(x+1)(x-3)",
+     "x < -1 \\text{ oder } x > 3: \\; f' > 0, \\; f \\nearrow",
+     "-1 < x < 3: \\; f' < 0, \\; f \\searrow"
+    ],
+    "zeilen_ab": [
+     0.3,
+     "Streng monoton steigend",
+     "fallend"
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Streng monoton steigend",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "fallend",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Merk dir: Das Vorzeichen von f Strich entscheidet. Plus heißt steigend, minus heißt fallend.",
+   "titel": "Das Vorzeichen von f′ entscheidet",
+   "markiert": "Vorzeichen",
+   "buehne": {
+    "typ": "merksatz",
+    "tex": "f'(x) > 0 \\Rightarrow f \\nearrow \\qquad f'(x) < 0 \\Rightarrow f \\searrow",
+    "unter": "Lernpfad · Analysis · Kurvendiskussion"
+   },
+   "sfx": [
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": 0.3,
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 38.598,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 6.006,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.306
+   },
+   {
+    "id": "ableitung",
+    "start": 6.006,
+    "dauer": 5.495,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.795
+   },
+   {
+    "id": "plus",
+    "start": 11.501,
+    "dauer": 7.48,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.78
+   },
+   {
+    "id": "minus",
+    "start": 18.981,
+    "dauer": 5.042,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.342
+   },
+   {
+    "id": "intervalle",
+    "start": 24.023,
+    "dauer": 7.039,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.339
+   },
+   {
+    "id": "merksatz",
+    "start": 31.062,
+    "dauer": 7.536,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.236
+   }
+  ]
+ },
+ "ton": "monotonie.mp3"
+}

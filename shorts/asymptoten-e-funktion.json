@@ -1,0 +1,322 @@
+{
+ "id": "asymptoten-e-funktion",
+ "nr": 17,
+ "titel": "Asymptoten von e-Funktionen erkennen",
+ "thema": "analysis",
+ "einheit": "e-funktion",
+ "kicker": "Analysis · e-Funktion",
+ "musik": {
+  "datei": "holizna-fresh-fit.mp3",
+  "ab": 10,
+  "lautstaerke_db": -13
+ },
+ "graph": {
+  "funktionen": {
+   "e": "exp(x)",
+   "g": "exp(x) + 1",
+   "h": "2 - exp(-x)"
+  },
+  "bereich": {
+   "x": [
+    -4.2,
+    3.2
+   ],
+   "y": [
+    -1.2,
+    4.6
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Fast jede e-Funktion im Abi hat eine waagrechte Asymptote. Mit einem Trick siehst du sie in zwei Sekunden.",
+   "titel": "Die waagrechte Asymptote",
+   "markiert": "Asymptote",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "e",
+      "label": "eˣ",
+      "zeichnen": true,
+      "label_x": 1.35,
+      "label_dx": -20
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    }
+   ]
+  },
+  {
+   "id": "trick",
+   "sprecher": "Der Trick: e hoch x geht für sehr kleine x gegen null. Der Graph schmiegt sich links an die x-Achse, berührt sie aber nie.",
+   "titel": "eˣ → 0 für x → −∞",
+   "markiert": "→ 0",
+   "buehne": {
+    "typ": "graph",
+    "formel": "\\lim_{x \\to -\\infty} e^x = 0",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "e",
+      "label": "eˣ",
+      "label_x": 1.35,
+      "label_dx": -20
+     },
+     {
+      "typ": "gerade",
+      "m": 0,
+      "b": 0,
+      "farbe": "koralle",
+      "gestrichelt": true,
+      "breite": 5,
+      "ab": "schmiegt"
+     },
+     {
+      "typ": "text",
+      "x": -3.0,
+      "y": 0.5,
+      "text": "y = 0",
+      "groesse": 34,
+      "farbe": "koralle",
+      "ab": "schmiegt"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": "schmiegt",
+     "db": -11
+    }
+   ]
+  },
+  {
+   "id": "verschoben",
+   "sprecher": "Steht noch plus eins dahinter, wird alles um eins nach oben geschoben. Die Asymptote ist dann y gleich eins.",
+   "titel": "eˣ + 1: Asymptote y = 1",
+   "markiert": "y = 1",
+   "buehne": {
+    "typ": "graph",
+    "formel": "f(x) = e^x + 1",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "e",
+      "farbe": "leise",
+      "breite": 4
+     },
+     {
+      "typ": "kurve",
+      "f": "g",
+      "label": "eˣ + 1",
+      "zeichnen": true,
+      "label_x": 1.0,
+      "label_dx": -20,
+      "ab": 0.3
+     },
+     {
+      "typ": "gerade",
+      "m": 0,
+      "b": 1,
+      "farbe": "koralle",
+      "gestrichelt": true,
+      "breite": 5,
+      "ab": "Asymptote"
+     },
+     {
+      "typ": "text",
+      "x": -3.0,
+      "y": 1.5,
+      "text": "y = 1",
+      "groesse": 34,
+      "farbe": "koralle",
+      "ab": "Asymptote"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.3,
+     "db": -11
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Asymptote",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "minus",
+   "sprecher": "Bei e hoch minus x ist es gespiegelt: Das geht für große x gegen null. Bei zwei minus e hoch minus x liegt die Asymptote also rechts, bei y gleich zwei.",
+   "titel": "2 − e⁻ˣ: Asymptote y = 2",
+   "markiert": "y = 2",
+   "buehne": {
+    "typ": "graph",
+    "formel": "\\lim_{x \\to +\\infty} e^{-x} = 0",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "h",
+      "label": "2 − e⁻ˣ",
+      "zeichnen": true,
+      "label_x": -0.55,
+      "label_dx": -16,
+      "ab": 0.3
+     },
+     {
+      "typ": "gerade",
+      "m": 0,
+      "b": 2,
+      "farbe": "koralle",
+      "gestrichelt": true,
+      "breite": 5,
+      "ab": "Asymptote"
+     },
+     {
+      "typ": "text",
+      "x": 2.4,
+      "y": 2.5,
+      "text": "y = 2",
+      "groesse": 34,
+      "farbe": "koralle",
+      "ab": "Asymptote"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Asymptote",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "regel",
+   "sprecher": "Also: Den e-Teil gedanklich auf null setzen. Was übrig bleibt, ist die Asymptote. Und schau, auf welcher Seite der e-Teil verschwindet.",
+   "titel": "e-Teil auf null setzen",
+   "markiert": "null setzen",
+   "buehne": {
+    "typ": "liste",
+    "punkte": [
+     {
+      "tex": "e^{x} \\to 0 \\;\\text{ für } x \\to -\\infty",
+      "ab": 0.3
+     },
+     {
+      "tex": "e^{-x} \\to 0 \\;\\text{ für } x \\to +\\infty",
+      "ab": 0.9
+     },
+     {
+      "text": "Rest = Asymptote",
+      "markiert": "Asymptote",
+      "ab": "übrig"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "tick_001.wav",
+     "bei": 0.3,
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": 0.9,
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "übrig",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Merk dir: Bei a mal e hoch k x plus c ist die Asymptote immer y gleich c.",
+   "titel": "Asymptote y = c",
+   "markiert": "y = c",
+   "buehne": {
+    "typ": "merksatz",
+    "tex": "f(x) = a \\cdot e^{kx} + c \\;\\Rightarrow\\; y = c",
+    "unter": "Lernpfad · Analysis · e-Funktion"
+   },
+   "sfx": [
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": 0.3,
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 45.065,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 6.145,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.445
+   },
+   {
+    "id": "trick",
+    "start": 6.145,
+    "dauer": 7.027,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.327
+   },
+   {
+    "id": "verschoben",
+    "start": 13.173,
+    "dauer": 6.575,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.875
+   },
+   {
+    "id": "minus",
+    "start": 19.747,
+    "dauer": 10.023,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 9.323
+   },
+   {
+    "id": "regel",
+    "start": 29.77,
+    "dauer": 7.794,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 7.094
+   },
+   {
+    "id": "merksatz",
+    "start": 37.564,
+    "dauer": 7.501,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.201
+   }
+  ]
+ },
+ "ton": "asymptoten-e-funktion.mp3"
+}

@@ -1,0 +1,365 @@
+{
+ "id": "parameter-a-k",
+ "nr": 18,
+ "titel": "a und k in a · eᵏˣ",
+ "thema": "analysis",
+ "einheit": "wachstum",
+ "kicker": "Analysis · Wachstum und Zerfall",
+ "musik": {
+  "datei": "freepd-hopeful.mp3",
+  "ab": 4,
+  "lautstaerke_db": -13
+ },
+ "graph": {
+  "funktionen": {
+   "a05": "0.5*exp(0.5*x)",
+   "a1": "exp(0.5*x)",
+   "a2": "2*exp(0.5*x)",
+   "am": "-exp(0.5*x)",
+   "k1": "exp(x)",
+   "k2": "exp(2*x)",
+   "km": "exp(-0.5*x)"
+  },
+  "bereich": {
+   "x": [
+    -3.6,
+    3.6
+   ],
+   "y": [
+    -2.6,
+    5.4
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Was machen eigentlich a und k in a mal e hoch k x? Schauen wir sie uns einzeln an.",
+   "titel": "Zwei Regler: a und k",
+   "markiert": "a und k",
+   "buehne": {
+    "typ": "formel",
+    "tex": "f(x) = a \\cdot e^{kx}",
+    "unter": "a: Start · k: Tempo",
+    "unter_ab": "einzeln"
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-short-pop.mp3",
+     "bei": "einzeln",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "a",
+   "sprecher": "a ist der Startwert. Bei x gleich null ist e hoch null gleich eins, also schneidet der Graph die y-Achse genau bei a. Hier bei einhalb, eins und zwei.",
+   "titel": "a = Startwert",
+   "markiert": "Startwert",
+   "buehne": {
+    "typ": "graph",
+    "formel": "f(0) = a \\cdot e^0 = a",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "a05",
+      "label": "a = 0,5",
+      "farbe": "leise",
+      "label_x": 3.2,
+      "label_dy": 36,
+      "ab": "einhalb"
+     },
+     {
+      "typ": "kurve",
+      "f": "a1",
+      "label": "a = 1",
+      "farbe": "blau",
+      "label_x": 2.9,
+      "label_dx": -10,
+      "ab": "eins und"
+     },
+     {
+      "typ": "kurve",
+      "f": "a2",
+      "label": "a = 2",
+      "label_x": 1.9,
+      "label_dx": -14,
+      "ab": "zwei."
+     },
+     {
+      "typ": "punkt",
+      "x": 0,
+      "y": 0.5,
+      "farbe": "leise",
+      "ab": "einhalb"
+     },
+     {
+      "typ": "punkt",
+      "x": 0,
+      "y": 1,
+      "farbe": "blau",
+      "ab": "eins und"
+     },
+     {
+      "typ": "punkt",
+      "x": 0,
+      "y": 2,
+      "ab": "zwei."
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "einhalb",
+     "db": -9
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "eins und",
+     "db": -9
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "zwei.",
+     "db": -9
+    }
+   ]
+  },
+  {
+   "id": "aneg",
+   "sprecher": "Ist a negativ, wird der Graph an der x-Achse gespiegelt.",
+   "titel": "a < 0: gespiegelt",
+   "markiert": "gespiegelt",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "a1",
+      "label": "a = 1",
+      "farbe": "blau",
+      "label_x": 2.9,
+      "label_dx": -10
+     },
+     {
+      "typ": "kurve",
+      "f": "am",
+      "label": "a = −1",
+      "farbe": "koralle",
+      "zeichnen": true,
+      "label_x": 2.6,
+      "label_dx": -14,
+      "label_dy": 40,
+      "ab": 0.3
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.3,
+     "db": -11
+    }
+   ]
+  },
+  {
+   "id": "k",
+   "sprecher": "k ist das Tempo. Je größer k, desto steiler wächst der Graph. Bei k gleich zwei verdoppelt sich das Tempo im Vergleich zu k gleich eins.",
+   "titel": "k = Tempo",
+   "markiert": "Tempo",
+   "buehne": {
+    "typ": "graph",
+    "formel": "f(x) = e^{kx}",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "a1",
+      "label": "k = 0,5",
+      "farbe": "leise",
+      "label_x": 3.0,
+      "label_dy": 40,
+      "ab": 0.2
+     },
+     {
+      "typ": "kurve",
+      "f": "k1",
+      "label": "k = 1",
+      "farbe": "blau",
+      "label_x": 1.3,
+      "label_dx": -14,
+      "ab": "größer k"
+     },
+     {
+      "typ": "kurve",
+      "f": "k2",
+      "label": "k = 2",
+      "label_x": 0.55,
+      "label_dx": -16,
+      "ab": "k gleich zwei"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "größer k",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "k gleich zwei",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "kneg",
+   "sprecher": "Ist k negativ, wird aus Wachstum Zerfall. Der Graph fällt und nähert sich der x-Achse, wie bei radioaktivem Zerfall.",
+   "titel": "k < 0: Zerfall",
+   "markiert": "Zerfall",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "a1",
+      "label": "k = 0,5",
+      "farbe": "leise",
+      "label_x": 3.0,
+      "label_dy": 40
+     },
+     {
+      "typ": "kurve",
+      "f": "km",
+      "label": "k = −0,5",
+      "farbe": "koralle",
+      "zeichnen": true,
+      "label_x": -2.6,
+      "label_dx": 16,
+      "label_ausrichtung": "left",
+      "ab": 0.3
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.3,
+     "db": -11
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Zerfall",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Also: a ist der Startwert. k größer null heißt Wachstum, k kleiner null heißt Zerfall.",
+   "titel": "a und k auf einen Blick",
+   "markiert": "auf einen Blick",
+   "buehne": {
+    "typ": "liste",
+    "punkte": [
+     {
+      "text": "a: Startwert f(0)",
+      "markiert": "Startwert",
+      "ab": "Startwert"
+     },
+     {
+      "text": "k > 0: Wachstum",
+      "markiert": "Wachstum",
+      "ab": "Wachstum"
+     },
+     {
+      "text": "k < 0: Zerfall",
+      "markiert": "Zerfall",
+      "ab": "Zerfall"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "tick_001.wav",
+     "bei": "Startwert",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Wachstum",
+     "db": -10
+    },
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": "Zerfall",
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 41.837,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 5.298,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.598
+   },
+   {
+    "id": "a",
+    "start": 5.298,
+    "dauer": 9.744,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 9.044
+   },
+   {
+    "id": "aneg",
+    "start": 15.042,
+    "dauer": 4.044,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 3.344
+   },
+   {
+    "id": "k",
+    "start": 19.085,
+    "dauer": 8.328,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 7.628
+   },
+   {
+    "id": "kneg",
+    "start": 27.413,
+    "dauer": 7.434,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.734
+   },
+   {
+    "id": "merksatz",
+    "start": 34.847,
+    "dauer": 6.99,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.69
+   }
+  ]
+ },
+ "ton": "parameter-a-k.mp3"
+}

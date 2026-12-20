@@ -1,0 +1,328 @@
+{
+ "id": "extremwert-schachtel",
+ "nr": 20,
+ "titel": "Die größte Schachtel aus einem Blatt",
+ "thema": "analysis",
+ "einheit": "rekonstruktion",
+ "kicker": "Analysis · Optimierung",
+ "musik": {
+  "datei": "holizna-bus-stop.mp3",
+  "ab": 30,
+  "lautstaerke_db": -13
+ },
+ "graph": {
+  "funktionen": {
+   "V": "x*(12-2*x)**2"
+  },
+  "bereich": {
+   "x": [
+    -0.6,
+    6.6
+   ],
+   "y": [
+    -16,
+    150
+   ]
+  },
+  "schritt": {
+   "x": 1,
+   "y": 20
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Aus einem quadratischen Blatt, zwölf mal zwölf Zentimeter, schneidest du an den Ecken Quadrate aus und faltest eine Schachtel. Wie groß müssen die Ecken sein, damit möglichst viel hineinpasst?",
+   "titel": "Welche Ecken geben das größte Volumen?",
+   "markiert": "größte Volumen",
+   "buehne": {
+    "typ": "formel",
+    "tex": "12\\,\\text{cm} \\times 12\\,\\text{cm}",
+    "unter": "Ecken der Seitenlänge x ausschneiden",
+    "unter_markiert": "x",
+    "unter_ab": "Ecken"
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-finger-snap.mp3",
+     "bei": "schneidest",
+     "db": -12
+    },
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": "faltest",
+     "db": -12
+    }
+   ]
+  },
+  {
+   "id": "ziel",
+   "sprecher": "Die Höhe der Schachtel ist x. Der Boden ist ein Quadrat mit Seite zwölf minus zwei x. Das Volumen ist also x mal Klammer zwölf minus zwei x zum Quadrat.",
+   "titel": "Zielfunktion aufstellen",
+   "markiert": "Zielfunktion",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "\\text{Höhe: } x",
+     "\\text{Boden: } (12 - 2x)^2",
+     "V(x) = x\\,(12 - 2x)^2, \\quad 0 < x < 6"
+    ],
+    "zeilen_ab": [
+     "Die Höhe",
+     "Der Boden",
+     "Das Volumen"
+    ],
+    "markiert_zeile": 2
+   },
+   "sfx": [
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Die Höhe",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Der Boden",
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "Das Volumen",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "graph",
+   "sprecher": "Der Graph zeigt es: Für kleine und große x ist kaum Volumen da. Dazwischen gibt es einen Hochpunkt.",
+   "titel": "Irgendwo dazwischen ist das Maximum",
+   "markiert": "Maximum",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "V",
+      "label": "V(x)",
+      "zeichnen": true,
+      "von": 0,
+      "bis": 6,
+      "label_x": 4.5,
+      "label_dx": 10,
+      "label_ausrichtung": "left",
+      "label_dy": -10
+     },
+     {
+      "typ": "punkt",
+      "x": 2,
+      "y": 128,
+      "name": "?",
+      "seite": "oben",
+      "ab": "Hochpunkt"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-two-tone-hint-chime.mp3",
+     "bei": "Hochpunkt",
+     "db": -12
+    }
+   ]
+  },
+  {
+   "id": "ableiten",
+   "sprecher": "Ableiten und null setzen. Es bleibt x gleich zwei, denn x gleich sechs würde gar keinen Boden lassen.",
+   "titel": "V′(x) = 0",
+   "markiert": "V′(x) = 0",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "V'(x) = (12-2x)^2 - 4x(12-2x)",
+     "= (12-2x)(12-6x) = 0",
+     "x = 6 \\;\\text{(kein Boden)}, \\quad x = 2"
+    ],
+    "zeilen_ab": [
+     0.3,
+     "null setzen",
+     "Es bleibt"
+    ],
+    "markiert_zeile": 2
+   },
+   "sfx": [
+    {
+     "datei": "tick_001.wav",
+     "bei": 0.3,
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "null setzen",
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "Es bleibt",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "ergebnis",
+   "sprecher": "Bei zwei Zentimetern passen hundertachtundzwanzig Kubikzentimeter hinein.",
+   "titel": "x = 2 cm, V = 128 cm³",
+   "markiert": "128 cm³",
+   "buehne": {
+    "typ": "graph",
+    "formel": "V(2) = 2 \\cdot 8^2 = 128\\,\\text{cm}^3",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "V",
+      "label": "V(x)",
+      "von": 0,
+      "bis": 6,
+      "label_x": 4.5,
+      "label_dx": 10,
+      "label_ausrichtung": "left",
+      "label_dy": -10
+     },
+     {
+      "typ": "lot",
+      "x": 2,
+      "f": "V"
+     },
+     {
+      "typ": "punkt",
+      "x": 2,
+      "y": 128,
+      "name": "H(2 | 128)",
+      "seite": "rechts",
+      "ab": 0.3
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": 0.3,
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Das Rezept für jede Extremwertaufgabe: Zielfunktion aufstellen, Definitionsbereich festlegen, ableiten, null setzen und die Ränder prüfen.",
+   "titel": "Rezept für Extremwertaufgaben",
+   "markiert": "Rezept",
+   "buehne": {
+    "typ": "liste",
+    "punkte": [
+     {
+      "text": "Zielfunktion aufstellen",
+      "markiert": "Zielfunktion",
+      "ab": "Zielfunktion"
+     },
+     {
+      "text": "Definitionsbereich festlegen",
+      "ab": "Definitionsbereich"
+     },
+     {
+      "text": "Ableiten und null setzen",
+      "ab": "ableiten"
+     },
+     {
+      "text": "Ränder prüfen",
+      "markiert": "Ränder",
+      "ab": "Ränder"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "tick_001.wav",
+     "bei": "Zielfunktion",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Definitionsbereich",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "ableiten",
+     "db": -10
+    },
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": "Ränder",
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 46.028,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 10.0,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 9.3
+   },
+   {
+    "id": "ziel",
+    "start": 10.0,
+    "dauer": 8.885,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 8.185
+   },
+   {
+    "id": "graph",
+    "start": 18.885,
+    "dauer": 6.203,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.503
+   },
+   {
+    "id": "ableiten",
+    "start": 25.088,
+    "dauer": 5.959,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.259
+   },
+   {
+    "id": "ergebnis",
+    "start": 31.047,
+    "dauer": 4.926,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.226
+   },
+   {
+    "id": "merksatz",
+    "start": 35.973,
+    "dauer": 10.055,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 7.755
+   }
+  ]
+ },
+ "ton": "extremwert-schachtel.mp3"
+}

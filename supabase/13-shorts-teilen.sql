@@ -31,7 +31,27 @@ insert into public.shorts (id, einheit, thema, sekunden) values
   ('flaeche-zwischen-graphen', 'flaechen', 'efunktion', 31),
   ('skalarprodukt-rechter-winkel', 'raum-vektoren', 'geometrie', 42),
   ('baumdiagramm-pfadregeln', 'zufallsgroessen', 'stochastik', 38),
-  ('sigma-regeln', 'prognose', 'stochastik', 40)
+  ('sigma-regeln', 'prognose', 'stochastik', 40),
+  ('produktregel', 'ableitung', 'kurvendiskussion', 46),
+  ('quotientenregel', 'ableitung', 'kurvendiskussion', 44),
+  ('kurvendiskussion-6-schritte', 'kurvendiskussion', 'kurvendiskussion', 52),
+  ('wendepunkt', 'kurvendiskussion', 'kurvendiskussion', 40),
+  ('monotonie', 'kurvendiskussion', 'kurvendiskussion', 39),
+  ('asymptoten-e-funktion', 'e-funktion', 'efunktion', 45),
+  ('parameter-a-k', 'wachstum', 'efunktion', 42),
+  ('ortskurve', 'kurvenscharen', 'kurvendiskussion', 37),
+  ('extremwert-schachtel', 'rekonstruktion', 'kurvendiskussion', 46),
+  ('steckbriefaufgabe', 'rekonstruktion', 'kurvendiskussion', 43),
+  ('newton-verfahren', 'tangenten', 'kurvendiskussion', 44),
+  ('hauptsatz', 'integral', 'efunktion', 46),
+  ('mittelwert-integral', 'integral', 'efunktion', 36),
+  ('rotationskoerper', 'rotation', 'efunktion', 41),
+  ('uneigentliches-integral', 'e-integral', 'efunktion', 43),
+  ('integrationsregeln', 'integral', 'efunktion', 43),
+  ('aenderungsrate-bestand', 'bestaende', 'efunktion', 45),
+  ('vektor-pfeil', 'raum-vektoren', 'geometrie', 41),
+  ('geradengleichung', 'geraden', 'geometrie', 39),
+  ('lage-geraden', 'geraden', 'geometrie', 44)
 on conflict (id) do update set einheit = excluded.einheit, thema = excluded.thema, sekunden = excluded.sekunden;
 -- SHORTS-ENDE
 

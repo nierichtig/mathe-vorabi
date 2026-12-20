@@ -1,0 +1,357 @@
+{
+ "id": "lage-geraden",
+ "nr": 31,
+ "titel": "Lage zweier Geraden: vier Fälle",
+ "thema": "geometrie",
+ "einheit": "geraden",
+ "kicker": "Geometrie · Lagebeziehungen",
+ "musik": {
+  "datei": "holizna-lost-in-thought.mp3",
+  "ab": 70,
+  "lautstaerke_db": -14
+ },
+ "graph": {
+  "bereich": {
+   "x": [
+    -0.6,
+    7.4
+   ],
+   "y": [
+    -0.6,
+    5.6
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Zwei Geraden im Raum können auf genau vier Arten zueinander liegen. Parallel, identisch, schneidend oder windschief.",
+   "titel": "Vier Möglichkeiten",
+   "markiert": "Vier",
+   "buehne": {
+    "typ": "liste",
+    "punkte": [
+     {
+      "text": "parallel",
+      "ab": "Parallel"
+     },
+     {
+      "text": "identisch",
+      "ab": "identisch"
+     },
+     {
+      "text": "schneidend",
+      "ab": "schneidend"
+     },
+     {
+      "text": "windschief",
+      "markiert": "windschief",
+      "ab": "windschief"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Parallel",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "identisch",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "schneidend",
+     "db": -10
+    },
+    {
+     "datei": "sk-short-pop.mp3",
+     "bei": "windschief",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "parallel",
+   "sprecher": "Parallel: gleiche Richtung, aber kein gemeinsamer Punkt. Die Richtungsvektoren sind Vielfache voneinander.",
+   "titel": "Parallel",
+   "markiert": "Parallel",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "gerade",
+      "m": 0.5,
+      "b": 0.5,
+      "farbe": "tinte",
+      "breite": 5,
+      "label": "g",
+      "label_x": 6.4,
+      "label_dy": -34,
+      "ab": 0.2
+     },
+     {
+      "typ": "gerade",
+      "m": 0.5,
+      "b": 2.2,
+      "farbe": "blau",
+      "breite": 5,
+      "label": "h",
+      "label_x": 5.4,
+      "label_dy": -34,
+      "ab": 0.6
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.2,
+     "db": -11
+    },
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.6,
+     "db": -11
+    }
+   ]
+  },
+  {
+   "id": "identisch",
+   "sprecher": "Identisch: gleiche Richtung, und ein Punkt der einen liegt auch auf der anderen. Dann sind es dieselben Geraden.",
+   "titel": "Identisch",
+   "markiert": "Identisch",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "gerade",
+      "m": 0.5,
+      "b": 1.2,
+      "farbe": "tinte",
+      "breite": 9,
+      "ab": 0.2
+     },
+     {
+      "typ": "gerade",
+      "m": 0.5,
+      "b": 1.2,
+      "farbe": "blau",
+      "breite": 4,
+      "gestrichelt": true,
+      "label": "g = h",
+      "label_x": 5.6,
+      "label_dy": -36,
+      "ab": "Punkt"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.2,
+     "db": -11
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "dieselben",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "schneidend",
+   "sprecher": "Schneidend: verschiedene Richtungen und genau ein gemeinsamer Punkt, der Schnittpunkt.",
+   "titel": "Schneidend",
+   "markiert": "Schneidend",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "gerade",
+      "m": 0.5,
+      "b": 0.5,
+      "farbe": "tinte",
+      "breite": 5,
+      "label": "g",
+      "label_x": 6.4,
+      "label_dy": -34,
+      "ab": 0.2
+     },
+     {
+      "typ": "gerade",
+      "m": -1,
+      "b": 5,
+      "farbe": "blau",
+      "breite": 5,
+      "label": "h",
+      "label_x": 0.6,
+      "label_dy": -34,
+      "ab": 0.5
+     },
+     {
+      "typ": "punkt",
+      "x": 3,
+      "y": 2,
+      "name": "S",
+      "seite": "unten",
+      "ab": "Schnittpunkt"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.2,
+     "db": -11
+    },
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.5,
+     "db": -11
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Schnittpunkt",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "windschief",
+   "sprecher": "Windschief gibt es nur im Raum: verschiedene Richtungen, aber trotzdem kein Schnittpunkt. Die eine läuft einfach über die andere hinweg, wie zwei Brücken.",
+   "titel": "Windschief: nur im Raum",
+   "markiert": "nur im Raum",
+   "buehne": {
+    "typ": "formel",
+    "tex": "\\vec u \\neq k \\cdot \\vec v \\;\\text{ und }\\; g \\cap h = \\emptyset",
+    "unter": "verschiedene Richtung, kein Schnittpunkt",
+    "unter_markiert": "kein Schnittpunkt",
+    "unter_ab": "trotzdem"
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-short-pop.mp3",
+     "bei": "trotzdem",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "vorgehen",
+   "sprecher": "So prüfst du es: Sind die Richtungsvektoren Vielfache? Dann Punktprobe, für parallel oder identisch. Sonst gleichsetzen: Gibt es eine Lösung, schneiden sie sich, sonst windschief.",
+   "titel": "So prüfst du es",
+   "markiert": "prüfst",
+   "buehne": {
+    "typ": "liste",
+    "punkte": [
+     {
+      "text": "Richtungen Vielfache?",
+      "markiert": "Vielfache",
+      "ab": "Vielfache"
+     },
+     {
+      "text": "ja: Punktprobe → parallel oder identisch",
+      "ab": "Punktprobe"
+     },
+     {
+      "text": "nein: gleichsetzen → Schnittpunkt",
+      "ab": "gleichsetzen"
+     },
+     {
+      "text": "keine Lösung → windschief",
+      "markiert": "windschief",
+      "ab": "sonst windschief"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "tick_001.wav",
+     "bei": "Vielfache",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Punktprobe",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "gleichsetzen",
+     "db": -10
+    },
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": "sonst windschief",
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 44.206,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 7.132,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.432
+   },
+   {
+    "id": "parallel",
+    "start": 7.132,
+    "dauer": 6.342,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.642
+   },
+   {
+    "id": "identisch",
+    "start": 13.474,
+    "dauer": 5.924,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.224
+   },
+   {
+    "id": "schneidend",
+    "start": 19.399,
+    "dauer": 4.752,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.052
+   },
+   {
+    "id": "windschief",
+    "start": 24.151,
+    "dauer": 8.386,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 7.686
+   },
+   {
+    "id": "vorgehen",
+    "start": 32.537,
+    "dauer": 11.669,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 9.369
+   }
+  ]
+ },
+ "ton": "lage-geraden.mp3"
+}

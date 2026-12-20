@@ -1,0 +1,451 @@
+{
+ "id": "vektor-pfeil",
+ "nr": 29,
+ "titel": "Vektor als Pfeil, Ortsvektor als Adresse",
+ "thema": "geometrie",
+ "einheit": "raum-vektoren",
+ "kicker": "Geometrie · Vektoren",
+ "musik": {
+  "datei": "freepd-groovin.mp3",
+  "ab": 40,
+  "lautstaerke_db": -13
+ },
+ "graph": {
+  "bereich": {
+   "x": [
+    -0.8,
+    7.2
+   ],
+   "y": [
+    -0.8,
+    5.6
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Ein Vektor ist eine Verschiebung. Er sagt, wie weit es nach rechts und wie weit nach oben geht. Hier drei nach rechts und zwei nach oben.",
+   "titel": "Ein Vektor ist eine Verschiebung",
+   "markiert": "Verschiebung",
+   "buehne": {
+    "typ": "graph",
+    "formel": "\\vec v = \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}",
+    "formel_ab": "Hier",
+    "objekte": [
+     {
+      "typ": "punkt",
+      "x": 1,
+      "y": 1,
+      "name": "A",
+      "seite": "links",
+      "ab": 0.2
+     },
+     {
+      "typ": "vektor",
+      "von": [
+       1,
+       1
+      ],
+      "nach": [
+       4,
+       3
+      ],
+      "name": "AB",
+      "farbe": "blau",
+      "zeichnen": true,
+      "ab": 0.6
+     },
+     {
+      "typ": "punkt",
+      "x": 4,
+      "y": 3,
+      "name": "B",
+      "seite": "rechts",
+      "ab": 0.9
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.6,
+     "db": -11
+    },
+    {
+     "datei": "sk-short-pop.mp3",
+     "bei": "Hier",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "ueberall",
+   "sprecher": "Wichtig: Der Pfeil hat keinen festen Ort. Alle Pfeile mit gleicher Länge und Richtung sind derselbe Vektor.",
+   "titel": "Überall derselbe Vektor",
+   "markiert": "derselbe",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "punkt",
+      "x": 1,
+      "y": 1,
+      "name": "A",
+      "seite": "links"
+     },
+     {
+      "typ": "vektor",
+      "von": [
+       1,
+       1
+      ],
+      "nach": [
+       4,
+       3
+      ],
+      "name": "AB",
+      "farbe": "blau"
+     },
+     {
+      "typ": "punkt",
+      "x": 4,
+      "y": 3,
+      "name": "B",
+      "seite": "rechts"
+     },
+     {
+      "typ": "vektor",
+      "von": [
+       3,
+       0.3
+      ],
+      "nach": [
+       6,
+       2.3
+      ],
+      "farbe": "blau",
+      "zeichnen": true,
+      "ab": "keinen"
+     },
+     {
+      "typ": "vektor",
+      "von": [
+       0.2,
+       2.6
+      ],
+      "nach": [
+       3.2,
+       4.6
+      ],
+      "farbe": "blau",
+      "zeichnen": true,
+      "ab": "Alle"
+     },
+     {
+      "typ": "vektor",
+      "von": [
+       3.6,
+       3.4
+      ],
+      "nach": [
+       6.6,
+       5.4
+      ],
+      "farbe": "blau",
+      "zeichnen": true,
+      "ab": "Richtung"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": "keinen",
+     "db": -11
+    },
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": "Alle",
+     "db": -11
+    },
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": "Richtung",
+     "db": -11
+    }
+   ]
+  },
+  {
+   "id": "ortsvektor",
+   "sprecher": "Ein Ortsvektor startet dagegen immer im Ursprung. Er ist wie eine Adresse: Er zeigt genau auf einen Punkt.",
+   "titel": "Ortsvektor = Adresse",
+   "markiert": "Adresse",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "punkt",
+      "x": 0,
+      "y": 0,
+      "name": "O",
+      "seite": "links",
+      "ab": 0.2
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "y": 1,
+      "name": "A",
+      "seite": "links"
+     },
+     {
+      "typ": "punkt",
+      "x": 4,
+      "y": 3,
+      "name": "B",
+      "seite": "rechts"
+     },
+     {
+      "typ": "vektor",
+      "von": [
+       0,
+       0
+      ],
+      "nach": [
+       1,
+       1
+      ],
+      "name": "OA",
+      "farbe": "sand",
+      "zeichnen": true,
+      "seite": "rechts",
+      "ab": "Ursprung"
+     },
+     {
+      "typ": "vektor",
+      "von": [
+       0,
+       0
+      ],
+      "nach": [
+       4,
+       3
+      ],
+      "name": "OB",
+      "farbe": "koralle",
+      "zeichnen": true,
+      "seite": "rechts",
+      "ab": "Adresse"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": "Ursprung",
+     "db": -11
+    },
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": "Adresse",
+     "db": -11
+    }
+   ]
+  },
+  {
+   "id": "differenz",
+   "sprecher": "Und so hängt beides zusammen: Der Vektor von A nach B ist Ortsvektor B minus Ortsvektor A. Kurz: Spitze minus Fuß.",
+   "titel": "Spitze minus Fuß",
+   "markiert": "Spitze minus Fuß",
+   "buehne": {
+    "typ": "graph",
+    "formel": "\\vec{AB} = \\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix} - \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 2 \\end{pmatrix}",
+    "formel_ab": "Ortsvektor B",
+    "objekte": [
+     {
+      "typ": "punkt",
+      "x": 0,
+      "y": 0,
+      "name": "O",
+      "seite": "links"
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "y": 1,
+      "name": "A",
+      "seite": "links"
+     },
+     {
+      "typ": "punkt",
+      "x": 4,
+      "y": 3,
+      "name": "B",
+      "seite": "rechts"
+     },
+     {
+      "typ": "vektor",
+      "von": [
+       0,
+       0
+      ],
+      "nach": [
+       1,
+       1
+      ],
+      "name": "OA",
+      "farbe": "sand",
+      "seite": "rechts"
+     },
+     {
+      "typ": "vektor",
+      "von": [
+       0,
+       0
+      ],
+      "nach": [
+       4,
+       3
+      ],
+      "name": "OB",
+      "farbe": "koralle",
+      "seite": "rechts"
+     },
+     {
+      "typ": "vektor",
+      "von": [
+       1,
+       1
+      ],
+      "nach": [
+       4,
+       3
+      ],
+      "name": "AB",
+      "farbe": "blau",
+      "zeichnen": true,
+      "ab": "Der Vektor"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": "Der Vektor",
+     "db": -11
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Spitze",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "raum",
+   "sprecher": "Im Raum funktioniert alles genauso, nur mit drei Koordinaten statt zwei.",
+   "titel": "Im Raum: drei Koordinaten",
+   "markiert": "drei",
+   "buehne": {
+    "typ": "formel",
+    "tex": "\\vec{AB} = \\begin{pmatrix} b_1 - a_1 \\\\ b_2 - a_2 \\\\ b_3 - a_3 \\end{pmatrix}",
+    "unter": "genauso, nur 3D",
+    "unter_ab": "genauso"
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-short-pop.mp3",
+     "bei": "genauso",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Merk dir: Ein Vektor ist eine Verschiebung, ein Ortsvektor eine Adresse. Und der Verbindungsvektor ist Spitze minus Fuß.",
+   "titel": "Spitze minus Fuß",
+   "markiert": "Spitze minus Fuß",
+   "buehne": {
+    "typ": "merksatz",
+    "tex": "\\vec{AB} = \\vec{OB} - \\vec{OA}",
+    "unter": "Lernpfad · Geometrie · Raum und Vektoren"
+   },
+   "sfx": [
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": 0.3,
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 40.63,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 7.294,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.594
+   },
+   {
+    "id": "ueberall",
+    "start": 7.294,
+    "dauer": 6.238,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.538
+   },
+   {
+    "id": "ortsvektor",
+    "start": 13.532,
+    "dauer": 6.099,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.399
+   },
+   {
+    "id": "differenz",
+    "start": 19.631,
+    "dauer": 7.329,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.629
+   },
+   {
+    "id": "raum",
+    "start": 26.96,
+    "dauer": 4.74,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.04
+   },
+   {
+    "id": "merksatz",
+    "start": 31.701,
+    "dauer": 8.929,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.629
+   }
+  ]
+ },
+ "ton": "vektor-pfeil.mp3"
+}

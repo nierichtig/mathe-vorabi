@@ -1,0 +1,277 @@
+{
+  "id": "mittelwert-integral",
+  "nr": 24,
+  "titel": "Mittelwert einer Funktion als Rechteck",
+  "thema": "integral",
+  "einheit": "integral",
+  "kicker": "Integral · Mittelwert",
+  "musik": {
+    "datei": "freepd-ukulele-song.mp3",
+    "ab": 8,
+    "lautstaerke_db": -14
+  },
+  "graph": {
+    "funktionen": {
+      "f": "x*x",
+      "m": "3"
+    },
+    "bereich": {
+      "x": [
+        -0.6,
+        3.8
+      ],
+      "y": [
+        -1.2,
+        10.2
+      ]
+    },
+    "schritt": {
+      "x": 1,
+      "y": 2
+    }
+  },
+  "szenen": [
+    {
+      "id": "hook",
+      "sprecher": "Wie hoch ist eine Funktion im Durchschnitt? Zum Beispiel x Quadrat zwischen null und drei.",
+      "titel": "Wie hoch ist f im Schnitt?",
+      "markiert": "im Schnitt",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "f(x) = x²",
+            "label_x": 2.75,
+            "label_dx": -14,
+            "label_dy": -30,
+            "zeichnen": true,
+            "von": 0,
+            "bis": 3.1
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-lofi-reverse-riser.mp3",
+          "bei": 0,
+          "db": -12
+        }
+      ]
+    },
+    {
+      "id": "flaeche",
+      "sprecher": "Berechne zuerst die Fläche unter dem Graphen. Das Integral von null bis drei ergibt neun.",
+      "titel": "Fläche = 9",
+      "markiert": "9",
+      "buehne": {
+        "typ": "graph",
+        "formel": "\\int_0^3 x^2\\,dx = 9",
+        "objekte": [
+          {
+            "id": "A",
+            "typ": "flaeche",
+            "f": "f",
+            "a": 0,
+            "b": 3,
+            "farbe": "blau",
+            "wachsen": true,
+            "ab": 0.3
+          },
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "f(x) = x²",
+            "label_x": 2.75,
+            "label_dx": -14,
+            "label_dy": -30,
+            "von": 0,
+            "bis": 3.1
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": 0.3,
+          "db": -11
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "neun",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "rechteck",
+      "sprecher": "Jetzt suchst du ein Rechteck mit derselben Breite und derselben Fläche. Seine Höhe ist der Mittelwert. Neun durch drei, also drei.",
+      "titel": "Rechteck mit gleicher Fläche",
+      "markiert": "gleicher Fläche",
+      "buehne": {
+        "typ": "graph",
+        "formel": "m = \\dfrac{9}{3} = 3",
+        "formel_ab": "Neun durch",
+        "objekte": [
+          {
+            "id": "A",
+            "typ": "flaeche",
+            "f": "f",
+            "a": 0,
+            "b": 3,
+            "farbe": "blau",
+            "deckkraft": 0.18
+          },
+          {
+            "typ": "flaeche",
+            "f": "m",
+            "a": 0,
+            "b": 3,
+            "farbe": "koralle",
+            "deckkraft": 0.35,
+            "wachsen": true,
+            "ab": 0.3
+          },
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "f(x) = x²",
+            "label_x": 2.75,
+            "label_dx": -14,
+            "label_dy": -30,
+            "von": 0,
+            "bis": 3.1
+          },
+          {
+            "typ": "gerade",
+            "m": 0,
+            "b": 3,
+            "farbe": "koralle",
+            "gestrichelt": true,
+            "label": "m = 3",
+            "label_x": 3.35,
+            "ab": "Mittelwert"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": 0.3,
+          "db": -11
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "Neun durch",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "ausgleich",
+      "sprecher": "Was rechts über das Rechteck hinausragt, füllt links genau die Lücke darunter. Deshalb sind beide Flächen gleich.",
+      "titel": "Was oben übersteht, füllt unten auf",
+      "markiert": "füllt",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "flaeche",
+            "f": "f",
+            "g": "m",
+            "a": 1.732,
+            "b": 3,
+            "farbe": "blau",
+            "deckkraft": 0.4,
+            "ab": "rechts"
+          },
+          {
+            "typ": "flaeche",
+            "f": "m",
+            "g": "f",
+            "a": 0,
+            "b": 1.732,
+            "farbe": "koralle",
+            "deckkraft": 0.4,
+            "ab": "Lücke"
+          },
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "f(x) = x²",
+            "label_x": 2.75,
+            "label_dx": -14,
+            "label_dy": -30,
+            "von": 0,
+            "bis": 3.1
+          },
+          {
+            "typ": "gerade",
+            "m": 0,
+            "b": 3,
+            "farbe": "koralle",
+            "gestrichelt": true,
+            "label": "m = 3",
+            "label_x": 3.35
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": "rechts",
+          "db": -9
+        },
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": "Lücke",
+          "db": -9
+        }
+      ]
+    },
+    {
+      "id": "formel",
+      "sprecher": "Allgemein: Integral von a bis b, geteilt durch die Breite b minus a.",
+      "titel": "Die Formel",
+      "markiert": "Formel",
+      "buehne": {
+        "typ": "formel",
+        "tex": "m = \\dfrac{1}{b-a} \\int_a^b f(x)\\,dx",
+        "unter": "Fläche durch Breite",
+        "unter_markiert": "durch Breite",
+        "unter_ab": "geteilt"
+      },
+      "sfx": [
+        {
+          "datei": "sk-quick-air-whoosh.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-short-pop.mp3",
+          "bei": "geteilt",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "merksatz",
+      "sprecher": "Merk dir: Mittelwert gleich Fläche durch Breite. Das ist die Höhe des Rechtecks mit gleicher Fläche.",
+      "titel": "Fläche durch Breite",
+      "markiert": "Breite",
+      "buehne": {
+        "typ": "merksatz",
+        "tex": "m = \\dfrac{1}{b-a} \\int_a^b f(x)\\,dx",
+        "unter": "Lernpfad · Integral · Integral und Hauptsatz"
+      },
+      "sfx": [
+        {
+          "datei": "sk-achievement-sparkle.mp3",
+          "bei": 0.3,
+          "db": -11
+        }
+      ]
+    }
+  ]
+}

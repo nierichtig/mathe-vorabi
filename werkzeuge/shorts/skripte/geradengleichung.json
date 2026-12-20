@@ -1,0 +1,344 @@
+{
+  "id": "geradengleichung",
+  "nr": 30,
+  "titel": "Geradengleichung: Start plus Richtung mal t",
+  "thema": "geometrie",
+  "einheit": "geraden",
+  "kicker": "Geometrie · Geraden",
+  "musik": {
+    "datei": "holizna-good-vibes.mp3",
+    "ab": 60,
+    "lautstaerke_db": -14
+  },
+  "graph": {
+    "bereich": {
+      "x": [
+        -1.7,
+        5.9
+      ],
+      "y": [
+        -1.0,
+        3.9
+      ]
+    }
+  },
+  "szenen": [
+    {
+      "id": "hook",
+      "sprecher": "Eine Gerade im Raum beschreibst du wie eine Wegbeschreibung: Wo fange ich an, und in welche Richtung laufe ich?",
+      "titel": "Eine Wegbeschreibung",
+      "markiert": "Wegbeschreibung",
+      "buehne": {
+        "typ": "formel",
+        "tex": "g\\colon\\; \\vec x = \\vec p + t \\cdot \\vec u",
+        "unter": "Start plus Richtung mal t",
+        "unter_markiert": "Start",
+        "unter_ab": "Wo fange"
+      },
+      "sfx": [
+        {
+          "datei": "sk-lofi-reverse-riser.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-short-pop.mp3",
+          "bei": "Wo fange",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "stuetz",
+      "sprecher": "Der Stützvektor p zeigt auf den Startpunkt. Hier auf eins und eins.",
+      "titel": "Stützvektor: der Start",
+      "markiert": "Start",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "punkt",
+            "x": 0,
+            "y": 0,
+            "name": "O",
+            "seite": "links"
+          },
+          {
+            "typ": "vektor",
+            "von": [
+              0,
+              0
+            ],
+            "nach": [
+              1,
+              1
+            ],
+            "name": "p",
+            "farbe": "sand",
+            "seite": "rechts",
+            "zeichnen": true,
+            "ab": 0.4
+          },
+          {
+            "typ": "punkt",
+            "x": 1,
+            "y": 1,
+            "name": "P",
+            "seite": "unten",
+            "ab": "eins und"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-quick-air-whoosh.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": 0.4,
+          "db": -11
+        },
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": "eins und",
+          "db": -9
+        }
+      ]
+    },
+    {
+      "id": "richtung",
+      "sprecher": "Der Richtungsvektor u gibt die Richtung an. Hier zwei nach rechts, eins nach oben.",
+      "titel": "Richtungsvektor: die Richtung",
+      "markiert": "Richtung",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "punkt",
+            "x": 0,
+            "y": 0,
+            "name": "O",
+            "seite": "links"
+          },
+          {
+            "typ": "vektor",
+            "von": [
+              0,
+              0
+            ],
+            "nach": [
+              1,
+              1
+            ],
+            "name": "p",
+            "farbe": "sand",
+            "seite": "rechts"
+          },
+          {
+            "typ": "punkt",
+            "x": 1,
+            "y": 1,
+            "name": "P",
+            "seite": "unten"
+          },
+          {
+            "typ": "vektor",
+            "von": [
+              1,
+              1
+            ],
+            "nach": [
+              3,
+              2
+            ],
+            "name": "u",
+            "farbe": "blau",
+            "zeichnen": true,
+            "ab": 0.4
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": 0.4,
+          "db": -11
+        }
+      ]
+    },
+    {
+      "id": "t",
+      "sprecher": "Der Parameter t sagt, wie oft du u gehst. t gleich eins, t gleich zwei, und t gleich minus eins geht rückwärts. Alle Punkte zusammen ergeben die Gerade.",
+      "titel": "t läuft die Gerade ab",
+      "markiert": "t",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "punkt",
+            "x": 0,
+            "y": 0,
+            "name": "O",
+            "seite": "links"
+          },
+          {
+            "typ": "vektor",
+            "von": [
+              0,
+              0
+            ],
+            "nach": [
+              1,
+              1
+            ],
+            "name": "p",
+            "farbe": "sand",
+            "seite": "rechts"
+          },
+          {
+            "typ": "vektor",
+            "von": [
+              1,
+              1
+            ],
+            "nach": [
+              3,
+              2
+            ],
+            "name": "u",
+            "farbe": "blau"
+          },
+          {
+            "typ": "punkt",
+            "x": 1,
+            "y": 1,
+            "name": "t = 0",
+            "seite": "unten"
+          },
+          {
+            "typ": "punkt",
+            "x": 3,
+            "y": 2,
+            "name": "t = 1",
+            "seite": "unten",
+            "farbe": "blau",
+            "ab": "t gleich eins"
+          },
+          {
+            "typ": "punkt",
+            "x": 5,
+            "y": 3,
+            "name": "t = 2",
+            "seite": "unten",
+            "farbe": "blau",
+            "ab": "t gleich zwei"
+          },
+          {
+            "typ": "punkt",
+            "x": -1,
+            "y": 0,
+            "name": "t = −1",
+            "seite": "oben",
+            "farbe": "blau",
+            "ab": "minus eins"
+          },
+          {
+            "typ": "gerade",
+            "durch": [
+              [
+                1,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "farbe": "tinte",
+            "breite": 5,
+            "ab": "Alle Punkte"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": "t gleich eins",
+          "db": -9
+        },
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": "t gleich zwei",
+          "db": -9
+        },
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": "minus eins",
+          "db": -9
+        },
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": "Alle Punkte",
+          "db": -11
+        }
+      ]
+    },
+    {
+      "id": "punktprobe",
+      "sprecher": "Liegt der Punkt sieben und vier auf der Geraden? Gleichsetzen: Beide Zeilen liefern t gleich drei. Also ja.",
+      "titel": "Punktprobe",
+      "markiert": "Punktprobe",
+      "buehne": {
+        "typ": "rechnung",
+        "zeilen": [
+          "\\begin{pmatrix} 7 \\\\ 4 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} + t \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}",
+          "1 + 2t = 7 \\;\\Rightarrow\\; t = 3",
+          "1 + t = 4 \\;\\Rightarrow\\; t = 3 \\;\\checkmark"
+        ],
+        "zeilen_ab": [
+          0.3,
+          "Gleichsetzen",
+          "Beide"
+        ],
+        "markiert_zeile": 2
+      },
+      "sfx": [
+        {
+          "datei": "sk-book-page-flip.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Gleichsetzen",
+          "db": -10
+        },
+        {
+          "datei": "sk-glockenspiel-success-chime.mp3",
+          "bei": "Also ja",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "merksatz",
+      "sprecher": "Merk dir: Stützvektor ist der Start, Richtungsvektor die Richtung, und t sagt, wie weit du gehst.",
+      "titel": "Start, Richtung, wie weit",
+      "markiert": "wie weit",
+      "buehne": {
+        "typ": "merksatz",
+        "tex": "g\\colon\\; \\vec x = \\vec p + t \\cdot \\vec u",
+        "unter": "Lernpfad · Geometrie · Geraden"
+      },
+      "sfx": [
+        {
+          "datei": "sk-achievement-sparkle.mp3",
+          "bei": 0.3,
+          "db": -11
+        }
+      ]
+    }
+  ]
+}
