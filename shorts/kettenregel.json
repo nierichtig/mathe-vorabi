@@ -1,0 +1,234 @@
+{
+ "id": "kettenregel",
+ "nr": 3,
+ "titel": "Kettenregel: außen mal innen",
+ "thema": "analysis",
+ "einheit": "ableitung",
+ "kicker": "Analysis · Ableitungsregeln",
+ "musik": {
+  "datei": "freepd-meditating-beat.mp3",
+  "ab": 8,
+  "lautstaerke_db": -11
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Wie leitet man drei x plus eins, alles hoch fünf, ab? Mit der Kettenregel. Und die erklär ich dir in dreißig Sekunden.",
+   "titel": "Kettenregel in 30 Sekunden",
+   "markiert": "30 Sekunden",
+   "buehne": {
+    "typ": "formel",
+    "tex": "f(x) = (3x+1)^5",
+    "unter": "ausmultiplizieren? Nein danke",
+    "unter_markiert": "Nein danke",
+    "unter_ab": "Kettenregel"
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-short-pop.mp3",
+     "bei": "Kettenregel",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "zerlegen",
+   "sprecher": "Zerlege die Funktion in eine äußere und eine innere Funktion. Außen steht hoch fünf, innen steht drei x plus eins.",
+   "titel": "Erst zerlegen",
+   "markiert": "zerlegen",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "\\text{außen: } u(v) = v^5",
+     "\\text{innen: } v(x) = 3x+1"
+    ],
+    "zeilen_ab": [
+     "Außen",
+     "innen steht"
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Außen",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "innen steht",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "regel",
+   "sprecher": "Die Regel lautet: äußere Ableitung mal innere Ableitung. Kurz gesagt: außen mal innen.",
+   "titel": "Die Regel",
+   "markiert": "Regel",
+   "buehne": {
+    "typ": "formel",
+    "tex": "f'(x) = u'\\big(v(x)\\big) \\cdot v'(x)",
+    "unter": "außen mal innen",
+    "unter_markiert": "außen mal innen",
+    "unter_ab": "Kurz"
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Kurz",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "rechnen",
+   "sprecher": "Außen abgeleitet ergibt fünf mal Klammer hoch vier. Innen abgeleitet ergibt drei. Zusammen: fünfzehn mal Klammer hoch vier.",
+   "titel": "Einsetzen und fertig",
+   "markiert": "fertig",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "u'(v) = 5v^4",
+     "v'(x) = 3",
+     "f'(x) = 5(3x+1)^4 \\cdot 3",
+     "= 15(3x+1)^4"
+    ],
+    "zeilen_ab": [
+     0.3,
+     "Innen",
+     "Zusammen",
+     "fünfzehn"
+    ],
+    "markiert_zeile": 3
+   },
+   "sfx": [
+    {
+     "datei": "tick_001.wav",
+     "bei": 0.3,
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Innen",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Zusammen",
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "fünfzehn",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "sprecher": "Das klappt überall, zum Beispiel bei e hoch zwei x. Die innere Ableitung ist zwei, also ist die Ableitung zwei mal e hoch zwei x.",
+   "titel": "Klappt auch bei e²ˣ",
+   "markiert": "e²ˣ",
+   "buehne": {
+    "typ": "formel",
+    "tex": "\\left(e^{2x}\\right)' = 2\\,e^{2x}",
+    "unter": "innere Ableitung: 2",
+    "unter_markiert": "2",
+    "unter_ab": "innere"
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-short-pop.mp3",
+     "bei": "innere",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Merk dir: außen ableiten, innen stehen lassen, und dann mal die innere Ableitung.",
+   "titel": "Außen mal innen",
+   "markiert": "mal",
+   "buehne": {
+    "typ": "merksatz",
+    "tex": "f'(x) = u'\\big(v(x)\\big) \\cdot v'(x)",
+    "unter": "Lernpfad · Analysis · Ableitung"
+   },
+   "sfx": [
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": 0.3,
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 44.008,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 7.643,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.943
+   },
+   {
+    "id": "zerlegen",
+    "start": 7.643,
+    "dauer": 7.492,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.792
+   },
+   {
+    "id": "regel",
+    "start": 15.135,
+    "dauer": 6.029,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.329
+   },
+   {
+    "id": "rechnen",
+    "start": 21.164,
+    "dauer": 7.631,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.931
+   },
+   {
+    "id": "e",
+    "start": 28.795,
+    "dauer": 8.386,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 7.686
+   },
+   {
+    "id": "merksatz",
+    "start": 37.181,
+    "dauer": 6.828,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.528
+   }
+  ]
+ },
+ "ton": "kettenregel.mp3"
+}

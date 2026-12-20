@@ -1,0 +1,294 @@
+{
+ "id": "integral-streifen",
+ "nr": 6,
+ "titel": "Das Integral als Summe dünner Streifen",
+ "thema": "integral",
+ "einheit": "integral",
+ "kicker": "Integral · Integral und Hauptsatz",
+ "musik": {
+  "datei": "holizna-keeping-cool.mp3",
+  "ab": 10,
+  "lautstaerke_db": -12
+ },
+ "graph": {
+  "funktionen": {
+   "f": "0.3*x*x + 1"
+  },
+  "bereich": {
+   "x": [
+    -0.6,
+    3.8
+   ],
+   "y": [
+    -0.6,
+    4.8
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Wie groß ist die Fläche unter einer Kurve? Für Rechtecke wüssten wir es sofort. Also bauen wir uns Rechtecke.",
+   "titel": "Wie groß ist diese Fläche?",
+   "markiert": "Fläche",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 3.2,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0,
+      "zeichnen": true
+     },
+     {
+      "typ": "flaeche",
+      "f": "f",
+      "a": 0,
+      "b": 3,
+      "farbe": "minze",
+      "ab": "Fläche",
+      "wachsen": true
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": "Fläche",
+     "db": -11
+    }
+   ]
+  },
+  {
+   "id": "vier",
+   "sprecher": "Teile die Fläche in vier Streifen und ersetze jeden durch ein Rechteck. Das passt schon grob.",
+   "titel": "Vier Rechtecke",
+   "markiert": "Rechtecke",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 3.2,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "id": "st",
+      "typ": "streifen",
+      "f": "f",
+      "a": 0,
+      "b": 3,
+      "n": 4,
+      "zaehler": true,
+      "ab": "vier"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-short-pop.mp3",
+     "bei": "vier",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "mehr",
+   "sprecher": "Jetzt machen wir die Streifen immer schmaler. Die Treppe schmiegt sich an die Kurve, und der Fehler schrumpft.",
+   "titel": "Mehr Streifen, kleinerer Fehler",
+   "markiert": "kleinerer Fehler",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 3.2,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "id": "st",
+      "typ": "streifen",
+      "f": "f",
+      "a": 0,
+      "b": 3,
+      "n": [
+       4,
+       96
+      ],
+      "zaehler": true,
+      "von": 0.4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "scroll_002.wav",
+     "bei": 0.4,
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "integral",
+   "sprecher": "Im Grenzwert unendlich dünner Streifen wird aus der Summe das Integral. Das lange S steht genau für Summe.",
+   "titel": "Aus der Summe wird das Integral",
+   "markiert": "Integral",
+   "buehne": {
+    "typ": "graph",
+    "formel": "\\sum_{i=1}^{n} f(x_i)\\,\\Delta x \\;\\xrightarrow{\\;n\\to\\infty\\;}\\; \\int_0^3 f(x)\\,dx",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 3.2,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "id": "st",
+      "typ": "streifen",
+      "f": "f",
+      "a": 0,
+      "b": 3,
+      "n": 96,
+      "zaehler": true
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Integral",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "rechnung",
+   "sprecher": "Mit dem Hauptsatz rechnest du es aus. Stammfunktion bilden, Grenzen einsetzen. Die Fläche ist hier fünf Komma sieben.",
+   "titel": "Hier: 5,7 Flächeneinheiten",
+   "markiert": "5,7",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "\\int_0^3 \\left(0{,}3x^2+1\\right)dx",
+     "= \\Big[\\,0{,}1x^3 + x\\,\\Big]_0^3",
+     "= 2{,}7 + 3 = 5{,}7"
+    ],
+    "zeilen_ab": [
+     0.3,
+     "Stammfunktion",
+     "Die Fläche"
+    ],
+    "markiert_zeile": 2
+   },
+   "sfx": [
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Stammfunktion",
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "Die Fläche",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Merk dir: Ein Integral ist eine Summe aus unendlich vielen, unendlich dünnen Rechtecken.",
+   "titel": "Integral heißt unendliche Summe",
+   "markiert": "unendliche Summe",
+   "buehne": {
+    "typ": "merksatz",
+    "tex": "\\int_a^b f(x)\\,dx = \\lim_{n\\to\\infty}\\sum_{i=1}^{n} f(x_i)\\,\\Delta x",
+    "unter": "Lernpfad · Integral · Integral und Hauptsatz"
+   },
+   "sfx": [
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": 0.3,
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 37.367,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 5.936,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.236
+   },
+   {
+    "id": "vier",
+    "start": 5.936,
+    "dauer": 5.495,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.795
+   },
+   {
+    "id": "mehr",
+    "start": 11.431,
+    "dauer": 5.832,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.132
+   },
+   {
+    "id": "integral",
+    "start": 17.263,
+    "dauer": 6.099,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.399
+   },
+   {
+    "id": "rechnung",
+    "start": 23.361,
+    "dauer": 6.888,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.188
+   },
+   {
+    "id": "merksatz",
+    "start": 30.249,
+    "dauer": 7.118,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.818
+   }
+  ]
+ },
+ "ton": "integral-streifen.mp3"
+}

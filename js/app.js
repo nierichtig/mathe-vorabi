@@ -344,6 +344,7 @@
     if (online && !nutzer) return ansichtAnmelden(h === "registrieren" ? "registrieren" : "anmelden");
     if (online && ladeFehler) return ansichtLadefehler();
     document.body.classList.remove("im-fokus");
+    if (window.MatheShorts && window.MatheShorts.route(h)) return;
     if (window.MatheSozial) {
       window.MatheSozial.angemeldet();
       if (window.MatheSozial.route(h)) return;

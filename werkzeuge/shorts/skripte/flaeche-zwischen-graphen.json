@@ -1,0 +1,268 @@
+{
+  "id": "flaeche-zwischen-graphen",
+  "nr": 8,
+  "titel": "Fläche zwischen zwei Graphen",
+  "thema": "integral",
+  "einheit": "flaechen",
+  "kicker": "Integral · Flächen berechnen",
+  "musik": {
+    "datei": "holizna-bus-stop.mp3",
+    "ab": 18,
+    "lautstaerke_db": -12
+  },
+  "graph": {
+    "funktionen": {
+      "f": "-x*x + 4",
+      "g": "x + 2"
+    },
+    "bereich": {
+      "x": [
+        -3,
+        2.6
+      ],
+      "y": [
+        -1.6,
+        5
+      ]
+    }
+  },
+  "szenen": [
+    {
+      "id": "hook",
+      "sprecher": "Zwei Graphen schließen eine Fläche ein. Wie groß ist sie? Das geht in drei Schritten.",
+      "titel": "Fläche zwischen zwei Graphen",
+      "markiert": "zwischen",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "f",
+            "label_x": -1.5,
+            "label_dx": -18,
+            "label_dy": 0,
+            "zeichnen": true
+          },
+          {
+            "typ": "kurve",
+            "f": "g",
+            "farbe": "blau",
+            "label": "g",
+            "label_x": 2.0,
+            "label_dx": 0,
+            "label_dy": -34,
+            "zeichnen": true,
+            "ab": 0.8
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-lofi-reverse-riser.mp3",
+          "bei": 0,
+          "db": -12
+        }
+      ]
+    },
+    {
+      "id": "schnitt",
+      "sprecher": "Erstens: die Grenzen. Setze f gleich g und löse. Die Graphen schneiden sich bei minus zwei und bei eins.",
+      "titel": "Erst die Schnittstellen",
+      "markiert": "Schnittstellen",
+      "buehne": {
+        "typ": "graph",
+        "formel": "-x^2 + 4 = x + 2 \\;\\Rightarrow\\; x_1 = -2,\\; x_2 = 1",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "f",
+            "label_x": -1.5,
+            "label_dx": -18,
+            "label_dy": 0
+          },
+          {
+            "typ": "kurve",
+            "f": "g",
+            "farbe": "blau",
+            "label": "g",
+            "label_x": 2.0,
+            "label_dx": 0,
+            "label_dy": -34
+          },
+          {
+            "typ": "lot",
+            "x": -2,
+            "f": "g",
+            "ab": "minus zwei"
+          },
+          {
+            "typ": "punkt",
+            "x": -2,
+            "f": "g",
+            "name": "−2",
+            "seite": "links",
+            "ab": "minus zwei"
+          },
+          {
+            "typ": "lot",
+            "x": 1,
+            "f": "g",
+            "ab": "bei eins"
+          },
+          {
+            "typ": "punkt",
+            "x": 1,
+            "f": "g",
+            "name": "1",
+            "seite": "rechts",
+            "ab": "bei eins"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-quick-air-whoosh.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": "minus zwei",
+          "db": -9
+        },
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": "bei eins",
+          "db": -9
+        }
+      ]
+    },
+    {
+      "id": "differenz",
+      "sprecher": "Zweitens: integriere die Differenz. Obere Funktion minus untere Funktion, von minus zwei bis eins.",
+      "titel": "Oben minus unten",
+      "markiert": "minus",
+      "buehne": {
+        "typ": "graph",
+        "formel": "A = \\int_{-2}^{1} \\big(f(x) - g(x)\\big)\\,dx",
+        "objekte": [
+          {
+            "typ": "flaeche",
+            "f": "f",
+            "g": "g",
+            "a": -2,
+            "b": 1,
+            "farbe": "minze",
+            "wachsen": true,
+            "ab": "Differenz"
+          },
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "f",
+            "label_x": -1.5,
+            "label_dx": -18,
+            "label_dy": 0
+          },
+          {
+            "typ": "kurve",
+            "f": "g",
+            "farbe": "blau",
+            "label": "g",
+            "label_x": 2.0,
+            "label_dx": 0,
+            "label_dy": -34
+          },
+          {
+            "typ": "lot",
+            "x": -2,
+            "f": "g"
+          },
+          {
+            "typ": "punkt",
+            "x": -2,
+            "f": "g",
+            "name": "−2",
+            "seite": "links"
+          },
+          {
+            "typ": "lot",
+            "x": 1,
+            "f": "g"
+          },
+          {
+            "typ": "punkt",
+            "x": 1,
+            "f": "g",
+            "name": "1",
+            "seite": "rechts"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": "Differenz",
+          "db": -11
+        }
+      ]
+    },
+    {
+      "id": "rechnen",
+      "sprecher": "Drittens: Stammfunktion bilden und Grenzen einsetzen. Die Fläche beträgt vier Komma fünf.",
+      "titel": "Ergebnis: 4,5",
+      "markiert": "4,5",
+      "buehne": {
+        "typ": "rechnung",
+        "zeilen": [
+          "\\int_{-2}^{1} \\left(-x^2 - x + 2\\right)dx",
+          "= \\Big[-\\tfrac{x^3}{3} - \\tfrac{x^2}{2} + 2x\\Big]_{-2}^{1}",
+          "= \\tfrac{7}{6} + \\tfrac{10}{3} = 4{,}5"
+        ],
+        "zeilen_ab": [
+          0.3,
+          "Grenzen",
+          "Die Fläche"
+        ],
+        "markiert_zeile": 2
+      },
+      "sfx": [
+        {
+          "datei": "sk-book-page-flip.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Grenzen",
+          "db": -10
+        },
+        {
+          "datei": "sk-glockenspiel-success-chime.mp3",
+          "bei": "Die Fläche",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "merksatz",
+      "sprecher": "Merk dir: Die Schnittstellen sind die Grenzen, und integriert wird oben minus unten.",
+      "titel": "Grenzen suchen, oben minus unten",
+      "markiert": "oben minus unten",
+      "buehne": {
+        "typ": "merksatz",
+        "tex": "A = \\int_a^b \\big|f(x) - g(x)\\big|\\,dx",
+        "unter": "Lernpfad · Integral · Flächen berechnen"
+      },
+      "sfx": [
+        {
+          "datei": "sk-achievement-sparkle.mp3",
+          "bei": 0.3,
+          "db": -11
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,759 @@
+{
+  "id": "baumdiagramm-pfadregeln",
+  "nr": 10,
+  "titel": "Baumdiagramm: die zwei Pfadregeln",
+  "thema": "stochastik",
+  "einheit": "zufallsgroessen",
+  "kicker": "Stochastik · Zufallsgrößen",
+  "musik": {
+    "datei": "freepd-funshine.mp3",
+    "ab": 10,
+    "lautstaerke_db": -13
+  },
+  "graph": {
+    "achsen": false,
+    "bereich": {
+      "x": [
+        0,
+        10.4
+      ],
+      "y": [
+        0,
+        8
+      ]
+    }
+  },
+  "szenen": [
+    {
+      "id": "hook",
+      "sprecher": "In einer Urne liegen drei rote und zwei blaue Kugeln. Du ziehst zweimal mit Zurücklegen.",
+      "titel": "Zweimal ziehen, mit Zurücklegen",
+      "markiert": "mit Zurücklegen",
+      "buehne": {
+        "typ": "graph",
+        "formel": "P(r) = \\tfrac{3}{5} = 0{,}6 \\qquad P(b) = \\tfrac{2}{5} = 0{,}4",
+        "objekte": [
+          {
+            "typ": "kante",
+            "von": [
+              0.8,
+              4
+            ],
+            "nach": [
+              4,
+              6.2
+            ],
+            "text": "0,6",
+            "id": "k-r",
+            "ab": 0.4
+          },
+          {
+            "typ": "kante",
+            "von": [
+              0.8,
+              4
+            ],
+            "nach": [
+              4,
+              1.8
+            ],
+            "text": "0,4",
+            "id": "k-b",
+            "ab": 0.55
+          },
+          {
+            "typ": "knoten",
+            "x": 0.8,
+            "y": 4,
+            "text": "",
+            "r": 12,
+            "ab": 0.7
+          },
+          {
+            "typ": "knoten",
+            "x": 4,
+            "y": 6.2,
+            "text": "r",
+            "farbe": "koralle",
+            "id": "n-r",
+            "ab": 0.85
+          },
+          {
+            "typ": "knoten",
+            "x": 4,
+            "y": 1.8,
+            "text": "b",
+            "farbe": "blau",
+            "id": "n-b",
+            "ab": 1.0
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-lofi-reverse-riser.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-short-pop.mp3",
+          "bei": 0.5,
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "stufen",
+      "sprecher": "Jeder Zug ist eine Stufe im Baum. An die Äste schreibst du die Wahrscheinlichkeiten, null Komma sechs für rot, null Komma vier für blau.",
+      "titel": "Jeder Zug ist eine Stufe",
+      "markiert": "Stufe",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "kante",
+            "von": [
+              0.8,
+              4
+            ],
+            "nach": [
+              4,
+              6.2
+            ],
+            "text": "0,6",
+            "id": "k-r"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              0.8,
+              4
+            ],
+            "nach": [
+              4,
+              1.8
+            ],
+            "text": "0,4",
+            "id": "k-b"
+          },
+          {
+            "typ": "knoten",
+            "x": 0.8,
+            "y": 4,
+            "text": "",
+            "r": 12
+          },
+          {
+            "typ": "knoten",
+            "x": 4,
+            "y": 6.2,
+            "text": "r",
+            "farbe": "koralle",
+            "id": "n-r"
+          },
+          {
+            "typ": "knoten",
+            "x": 4,
+            "y": 1.8,
+            "text": "b",
+            "farbe": "blau",
+            "id": "n-b"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              6.2
+            ],
+            "nach": [
+              7.3,
+              7.4
+            ],
+            "text": "0,6",
+            "id": "k-rr",
+            "ab": "Stufe"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              6.2
+            ],
+            "nach": [
+              7.3,
+              5.0
+            ],
+            "text": "0,4",
+            "id": "k-rb",
+            "ab": "Stufe"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              1.8
+            ],
+            "nach": [
+              7.3,
+              3.0
+            ],
+            "text": "0,6",
+            "id": "k-br",
+            "ab": "Stufe"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              1.8
+            ],
+            "nach": [
+              7.3,
+              0.6
+            ],
+            "text": "0,4",
+            "id": "k-bb",
+            "ab": "Stufe"
+          },
+          {
+            "typ": "knoten",
+            "x": 7.3,
+            "y": 7.4,
+            "text": "r",
+            "farbe": "koralle",
+            "id": "n-rr",
+            "ab": "Äste"
+          },
+          {
+            "typ": "knoten",
+            "x": 7.3,
+            "y": 5.0,
+            "text": "b",
+            "farbe": "blau",
+            "id": "n-rb",
+            "ab": "Äste"
+          },
+          {
+            "typ": "knoten",
+            "x": 7.3,
+            "y": 3.0,
+            "text": "r",
+            "farbe": "koralle",
+            "id": "n-br",
+            "ab": "Äste"
+          },
+          {
+            "typ": "knoten",
+            "x": 7.3,
+            "y": 0.6,
+            "text": "b",
+            "farbe": "blau",
+            "id": "n-bb",
+            "ab": "Äste"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": "Stufe",
+          "db": -11
+        },
+        {
+          "datei": "sk-short-pop.mp3",
+          "bei": "Äste",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "multiplizieren",
+      "sprecher": "Erste Pfadregel: Entlang eines Pfades wird multipliziert. Zweimal rot hat also null Komma sechs mal null Komma sechs, das sind null Komma sechsunddreißig.",
+      "titel": "Entlang des Pfades: multiplizieren",
+      "markiert": "multiplizieren",
+      "buehne": {
+        "typ": "graph",
+        "formel": "P(rr) = 0{,}6 \\cdot 0{,}6 = 0{,}36",
+        "formel_ab": "Zweimal",
+        "objekte": [
+          {
+            "typ": "kante",
+            "von": [
+              0.8,
+              4
+            ],
+            "nach": [
+              4,
+              6.2
+            ],
+            "text": "0,6",
+            "id": "k-r"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              0.8,
+              4
+            ],
+            "nach": [
+              4,
+              1.8
+            ],
+            "text": "0,4",
+            "id": "k-b"
+          },
+          {
+            "typ": "knoten",
+            "x": 0.8,
+            "y": 4,
+            "text": "",
+            "r": 12
+          },
+          {
+            "typ": "knoten",
+            "x": 4,
+            "y": 6.2,
+            "text": "r",
+            "farbe": "koralle",
+            "id": "n-r"
+          },
+          {
+            "typ": "knoten",
+            "x": 4,
+            "y": 1.8,
+            "text": "b",
+            "farbe": "blau",
+            "id": "n-b"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              6.2
+            ],
+            "nach": [
+              7.3,
+              7.4
+            ],
+            "text": "0,6",
+            "id": "k-rr"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              6.2
+            ],
+            "nach": [
+              7.3,
+              5.0
+            ],
+            "text": "0,4",
+            "id": "k-rb"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              1.8
+            ],
+            "nach": [
+              7.3,
+              3.0
+            ],
+            "text": "0,6",
+            "id": "k-br"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              1.8
+            ],
+            "nach": [
+              7.3,
+              0.6
+            ],
+            "text": "0,4",
+            "id": "k-bb"
+          },
+          {
+            "typ": "knoten",
+            "x": 7.3,
+            "y": 7.4,
+            "text": "r",
+            "farbe": "koralle",
+            "id": "n-rr"
+          },
+          {
+            "typ": "knoten",
+            "x": 7.3,
+            "y": 5.0,
+            "text": "b",
+            "farbe": "blau",
+            "id": "n-rb"
+          },
+          {
+            "typ": "knoten",
+            "x": 7.3,
+            "y": 3.0,
+            "text": "r",
+            "farbe": "koralle",
+            "id": "n-br"
+          },
+          {
+            "typ": "knoten",
+            "x": 7.3,
+            "y": 0.6,
+            "text": "b",
+            "farbe": "blau",
+            "id": "n-bb"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              0.8,
+              4
+            ],
+            "nach": [
+              4,
+              6.2
+            ],
+            "marker": true,
+            "breite": 4,
+            "ab": "Zweimal"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              6.2
+            ],
+            "nach": [
+              7.3,
+              7.4
+            ],
+            "marker": true,
+            "breite": 4,
+            "ab": "Zweimal"
+          },
+          {
+            "typ": "text",
+            "x": 9.3,
+            "y": 7.4,
+            "text": "0,36",
+            "ab": "sechsunddreißig"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-quick-air-whoosh.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": "Zweimal",
+          "db": -11
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "sechsunddreißig",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "addieren",
+      "sprecher": "Zweite Pfadregel: Gehören mehrere Pfade zum Ereignis, wird addiert. Genau eine rote Kugel: null Komma vierundzwanzig plus null Komma vierundzwanzig, also null Komma achtundvierzig.",
+      "titel": "Mehrere Pfade: addieren",
+      "markiert": "addieren",
+      "buehne": {
+        "typ": "graph",
+        "formel": "P(\\text{genau eine rote}) = 0{,}24 + 0{,}24 = 0{,}48",
+        "formel_ab": "Genau",
+        "objekte": [
+          {
+            "typ": "kante",
+            "von": [
+              0.8,
+              4
+            ],
+            "nach": [
+              4,
+              6.2
+            ],
+            "text": "0,6",
+            "id": "k-r"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              0.8,
+              4
+            ],
+            "nach": [
+              4,
+              1.8
+            ],
+            "text": "0,4",
+            "id": "k-b"
+          },
+          {
+            "typ": "knoten",
+            "x": 0.8,
+            "y": 4,
+            "text": "",
+            "r": 12
+          },
+          {
+            "typ": "knoten",
+            "x": 4,
+            "y": 6.2,
+            "text": "r",
+            "farbe": "koralle",
+            "id": "n-r"
+          },
+          {
+            "typ": "knoten",
+            "x": 4,
+            "y": 1.8,
+            "text": "b",
+            "farbe": "blau",
+            "id": "n-b"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              6.2
+            ],
+            "nach": [
+              7.3,
+              7.4
+            ],
+            "text": "0,6",
+            "id": "k-rr"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              6.2
+            ],
+            "nach": [
+              7.3,
+              5.0
+            ],
+            "text": "0,4",
+            "id": "k-rb"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              1.8
+            ],
+            "nach": [
+              7.3,
+              3.0
+            ],
+            "text": "0,6",
+            "id": "k-br"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              1.8
+            ],
+            "nach": [
+              7.3,
+              0.6
+            ],
+            "text": "0,4",
+            "id": "k-bb"
+          },
+          {
+            "typ": "knoten",
+            "x": 7.3,
+            "y": 7.4,
+            "text": "r",
+            "farbe": "koralle",
+            "id": "n-rr"
+          },
+          {
+            "typ": "knoten",
+            "x": 7.3,
+            "y": 5.0,
+            "text": "b",
+            "farbe": "blau",
+            "id": "n-rb"
+          },
+          {
+            "typ": "knoten",
+            "x": 7.3,
+            "y": 3.0,
+            "text": "r",
+            "farbe": "koralle",
+            "id": "n-br"
+          },
+          {
+            "typ": "knoten",
+            "x": 7.3,
+            "y": 0.6,
+            "text": "b",
+            "farbe": "blau",
+            "id": "n-bb"
+          },
+          {
+            "typ": "text",
+            "x": 9.3,
+            "y": 7.4,
+            "text": "0,36",
+            "farbe": "leise"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              0.8,
+              4
+            ],
+            "nach": [
+              4,
+              6.2
+            ],
+            "marker": true,
+            "breite": 4,
+            "ab": "Genau"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              6.2
+            ],
+            "nach": [
+              7.3,
+              5.0
+            ],
+            "marker": true,
+            "breite": 4,
+            "ab": "Genau"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              0.8,
+              4
+            ],
+            "nach": [
+              4,
+              1.8
+            ],
+            "marker": true,
+            "breite": 4,
+            "ab": "plus"
+          },
+          {
+            "typ": "kante",
+            "von": [
+              4,
+              1.8
+            ],
+            "nach": [
+              7.3,
+              3.0
+            ],
+            "marker": true,
+            "breite": 4,
+            "ab": "plus"
+          },
+          {
+            "typ": "text",
+            "x": 9.3,
+            "y": 5.0,
+            "text": "0,24",
+            "ab": "Genau"
+          },
+          {
+            "typ": "text",
+            "x": 9.3,
+            "y": 3.0,
+            "text": "0,24",
+            "ab": "plus"
+          },
+          {
+            "typ": "text",
+            "x": 9.3,
+            "y": 0.6,
+            "text": "0,16",
+            "farbe": "leise",
+            "ab": "achtundvierzig"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": "Genau",
+          "db": -11
+        },
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": "plus",
+          "db": -11
+        },
+        {
+          "datei": "sk-glockenspiel-success-chime.mp3",
+          "bei": "achtundvierzig",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "merksatz",
+      "sprecher": "Und zur Kontrolle: Alle Pfade zusammen ergeben immer genau eins.",
+      "titel": "Die zwei Pfadregeln",
+      "markiert": "Pfadregeln",
+      "buehne": {
+        "typ": "liste",
+        "punkte": [
+          {
+            "text": "Entlang eines Pfades: multiplizieren",
+            "markiert": "multiplizieren",
+            "ab": 0.2
+          },
+          {
+            "text": "Mehrere Pfade: addieren",
+            "markiert": "addieren",
+            "ab": 0.9
+          },
+          {
+            "text": "Alle Pfade zusammen: 1",
+            "markiert": "1",
+            "ab": "Alle"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "tick_001.wav",
+          "bei": 0.2,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": 0.9,
+          "db": -10
+        },
+        {
+          "datei": "sk-achievement-sparkle.mp3",
+          "bei": "Alle",
+          "db": -11
+        }
+      ]
+    }
+  ]
+}

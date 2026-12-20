@@ -1,0 +1,275 @@
+{
+  "id": "e-funktion-eigene-ableitung",
+  "nr": 2,
+  "titel": "Warum eˣ seine eigene Ableitung ist",
+  "thema": "analysis",
+  "einheit": "e-funktion",
+  "kicker": "Analysis · e-Funktion",
+  "musik": {
+    "datei": "holizna-clouds.mp3",
+    "ab": 20,
+    "lautstaerke_db": -12
+  },
+  "graph": {
+    "funktionen": {
+      "e": "exp(x)"
+    },
+    "bereich": {
+      "x": [
+        -2.6,
+        2.2
+      ],
+      "y": [
+        -0.6,
+        6.2
+      ]
+    }
+  },
+  "szenen": [
+    {
+      "id": "hook",
+      "sprecher": "Die e-Funktion hat eine verrückte Eigenschaft: Ihre Ableitung ist wieder sie selbst. Aber warum eigentlich?",
+      "titel": "Warum ist eˣ seine eigene Ableitung?",
+      "markiert": "eigene Ableitung",
+      "buehne": {
+        "typ": "formel",
+        "tex": "(e^x)' = e^x",
+        "unter": "Ableitung gleich Funktion",
+        "unter_ab": "wieder"
+      },
+      "sfx": [
+        {
+          "datei": "sk-lofi-reverse-riser.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-short-pop.mp3",
+          "bei": "wieder",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "graph",
+      "sprecher": "Sieh dir den Graphen an. An jeder Stelle ist die Steigung genau so groß wie der Funktionswert.",
+      "titel": "Steigung gleich Funktionswert",
+      "markiert": "gleich",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "e",
+            "zeichnen": true,
+            "label": "f(x) = eˣ",
+            "label_x": 1.55,
+            "label_dx": -30
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-quick-air-whoosh.mp3",
+          "bei": 0,
+          "db": -12
+        }
+      ]
+    },
+    {
+      "id": "null",
+      "sprecher": "Bei x gleich null ist der Funktionswert eins. Und die Tangente dort hat genau die Steigung eins.",
+      "titel": "Bei x = 0: Wert 1, Steigung 1",
+      "markiert": "Steigung 1",
+      "buehne": {
+        "typ": "graph",
+        "formel": "f(0) = 1 \\qquad f'(0) = 1",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "e",
+            "label": "f(x) = eˣ",
+            "label_x": 1.55,
+            "label_dx": -30
+          },
+          {
+            "typ": "punkt",
+            "x": 0,
+            "f": "e",
+            "name": "(0 | 1)",
+            "seite": "rechts"
+          },
+          {
+            "typ": "tangente",
+            "f": "e",
+            "x0": 0,
+            "ab": "Tangente"
+          },
+          {
+            "typ": "chip",
+            "text": "m = 1",
+            "farbe": "marker",
+            "ab": "Steigung eins"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": 0.4,
+          "db": -9
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "Steigung eins",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "eins",
+      "sprecher": "Bei x gleich eins ist der Wert ungefähr zwei Komma sieben. Und die Steigung? Ebenfalls zwei Komma sieben.",
+      "titel": "Bei x = 1: beides 2,72",
+      "markiert": "beides",
+      "buehne": {
+        "typ": "graph",
+        "formel": "f(1) = e \\approx 2{,}72 \\qquad f'(1) = e",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "e",
+            "label": "f(x) = eˣ",
+            "label_x": 1.55,
+            "label_dx": -30
+          },
+          {
+            "typ": "lot",
+            "x": 1,
+            "f": "e"
+          },
+          {
+            "typ": "punkt",
+            "x": 1,
+            "f": "e",
+            "name": "(1 | e)",
+            "seite": "links"
+          },
+          {
+            "typ": "tangente",
+            "f": "e",
+            "x0": 1,
+            "ab": "Steigung"
+          },
+          {
+            "typ": "chip",
+            "text": "m ≈ 2,72",
+            "farbe": "marker",
+            "ab": "Ebenfalls"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": 0.4,
+          "db": -9
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "Ebenfalls",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "steiler",
+      "sprecher": "Je höher der Graph, desto steiler wird er. Genau deshalb wächst e hoch x so explosiv.",
+      "titel": "Je höher, desto steiler",
+      "markiert": "steiler",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "e",
+            "label": "f(x) = eˣ",
+            "label_x": 1.55,
+            "label_dx": -30
+          },
+          {
+            "typ": "tangente",
+            "f": "e",
+            "x0": -1.5,
+            "von": -2.4,
+            "bis": -0.6,
+            "ab": 0.3
+          },
+          {
+            "typ": "tangente",
+            "f": "e",
+            "x0": 0,
+            "von": -0.7,
+            "bis": 0.7,
+            "ab": 1.0
+          },
+          {
+            "typ": "tangente",
+            "f": "e",
+            "x0": 1,
+            "von": 0.55,
+            "bis": 1.45,
+            "ab": 1.7
+          },
+          {
+            "typ": "tangente",
+            "f": "e",
+            "x0": 1.6,
+            "von": 1.3,
+            "bis": 1.9,
+            "ab": 2.4
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "tick_001.wav",
+          "bei": 0.3,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": 1.0,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": 1.7,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": 2.4,
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "merksatz",
+      "sprecher": "Merk dir: e hoch x abgeleitet ergibt wieder e hoch x. Das macht die e-Funktion zur Lieblingsfunktion im Abi.",
+      "titel": "eˣ abgeleitet bleibt eˣ",
+      "markiert": "bleibt eˣ",
+      "buehne": {
+        "typ": "merksatz",
+        "tex": "f(x) = e^x \\;\\Rightarrow\\; f'(x) = e^x",
+        "unter": "Lernpfad · Analysis · e-Funktion"
+      },
+      "sfx": [
+        {
+          "datei": "sk-achievement-sparkle.mp3",
+          "bei": 0.3,
+          "db": -11
+        }
+      ]
+    }
+  ]
+}

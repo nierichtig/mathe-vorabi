@@ -1,0 +1,310 @@
+{
+ "id": "ln-umkehrfunktion",
+ "nr": 5,
+ "titel": "ln ist eˣ rückwärts",
+ "thema": "analysis",
+ "einheit": "e-funktion",
+ "kicker": "Analysis · e-Funktion und ln",
+ "musik": {
+  "datei": "freepd-study-and-relax.mp3",
+  "ab": 30,
+  "lautstaerke_db": -10
+ },
+ "graph": {
+  "funktionen": {
+   "e": "exp(x)",
+   "l": "x > 0 ? log(x) : NaN"
+  },
+  "bereich": {
+   "x": [
+    -2.6,
+    5.3
+   ],
+   "y": [
+    -2.4,
+    3.6
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Der natürliche Logarithmus wirkt kompliziert. Dabei ist er nichts anderes als die e-Funktion rückwärts.",
+   "titel": "ln ist eˣ rückwärts",
+   "markiert": "rückwärts",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "e",
+      "zeichnen": true,
+      "label": "eˣ",
+      "label_x": 1.1,
+      "label_dx": -20
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    }
+   ]
+  },
+  {
+   "id": "spiegeln",
+   "sprecher": "Spiegle den Graphen von e hoch x an der Winkelhalbierenden y gleich x.",
+   "titel": "Spiegeln an y = x",
+   "markiert": "y = x",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "gerade",
+      "m": 1,
+      "b": 0,
+      "gestrichelt": true,
+      "label": "y = x",
+      "label_x": 3.3,
+      "label_dy": -34,
+      "ab": "Winkelhalbierenden"
+     },
+     {
+      "typ": "kurve",
+      "f": "e",
+      "label": "eˣ",
+      "label_x": 1.1,
+      "label_dx": -20
+     },
+     {
+      "typ": "punkt",
+      "x": 0,
+      "y": 1,
+      "name": "(0 | 1)",
+      "seite": "links",
+      "ab": 0.3
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": "Winkelhalbierenden",
+     "db": -11
+    }
+   ]
+  },
+  {
+   "id": "ln",
+   "sprecher": "Aus jedem Punkt wird sein Spiegelbild. Aus null und eins wird eins und null. So entsteht der Graph von l n.",
+   "titel": "So entsteht ln x",
+   "markiert": "ln x",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "gerade",
+      "m": 1,
+      "b": 0,
+      "gestrichelt": true,
+      "label": "y = x",
+      "label_x": 3.3,
+      "label_dy": -34
+     },
+     {
+      "typ": "kurve",
+      "f": "e",
+      "label": "eˣ",
+      "label_x": 1.1,
+      "label_dx": -20
+     },
+     {
+      "typ": "punkt",
+      "x": 0,
+      "y": 1,
+      "name": "(0 | 1)",
+      "seite": "links"
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "y": 0,
+      "name": "(1 | 0)",
+      "seite": "rechts",
+      "farbe": "blau",
+      "ab": "eins und null"
+     },
+     {
+      "typ": "kurve",
+      "f": "l",
+      "von": 0.02,
+      "farbe": "blau",
+      "zeichnen": true,
+      "ab": "So entsteht",
+      "label": "ln x",
+      "label_x": 4.6,
+      "label_dy": 36
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "eins und null",
+     "db": -9
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "So entsteht",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "aufheben",
+   "sprecher": "Deshalb heben sich die beiden auf: e hoch l n von x ist x. Und l n von e hoch x ist auch x.",
+   "titel": "Sie heben sich auf",
+   "markiert": "heben sich auf",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "e^{\\ln x} = x",
+     "\\ln\\left(e^{x}\\right) = x",
+     "\\ln 1 = 0, \\quad \\ln e = 1"
+    ],
+    "zeilen_ab": [
+     "e hoch",
+     "Und l n",
+     "auch x"
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "e hoch",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Und l n",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "auch x",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "gleichung",
+   "sprecher": "Das brauchst du ständig beim Gleichungen lösen. Aus e hoch x gleich fünf wird x gleich l n von fünf, also ungefähr eins Komma sechs.",
+   "titel": "Damit löst du eˣ = 5",
+   "markiert": "eˣ = 5",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "e^x = 5 \\quad \\big|\\, \\ln",
+     "x = \\ln 5",
+     "x \\approx 1{,}61"
+    ],
+    "zeilen_ab": [
+     "Aus e",
+     "wird x",
+     "ungefähr"
+    ],
+    "markiert_zeile": 2
+   },
+   "sfx": [
+    {
+     "datei": "tick_001.wav",
+     "bei": "Aus e",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "wird x",
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "ungefähr",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Merk dir: l n von y fragt, mit welcher Hochzahl man e potenzieren muss, um y zu bekommen.",
+   "titel": "ln fragt nach der Hochzahl",
+   "markiert": "Hochzahl",
+   "buehne": {
+    "typ": "merksatz",
+    "tex": "e^x = y \\;\\Leftrightarrow\\; x = \\ln y",
+    "unter": "Lernpfad · Analysis · e-Funktion"
+   },
+   "sfx": [
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": 0.3,
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 40.084,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 6.099,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.399
+   },
+   {
+    "id": "spiegeln",
+    "start": 6.099,
+    "dauer": 4.996,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.296
+   },
+   {
+    "id": "ln",
+    "start": 11.094,
+    "dauer": 6.412,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.712
+   },
+   {
+    "id": "aufheben",
+    "start": 17.506,
+    "dauer": 6.47,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.77
+   },
+   {
+    "id": "gleichung",
+    "start": 23.977,
+    "dauer": 7.852,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 7.152
+   },
+   {
+    "id": "merksatz",
+    "start": 31.828,
+    "dauer": 8.256,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.956
+   }
+  ]
+ },
+ "ton": "ln-umkehrfunktion.mp3"
+}

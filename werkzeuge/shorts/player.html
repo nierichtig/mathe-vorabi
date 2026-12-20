@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathe-Shorts</title>
+<meta name="claude:search" content="Abspieler für kurze Mathe-Erklärvideos im Hochformat. Skripte aus Szenen mit Text, Formeln und animierten Graphen laufen synchron zu einer vertonten Tonspur. Liste der Videos, Play-Knopf und Zeitleiste unter dem Video, Karopapier und gelber Textmarker.">
+<!-- cdn:start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.1.0/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.1.0/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/outfit@5.1.0/latin-600.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<link rel="stylesheet" href="../../css/shorts.css">
+<script src="../../js/shorts-player.js"></script>
+<!-- cdn:end -->
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: #e9e4d6; color: #1b1f27; font-family: "Outfit", system-ui, sans-serif; display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 24px; overflow: hidden; }
+.spalte { display: grid; gap: 12px; justify-items: center; }
+.liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: calc(100vh - 32px); overflow: auto; width: 280px; }
+.liste button { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; padding: 10px 12px; border-radius: 10px; font-size: 15px; line-height: 1.25; display: grid; gap: 2px; }
+.liste button small { color: #6a6f78; font-size: 12px; }
+.liste button:hover { background: rgb(27 31 39 / 0.06); }
+.liste button[aria-current="true"] { background: #fffdf8; box-shadow: inset 0 0 0 2px #1b1f27; }
+.liste button:focus-visible { outline: 3px solid #2f68c9; outline-offset: 2px; }
+.short-bedienung .short-zeit { font-size: 13px; }
+body.aufnahme { display: block; background: #f6f2e7; }
+body.aufnahme .liste, body.aufnahme .short-bedienung, body.aufnahme .short-rahmen__play { display: none; }
+body.aufnahme .short-rahmen { border-radius: 0; box-shadow: none; }
+@media (max-width: 700px) { body { grid-template-columns: 1fr; overflow: auto; } .liste { width: auto; max-height: none; order: 2; } }
+</style>
+</head>
+<body>
+<ul class="liste" id="liste" aria-label="Videos"></ul>
+<div class="spalte">
+  <div class="short-rahmen" id="rahmen" aria-label="Video">
+    <div id="buehne"></div>
+    <div class="short-rahmen__play"><span><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span></div>
+  </div>
+  <div class="short-bedienung" id="bedienung">
+    <button id="knopf" type="button" aria-label="Abspielen"></button>
+    <input id="regler" type="range" min="0" max="1000" value="0" aria-label="Zeit">
+    <span class="short-zeit" id="zeit">0:00 / 0:00</span>
+  </div>
+</div>
+<audio id="ton" preload="auto"></audio>
+<!-- daten -->
+<script>
+{
+const PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
+const PAUSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>';
+const params = new URLSearchParams(location.search);
+const aufnahme = params.has('aufnahme');
+if (aufnahme) document.body.classList.add('aufnahme');
+
+// Daten: eingebettet (Vorschau-Datei) oder aus ../../shorts/ laden
+async function ladeAlle() {
+  const inline = document.getElementById('short-daten');
+  if (inline) return JSON.parse(inline.textContent);
+  const ids = (params.get('ids') || params.get('id') || '').split(',').filter(Boolean);
+  return Promise.all(ids.map(async id => {
+    const s = await (await fetch(`../../shorts/${id}.json`)).json();
+    s.tonUrl = `../../shorts/${s.ton}`;
+    return s;
+  }));
+}
+
+const rahmen = document.getElementById('rahmen'), buehne = document.getElementById('buehne'), ton = document.getElementById('ton');
+const knopf = document.getElementById('knopf'), regler = document.getElementById('regler'), zeit = document.getElementById('zeit');
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+let V = null, spielt = false, uhrStart = 0, uhrAb = 0, tonOk = true;
+
+function passe() {
+  if (!V) return;
+  if (aufnahme) { rahmen.style.width = '1080px'; rahmen.style.height = '1920px'; buehne.style.transform = 'none'; return; }
+  const s = Math.min((innerHeight - 32 - 60) / 1920, (innerWidth - 32 - (innerWidth > 700 ? 304 : 0)) / 1080);
+  rahmen.style.width = 1080 * s + 'px'; rahmen.style.height = 1920 * s + 'px';
+  buehne.style.transform = `scale(${s})`;
+  document.getElementById('bedienung').style.width = 1080 * s + 'px';
+}
+const jetzt = () => !spielt ? uhrAb : (tonOk && !ton.paused ? ton.currentTime : uhrAb + (performance.now() - uhrStart) / 1000);
+function setze(s) {
+  spielt = s; rahmen.classList.toggle('spielt', s);
+  knopf.innerHTML = s ? PAUSE : PLAY; knopf.setAttribute('aria-label', s ? 'Pause' : 'Abspielen');
+}
+async function spiele() {
+  if (uhrAb >= V.gesamt - 0.05) uhrAb = 0;
+  ton.currentTime = uhrAb; uhrStart = performance.now(); setze(true);
+  try { await ton.play(); tonOk = true; } catch { tonOk = false; }
+}
+function halte() { uhrAb = jetzt(); ton.pause(); setze(false); }
+
+async function oeffne(skript, knoepfe, k) {
+  halte(); uhrAb = 0;
+  V = window.ShortsPlayer.erzeuge(buehne, skript);
+  ton.src = skript.tonUrl;
+  passe();
+  await V.bereit();
+  V.zeige(0); regler.value = 0;
+  knoepfe.forEach((b, j) => b.setAttribute('aria-current', String(j === k)));
+}
+
+(async () => {
+  const alle = await ladeAlle();
+  const liste = document.getElementById('liste');
+  const knoepfe = alle.map((s, k) => {
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button';
+    const t = document.createElement('span'); t.textContent = s.titel;
+    const m = document.createElement('small'); m.textContent = `${s.kicker} · ${mmss(s.zeiten.gesamt)}`;
+    b.append(t, m); li.append(b); liste.append(li);
+    b.addEventListener('click', () => oeffne(alle[k], knoepfe, k));
+    return b;
+  });
+  const start = Math.max(0, alle.findIndex(s => s.id === params.get('start')));
+  await oeffne(alle[start], knoepfe, start);
+  addEventListener('resize', passe);
+  window.__dauer = V.gesamt;
+  window.__zeige = t => V.zeige(t);
+  window.__waehle = async id => { const k = alle.findIndex(s => s.id === id); await oeffne(alle[k], knoepfe, k); window.__dauer = V.gesamt; return V.gesamt; };
+  window.__bereit = true;
+  if (aufnahme) return;
+  setze(false);
+  knopf.addEventListener('click', () => spielt ? halte() : spiele());
+  rahmen.addEventListener('click', () => spielt ? halte() : spiele());
+  addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); spielt ? halte() : spiele(); } });
+  regler.addEventListener('input', () => { uhrAb = regler.value / 1000 * V.gesamt; ton.currentTime = uhrAb; uhrStart = performance.now(); if (!spielt) V.zeige(uhrAb); });
+  ton.addEventListener('ended', () => { uhrAb = V.gesamt; setze(false); });
+  const schleife = () => {
+    const t = jetzt();
+    if (spielt) { V.zeige(t); regler.value = Math.round(t / V.gesamt * 1000); if (!tonOk && t >= V.gesamt) { uhrAb = V.gesamt; setze(false); } }
+    zeit.textContent = `${mmss(Math.min(t, V.gesamt))} / ${mmss(V.gesamt)}`;
+    requestAnimationFrame(schleife);
+  };
+  schleife();
+})();
+}
+</script>
+</body>
+</html>
