@@ -74,14 +74,14 @@
     if (t[0] === "abzeichen") {
       const a = Sh() && Sh().artikel(id);
       if (!a) return null;
-      return { id: id, name: a.name, zeichen: a.zeichen, klasse: "gekauft", art: "abzeichen", text: "Aus dem Shop" };
+      return { id: id, name: a.name, zeichen: a.zeichen, klasse: a.klasse || "gekauft", art: "abzeichen", text: a.text || "Aus dem Shop" };
     }
     return null;
   }
   function badgeKnoten(id, groesse) {
     const el = K().el, b = badgeInfo(id);
     if (!b) return null;
-    if (b.art === "abzeichen") return el("span", { class: "medaille medaille--gekauft medaille--g-" + (groesse || "mittel"), title: b.name, role: "img", "aria-label": b.name }, [el("span", { class: "medaille__zeichen", "aria-hidden": "true", text: b.zeichen })]);
+    if (b.art === "abzeichen") return el("span", { class: "medaille medaille--" + b.klasse + " medaille--g-" + (groesse || "mittel"), title: b.name, role: "img", "aria-label": b.name }, [el("span", { class: "medaille__zeichen", "aria-hidden": "true", text: b.zeichen })]);
     return medaille(b.icon, b.klasse, groesse, b.name);
   }
   // Alle Badges, die ich gerade auswählen kann.
@@ -376,7 +376,7 @@
             else auswahl.push(b);
             meldung.textContent = ""; meldung.classList.remove("ist-fehler");
             malen();
-          } }, [badgeKnoten(b, "mittel"), el("span", { class: "badge-wahl__name", text: info.name }), el("span", { class: "badge-wahl__art", text: info.art === "abzeichen" ? "Shop" : "Verdient" })])]);
+          } }, [badgeKnoten(b, "mittel"), el("span", { class: "badge-wahl__name", text: info.name }), el("span", { class: "badge-wahl__art", text: info.klasse === "chrom" ? "Admin" : info.art === "abzeichen" ? "Shop" : "Verdient" })])]);
         }));
       }
       malen();
