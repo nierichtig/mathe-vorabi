@@ -280,7 +280,7 @@ begin
   while w < jetzt loop
     -- Rangfolge pro Liga nach den XP der Woche w, alle Ligen auf einmal.
     create temp table if not exists liga_rang (user_id uuid, liga integer, rang integer, rang_unten integer, n integer, xp bigint) on commit drop;
-    delete from pg_temp.liga_rang;
+    delete from pg_temp.liga_rang where true;  -- Supabase (pg_safeupdate) verlangt WHERE
     insert into pg_temp.liga_rang
       select s.user_id, s.liga,
              row_number() over (partition by s.liga order by x.xp desc, p.name),

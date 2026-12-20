@@ -74,6 +74,15 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 2. Den kompletten Inhalt von `supabase/12-neue-inhalte.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
 3. Das Skript trägt 14 neue Sammelkarten ein und schreibt den Achievement-Katalog neu (28 Einheiten). Verdiente Achievements bleiben erhalten.
 
+## 2l. Shorts teilen
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/13-shorts-teilen.sql` einfügen und **Run** drücken.
+
+## 2m. Fehler „DELETE requires a WHERE clause“ beheben
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/14-liga-fix.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Danach laden Profil, Liga und Statistik auch zu Wochenbeginn wieder. Das Skript löscht keine Daten und darf mehrfach laufen.
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.
