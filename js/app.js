@@ -344,6 +344,7 @@
     if (online && !nutzer) return ansichtAnmelden(h === "registrieren" ? "registrieren" : "anmelden");
     if (online && ladeFehler) return ansichtLadefehler();
     document.body.classList.remove("im-fokus");
+    if (window.MatheShorts && window.MatheShorts.route(h)) return;
     if (window.MatheSozial) {
       window.MatheSozial.angemeldet();
       if (window.MatheSozial.route(h)) return;
@@ -383,6 +384,7 @@
     if (window.MatheMenue) window.MatheMenue.abgemeldet();
     if (window.MatheStatistik) window.MatheStatistik.abgemeldet();
     if (window.MatheFeed) window.MatheFeed.abgemeldet();
+    if (window.MatheShorts) window.MatheShorts.abgemeldet();
     if (window.MatheShop) window.MatheShop.abgemeldet();
     if (window.MatheErfolge) window.MatheErfolge.abgemeldet();
     nutzer = null;

@@ -340,6 +340,7 @@
   }
 
   function vorschau(n) {
+    if (n.aufgabe && n.aufgabe.typ === "beitrag") return String(n.aufgabe.art || "Beitrag") + ": " + String(n.aufgabe.titel || "").replace(/\$[^$]*\$/g, "…");
     if (n.aufgabe) return K().mathe("Aufgabe: " + String(n.aufgabe.frage || ""));
     return n.text || "";
   }
@@ -424,8 +425,29 @@
     return null;
   }
 
+  // Geteilter Feed-Beitrag: { typ: "beitrag", key, art, titel, oben, abschnitt }. Öffnet sich im Feed.
+  function beitragAusSchnappschuss(b) {
+    if (!b || typeof b !== "object" || b.typ !== "beitrag") return null;
+    if (typeof b.key !== "string" || !/^[samiv]:[a-z0-9:-]{1,80}$/.test(b.key)) return null;
+    if (typeof b.titel !== "string") return null;
+    return b;
+  }
+  function beitragKarte(b, mitLink) {
+    const k = K(), el = k.el;
+    const art = typeof b.art === "string" ? b.art : "Beitrag";
+    const titel = /^a:/.test(b.key) ? k.mathe(b.titel, "p") : el("p", { text: b.titel });
+    titel.className = "geteilt__frage";
+    return el("div", { class: "geteilt geteilt--beitrag", "data-abschnitt": typeof b.abschnitt === "string" ? b.abschnitt : null }, [
+      el("p", { class: "geteilt__thema", text: art + (typeof b.oben === "string" ? " · " + b.oben : "") }),
+      titel,
+      mitLink ? el("div", { class: "aktionen" }, [el("a", { class: "btn btn--quiet", href: "#beitrag-" + b.key, text: "Im Feed ansehen" })]) : null
+    ]);
+  }
+
   function aufgabeKarte(roh) {
     const k = K(), el = k.el;
+    const beitrag = beitragAusSchnappschuss(roh);
+    if (beitrag) return beitragKarte(beitrag, true);
     const a = aufgabeAusSchnappschuss(roh);
     if (!a) return el("p", { class: "nachricht__hinweis", text: "Diese Aufgabe kann nicht angezeigt werden." });
     const karte = el("div", { class: "geteilt" }, [
@@ -516,27 +538,28 @@
   }
   function teilenDialog(a, thema) { frageDialog({ aufgabe: schnappschuss(a, thema) }); }
 
-  // o: { aufgabe?: Schnappschuss, an?: uuid, anonym?: boolean }
+  // o: { aufgabe?: Schnappschuss, beitrag?: Feed-Beitrag, geteilt?: function, an?: uuid, anonym?: boolean }
   function frageDialog(o) {
     const k = K(), el = k.el;
     o = o || {};
+    if (o.beitrag) o.aufgabe = o.beitrag;
     const ich = k.nutzer().id;
     const auswahl = el("select", { id: "frage-an", required: "" }, [el("option", { value: "", text: "Wird geladen …" })]);
-    const text = el("textarea", { id: "frage-text", rows: "3", maxlength: "1000", placeholder: o.aufgabe ? "Zum Beispiel: Wie kommt man hier auf die Lösung?" : "Deine Frage" });
+    const text = el("textarea", { id: "frage-text", rows: "3", maxlength: "1000", placeholder: o.beitrag ? "Zum Beispiel: Schau dir das an" : o.aufgabe ? "Zum Beispiel: Wie kommt man hier auf die Lösung?" : "Deine Frage" });
     const anonym = el("input", { type: "checkbox", id: "frage-anonym", class: "schalter__eingabe" });
     anonym.checked = !!o.anonym;
     const anonymHinweis = el("p", { class: "feld__hilfe", "aria-live": "polite" });
     const meldung = el("p", { class: "feld__hilfe", "aria-live": "polite" });
     const senden = el("button", { class: "btn btn--primary", type: "submit", text: "Senden" });
     const abbrechen = el("button", { class: "btn btn--quiet", type: "button", text: "Abbrechen", onclick: function () { dlg.close(); } });
-    const titel = o.aufgabe ? "Aufgabe teilen" : o.anonym ? "Anonyme Frage" : "Frage stellen";
-    const karte = o.aufgabe ? aufgabeKarte(o.aufgabe) : null;
+    const titel = o.beitrag ? o.beitrag.art + " teilen" : o.aufgabe ? "Aufgabe teilen" : o.anonym ? "Anonyme Frage" : "Frage stellen";
+    const karte = o.beitrag ? beitragKarte(o.beitrag, false) : o.aufgabe ? aufgabeKarte(o.aufgabe) : null;
     if (karte) { const ak = karte.querySelector(".aktionen"); if (ak) ak.remove(); }
     const form = el("form", { class: "dialog__form", novalidate: "" }, [
       el("h2", { id: "frage-titel", text: titel }),
       karte,
       el("div", { class: "feld feld--breit" }, [el("label", { for: "frage-an", text: "An" }), auswahl]),
-      el("div", { class: "feld feld--breit" }, [el("label", { for: "frage-text", text: o.aufgabe ? "Frage oder Nachricht (freiwillig)" : "Frage" }), text]),
+      el("div", { class: "feld feld--breit" }, [el("label", { for: "frage-text", text: o.beitrag ? "Nachricht (freiwillig)" : o.aufgabe ? "Frage oder Nachricht (freiwillig)" : "Frage" }), text]),
       el("label", { class: "schalter", for: "frage-anonym" }, [anonym, el("span", { class: "schalter__bahn", "aria-hidden": "true" }), el("span", { text: "Anonym senden" })]),
       anonymHinweis,
       meldung,
@@ -590,6 +613,7 @@
       senden.removeAttribute("aria-busy");
       if (fehler) { senden.disabled = false; meldung.textContent = k.fehlerText(fehler); return; }
       const name = personen.get(auswahl.value) ? personen.get(auswahl.value).name : "";
+      if (o.geteilt) o.geteilt();
       meldung.classList.remove("ist-fehler");
       meldung.replaceChildren("Geschickt" + (name ? " an " + name : "") + (anonym.checked ? ", anonym" : "") + ". ",
         el("a", { href: anonym.checked ? "#chat-anon-" + fadenId : "#chat-" + auswahl.value, text: "Zum Chat", onclick: function () { dlg.close(); } }));

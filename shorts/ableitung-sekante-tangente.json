@@ -1,0 +1,363 @@
+{
+ "id": "ableitung-sekante-tangente",
+ "nr": 1,
+ "titel": "Was die Ableitung wirklich ist",
+ "thema": "analysis",
+ "einheit": "ableitung",
+ "kicker": "Analysis · Ableitung",
+ "musik": {
+  "datei": "holizna-chills.mp3",
+  "ab": 12,
+  "lautstaerke_db": -12
+ },
+ "graph": {
+  "funktionen": {
+   "f": "x*x"
+  },
+  "bereich": {
+   "x": [
+    -0.7,
+    2.7
+   ],
+   "y": [
+    -0.6,
+    5.4
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Was ist eine Ableitung eigentlich? Keine Regel zum Auswendiglernen, sondern eine Steigung.",
+   "titel": "Was ist eine Ableitung eigentlich?",
+   "markiert": "Ableitung",
+   "buehne": {
+    "typ": "formel",
+    "tex": "f'(x)",
+    "unter": "eine Steigung, keine Regel",
+    "unter_ab": "Steigung"
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-short-pop.mp3",
+     "bei": "Steigung",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "punkt",
+   "sprecher": "Nimm den Graphen von f von x gleich x Quadrat und den Punkt P bei x gleich eins. Wie steil ist die Kurve genau dort?",
+   "titel": "Wie steil ist die Kurve in P?",
+   "markiert": "in P",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "zeichnen": true,
+      "label": "f(x) = x²",
+      "label_x": 2.15,
+      "label_dx": -24
+     },
+     {
+      "typ": "lot",
+      "x": 1,
+      "f": "f",
+      "ab": "Punkt P"
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "f": "f",
+      "name": "P",
+      "ab": "Punkt P"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "Punkt P",
+     "db": -8
+    }
+   ]
+  },
+  {
+   "id": "sekante",
+   "sprecher": "Bei einer Geraden wäre das leicht. Also legen wir eine Sekante durch P und einen zweiten Punkt Q.",
+   "titel": "Eine Sekante durch P und Q",
+   "markiert": "Sekante",
+   "buehne": {
+    "typ": "graph",
+    "formel": "m = \\dfrac{f(1+h) - f(1)}{h}",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f(x) = x²",
+      "label_x": 2.15,
+      "label_dx": -24
+     },
+     {
+      "typ": "lot",
+      "x": 1,
+      "f": "f"
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "f": "f",
+      "name": "P"
+     },
+     {
+      "id": "sek",
+      "typ": "sekante",
+      "f": "f",
+      "x0": 1,
+      "h": 1.3,
+      "ab": "Sekante"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": "Sekante",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "grenzwert",
+   "sprecher": "Jetzt schieben wir Q immer näher an P heran. Der Abstand h wird winzig, und die Sekante dreht sich mit.",
+   "titel": "Q rückt immer näher an P",
+   "markiert": "näher",
+   "buehne": {
+    "typ": "graph",
+    "formel": "m = 2 + h",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f(x) = x²",
+      "label_x": 2.15,
+      "label_dx": -24
+     },
+     {
+      "typ": "lot",
+      "x": 1,
+      "f": "f"
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "f": "f",
+      "name": "P"
+     },
+     {
+      "id": "sek",
+      "typ": "sekante",
+      "f": "f",
+      "x0": 1,
+      "h": [
+       1.3,
+       0.02
+      ],
+      "von": 0.5
+     },
+     {
+      "id": "m",
+      "typ": "chip",
+      "text": "m = {m}",
+      "ab": 0.3
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "scroll_002.wav",
+     "bei": 0.5,
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "tangente",
+   "sprecher": "Am Ende berührt die Gerade den Graphen nur noch in P. Aus der Sekante wird die Tangente, und ihre Steigung ist die Ableitung.",
+   "titel": "Aus der Sekante wird die Tangente",
+   "markiert": "Tangente",
+   "buehne": {
+    "typ": "graph",
+    "formel": "f'(1) = \\lim_{h \\to 0} \\dfrac{f(1+h) - f(1)}{h}",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f(x) = x²",
+      "label_x": 2.15,
+      "label_dx": -24
+     },
+     {
+      "typ": "tangente",
+      "f": "f",
+      "x0": 1,
+      "ab": 0.1
+     },
+     {
+      "typ": "lot",
+      "x": 1,
+      "f": "f"
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "f": "f",
+      "name": "P"
+     },
+     {
+      "typ": "chip",
+      "text": "f'(1) = 2",
+      "farbe": "marker",
+      "ab": "Tangente"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Tangente",
+     "db": -9
+    }
+   ]
+  },
+  {
+   "id": "rechnung",
+   "sprecher": "Für x Quadrat ist der Differenzenquotient zwei plus h. Lässt du h gegen null gehen, bleibt genau zwei.",
+   "titel": "Für x² bleibt genau 2",
+   "markiert": "genau 2",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "\\dfrac{(1+h)^2 - 1}{h}",
+     "= \\dfrac{2h + h^2}{h}",
+     "= 2 + h",
+     "\\xrightarrow{\\;h \\to 0\\;} 2"
+    ],
+    "zeilen_ab": [
+     0.3,
+     "zwei plus",
+     "Lässt",
+     "bleibt"
+    ],
+    "markiert_zeile": 3
+   },
+   "sfx": [
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "zwei plus",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Lässt",
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "bleibt",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Merk dir: Die Ableitung ist die Steigung der Tangente. Üben kannst du das im Lernpfad unter Ableitung.",
+   "titel": "Ableitung heißt Steigung der Tangente",
+   "markiert": "Steigung der Tangente",
+   "buehne": {
+    "typ": "merksatz",
+    "tex": "f'(x_0) = m_{\\text{Tangente}}",
+    "unter": "Lernpfad · Analysis · Ableitung"
+   },
+   "sfx": [
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": 0.3,
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 45.358,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 5.205,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.505
+   },
+   {
+    "id": "punkt",
+    "start": 5.205,
+    "dauer": 7.178,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.478
+   },
+   {
+    "id": "sekante",
+    "start": 12.383,
+    "dauer": 5.855,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.155
+   },
+   {
+    "id": "grenzwert",
+    "start": 18.238,
+    "dauer": 5.971,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.271
+   },
+   {
+    "id": "tangente",
+    "start": 24.209,
+    "dauer": 6.784,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.084
+   },
+   {
+    "id": "rechnung",
+    "start": 30.992,
+    "dauer": 6.47,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.77
+   },
+   {
+    "id": "merksatz",
+    "start": 37.463,
+    "dauer": 7.896,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.596
+   }
+  ]
+ },
+ "ton": "ableitung-sekante-tangente.mp3"
+}

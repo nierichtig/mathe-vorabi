@@ -277,7 +277,7 @@
           form("input", "form"),
           el("span", { text: "Merkteil" })
         ]),
-        (window.VIDEOS || {})[e.id] ? el("a", { class: "einheit__merk", href: "#videos-" + e.id, "aria-label": "Videos zur Einheit " + e.titel }, [
+        ((window.VIDEOS || {})[e.id] || (window.SHORTS || []).some(function (s) { return s.einheit === e.id; })) ? el("a", { class: "einheit__merk", href: "#videos-" + e.id, "aria-label": "Videos zur Einheit " + e.titel }, [
           videoForm(),
           el("span", { text: "Videos" })
         ]) : null

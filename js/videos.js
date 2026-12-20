@@ -70,8 +70,9 @@
   function ansichtListe(einheitId) {
     const M = A(), el = M.el;
     const ort = einheit(einheitId);
-    const videos = (window.VIDEOS || {})[einheitId];
-    if (!ort || !videos) return false;
+    const videos = (window.VIDEOS || {})[einheitId] || [];
+    const shorts = window.MatheShorts ? window.MatheShorts.fuerEinheit(einheitId) : [];
+    if (!ort || (!videos.length && !shorts.length)) return false;
     aufraeumen();
     M.navMarkieren("lernen");
     if (window.MatheShop) window.MatheShop.laden().catch(function () { /* Liste geht auch ohne */ }).then(zeichnen);
@@ -79,7 +80,9 @@
     function zeichnen() {
       M.seite([el("div", { class: "video-seite" }, [
         el("div", null, [el("a", { class: "zurueck", href: "#lernen", text: "Lernpfad" }), el("h1", { text: "Videos: " + ort.einheit.titel })]),
-        el("ul", { class: "video-liste" }, videos.map(function (v) {
+        shorts.length ? el("section", { class: "short-abschnitt" }, [el("h2", { text: "Shorts" }), window.MatheShorts.liste(shorts)]) : null,
+        videos.length && shorts.length ? el("h2", { text: "Längere Videos" }) : null,
+        !videos.length ? null : el("ul", { class: "video-liste" }, videos.map(function (v) {
           const fertig = gesehen(v.id);
           const st = stand(v.id, v.sekunden);
           const pz = Math.round(anteil(st) * 100);

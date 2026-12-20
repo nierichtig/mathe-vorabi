@@ -1,0 +1,386 @@
+{
+ "id": "sigma-regeln",
+ "nr": 11,
+ "titel": "Die Sigma-Regeln: 68, 95, 99,7",
+ "thema": "stochastik",
+ "einheit": "prognose",
+ "kicker": "Stochastik · Sigma-Regeln",
+ "musik": {
+  "datei": "holizna-good-vibes.mp3",
+  "ab": 25,
+  "lautstaerke_db": -14
+ },
+ "graph": {
+  "funktionen": {
+   "phi": "4.4*exp(-x*x/2)"
+  },
+  "bereich": {
+   "x": [
+    -3.8,
+    3.8
+   ],
+   "y": [
+    -0.7,
+    5.2
+   ]
+  },
+  "nur_x_achse": true,
+  "x_beschriftung": [
+   [
+    -3,
+    "μ−3σ"
+   ],
+   [
+    -2,
+    "μ−2σ"
+   ],
+   [
+    -1,
+    "μ−σ"
+   ],
+   [
+    0,
+    "μ"
+   ],
+   [
+    1,
+    "μ+σ"
+   ],
+   [
+    2,
+    "μ+2σ"
+   ],
+   [
+    3,
+    "μ+3σ"
+   ]
+  ]
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Die Glockenkurve der Normalverteilung. Wie viele Werte liegen nah am Erwartungswert? Das verraten dir die Sigma-Regeln.",
+   "titel": "Wie viel liegt in der Mitte?",
+   "markiert": "Mitte",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "phi",
+      "breite": 6,
+      "zeichnen": true
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    }
+   ]
+  },
+  {
+   "id": "eins",
+   "sprecher": "Zwischen mü minus sigma und mü plus sigma liegen rund achtundsechzig Prozent aller Werte.",
+   "titel": "± 1σ: rund 68,3 %",
+   "markiert": "68,3 %",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "id": "s1",
+      "typ": "flaeche",
+      "f": "phi",
+      "a": -1,
+      "b": 1,
+      "farbe": "koralle",
+      "deckkraft": 0.4,
+      "wachsen": {
+       "dauer": 1.0
+      },
+      "ab": 0.3
+     },
+     {
+      "typ": "kurve",
+      "f": "phi",
+      "breite": 6
+     },
+     {
+      "typ": "text",
+      "x": 0,
+      "y": 1.6,
+      "text": "68,3 %",
+      "groesse": 44,
+      "ab": "achtundsechzig"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.3,
+     "db": -11
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "achtundsechzig",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "zwei",
+   "sprecher": "Bis zwei Sigma sind es schon über fünfundneunzig Prozent.",
+   "titel": "± 2σ: rund 95,4 %",
+   "markiert": "95,4 %",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "id": "s2",
+      "typ": "flaeche",
+      "f": "phi",
+      "a": -2,
+      "b": 2,
+      "farbe": "koralle",
+      "deckkraft": 0.2,
+      "wachsen": {
+       "dauer": 1.0
+      },
+      "ab": 0.2
+     },
+     {
+      "id": "s1",
+      "typ": "flaeche",
+      "f": "phi",
+      "a": -1,
+      "b": 1,
+      "farbe": "koralle",
+      "deckkraft": 0.4
+     },
+     {
+      "typ": "kurve",
+      "f": "phi",
+      "breite": 6
+     },
+     {
+      "typ": "text",
+      "x": 0,
+      "y": 1.6,
+      "text": "95,4 %",
+      "groesse": 44,
+      "ab": "fünfundneunzig"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.2,
+     "db": -11
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "fünfundneunzig",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "drei",
+   "sprecher": "Und zwischen minus drei und plus drei Sigma liegt fast alles, nämlich neunundneunzig Komma sieben Prozent.",
+   "titel": "± 3σ: rund 99,7 %",
+   "markiert": "99,7 %",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "id": "s3",
+      "typ": "flaeche",
+      "f": "phi",
+      "a": -3,
+      "b": 3,
+      "farbe": "koralle",
+      "deckkraft": 0.12,
+      "wachsen": {
+       "dauer": 1.0
+      },
+      "ab": 0.2
+     },
+     {
+      "id": "s2",
+      "typ": "flaeche",
+      "f": "phi",
+      "a": -2,
+      "b": 2,
+      "farbe": "koralle",
+      "deckkraft": 0.2
+     },
+     {
+      "id": "s1",
+      "typ": "flaeche",
+      "f": "phi",
+      "a": -1,
+      "b": 1,
+      "farbe": "koralle",
+      "deckkraft": 0.4
+     },
+     {
+      "typ": "kurve",
+      "f": "phi",
+      "breite": 6
+     },
+     {
+      "typ": "text",
+      "x": 0,
+      "y": 1.6,
+      "text": "99,7 %",
+      "groesse": 44,
+      "ab": "neunundneunzig"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.2,
+     "db": -11
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "neunundneunzig",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "beispiel",
+   "sprecher": "Ein Beispiel: hundert Münzwürfe. Mü ist fünfzig, Sigma ist fünf. Mit etwa fünfundneunzig Prozent Wahrscheinlichkeit fällt zwischen vierzig und sechzig mal Kopf.",
+   "titel": "100 Münzwürfe",
+   "markiert": "100",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "n = 100, \\quad p = 0{,}5",
+     "\\mu = n \\cdot p = 50",
+     "\\sigma = \\sqrt{n \\cdot p \\cdot (1-p)} = 5",
+     "P(40 \\le X \\le 60) \\approx 95{,}4\\,\\%"
+    ],
+    "zeilen_ab": [
+     0.3,
+     "Mü",
+     "Sigma ist",
+     "Mit etwa"
+    ],
+    "markiert_zeile": 3
+   },
+   "sfx": [
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Mü",
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "Mit etwa",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Merk dir die drei Zahlen: achtundsechzig, fünfundneunzig und neunundneunzig Komma sieben.",
+   "titel": "Drei Zahlen fürs Abi",
+   "markiert": "Drei Zahlen",
+   "buehne": {
+    "typ": "liste",
+    "punkte": [
+     {
+      "tex": "\\mu \\pm 1\\sigma: \\;\\approx 68{,}3\\,\\%",
+      "ab": "achtundsechzig"
+     },
+     {
+      "tex": "\\mu \\pm 2\\sigma: \\;\\approx 95{,}4\\,\\%",
+      "ab": "fünfundneunzig"
+     },
+     {
+      "tex": "\\mu \\pm 3\\sigma: \\;\\approx 99{,}7\\,\\%",
+      "ab": "neunundneunzig"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "tick_001.wav",
+     "bei": "achtundsechzig",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "fünfundneunzig",
+     "db": -10
+    },
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": "neunundneunzig",
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 40.096,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 6.958,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.258
+   },
+   {
+    "id": "eins",
+    "start": 6.958,
+    "dauer": 5.924,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.224
+   },
+   {
+    "id": "zwei",
+    "start": 12.882,
+    "dauer": 3.672,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 2.972
+   },
+   {
+    "id": "drei",
+    "start": 16.554,
+    "dauer": 6.621,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.921
+   },
+   {
+    "id": "beispiel",
+    "start": 23.176,
+    "dauer": 9.489,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 8.789
+   },
+   {
+    "id": "merksatz",
+    "start": 32.664,
+    "dauer": 7.432,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.132
+   }
+  ]
+ },
+ "ton": "sigma-regeln.mp3"
+}

@@ -1,0 +1,444 @@
+{
+ "id": "hoch-tief-sattelpunkt",
+ "nr": 4,
+ "titel": "Hoch-, Tief- oder Sattelpunkt?",
+ "thema": "analysis",
+ "einheit": "kurvendiskussion",
+ "kicker": "Analysis · Kurvendiskussion",
+ "musik": {
+  "datei": "holizna-lost-in-thought.mp3",
+  "ab": 15,
+  "lautstaerke_db": -12
+ },
+ "graph": {
+  "funktionen": {
+   "f": "x*x*x - 3*x",
+   "fs": "3*x*x - 3",
+   "g": "x*x*x",
+   "gs": "3*x*x"
+  },
+  "bereich": {
+   "x": [
+    -2.6,
+    2.6
+   ],
+   "y": [
+    -3.4,
+    3.4
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Hochpunkt, Tiefpunkt oder Sattelpunkt? An der ersten Ableitung kannst du es sofort ablesen.",
+   "titel": "Hoch-, Tief- oder Sattelpunkt?",
+   "markiert": "Sattelpunkt",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 2.15,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0,
+      "zeichnen": true
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    }
+   ]
+  },
+  {
+   "id": "nullstellen",
+   "sprecher": "Zuerst suchst du die Nullstellen von f Strich. Hier liegen sie bei minus eins und plus eins.",
+   "titel": "Nullstellen von f′ suchen",
+   "markiert": "f′",
+   "buehne": {
+    "typ": "graph",
+    "formel": "f'(x) = 3x^2 - 3 = 0 \\;\\Rightarrow\\; x = \\pm 1",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 2.15,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "typ": "kurve",
+      "f": "fs",
+      "farbe": "blau",
+      "breite": 5,
+      "label": "f′",
+      "label_x": 1.75,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0,
+      "zeichnen": true,
+      "ab": 0.2
+     },
+     {
+      "typ": "punkt",
+      "x": -1,
+      "y": 0,
+      "farbe": "blau",
+      "ab": "minus eins"
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "y": 0,
+      "farbe": "blau",
+      "ab": "plus eins"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "minus eins",
+     "db": -9
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "plus eins",
+     "db": -9
+    }
+   ]
+  },
+  {
+   "id": "hoch",
+   "sprecher": "Wechselt f Strich von plus nach minus, steigt der Graph erst und fällt dann. Das ist ein Hochpunkt.",
+   "titel": "Von + nach −: Hochpunkt",
+   "markiert": "Hochpunkt",
+   "buehne": {
+    "typ": "graph",
+    "formel": "f'\\colon\\; + \\;\\to\\; - \\quad\\Rightarrow\\quad \\text{Hochpunkt}",
+    "objekte": [
+     {
+      "id": "vz",
+      "typ": "flaeche",
+      "f": "fs",
+      "a": -2.6,
+      "b": 2.6,
+      "vorzeichen": true,
+      "deckkraft": 0.22
+     },
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 2.15,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "typ": "kurve",
+      "f": "fs",
+      "farbe": "blau",
+      "breite": 5,
+      "label": "f′",
+      "label_x": 1.75,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "typ": "punkt",
+      "x": -1,
+      "y": 0,
+      "farbe": "blau"
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "y": 0,
+      "farbe": "blau"
+     },
+     {
+      "typ": "lot",
+      "x": -1,
+      "f": "f",
+      "ab": "Hochpunkt"
+     },
+     {
+      "typ": "punkt",
+      "x": -1,
+      "f": "f",
+      "name": "H",
+      "seite": "oben",
+      "ab": "Hochpunkt"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.2,
+     "db": -12
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Hochpunkt",
+     "db": -9
+    }
+   ]
+  },
+  {
+   "id": "tief",
+   "sprecher": "Wechselt f Strich von minus nach plus, fällt der Graph erst und steigt dann. Das ist ein Tiefpunkt.",
+   "titel": "Von − nach +: Tiefpunkt",
+   "markiert": "Tiefpunkt",
+   "buehne": {
+    "typ": "graph",
+    "formel": "f'\\colon\\; - \\;\\to\\; + \\quad\\Rightarrow\\quad \\text{Tiefpunkt}",
+    "objekte": [
+     {
+      "id": "vz",
+      "typ": "flaeche",
+      "f": "fs",
+      "a": -2.6,
+      "b": 2.6,
+      "vorzeichen": true,
+      "deckkraft": 0.22
+     },
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 2.15,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "typ": "kurve",
+      "f": "fs",
+      "farbe": "blau",
+      "breite": 5,
+      "label": "f′",
+      "label_x": 1.75,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "typ": "punkt",
+      "x": -1,
+      "y": 0,
+      "farbe": "blau"
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "y": 0,
+      "farbe": "blau"
+     },
+     {
+      "typ": "lot",
+      "x": -1,
+      "f": "f"
+     },
+     {
+      "typ": "punkt",
+      "x": -1,
+      "f": "f",
+      "name": "H",
+      "seite": "oben"
+     },
+     {
+      "typ": "lot",
+      "x": 1,
+      "f": "f",
+      "ab": "Tiefpunkt"
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "f": "f",
+      "name": "T",
+      "seite": "unten",
+      "ab": "Tiefpunkt"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Tiefpunkt",
+     "db": -9
+    }
+   ]
+  },
+  {
+   "id": "sattel",
+   "sprecher": "Und ohne Wechsel? Bei x hoch drei ist f Strich an der Stelle null gleich null, aber links und rechts positiv. Das ist ein Sattelpunkt.",
+   "titel": "Kein Wechsel: Sattelpunkt",
+   "markiert": "Sattelpunkt",
+   "buehne": {
+    "typ": "graph",
+    "formel": "g(x) = x^3 \\qquad g'(x) = 3x^2 \\ge 0",
+    "objekte": [
+     {
+      "id": "vz2",
+      "typ": "flaeche",
+      "f": "gs",
+      "a": -2.6,
+      "b": 2.6,
+      "vorzeichen": true,
+      "deckkraft": 0.22
+     },
+     {
+      "typ": "kurve",
+      "f": "g",
+      "zeichnen": true,
+      "label": "g",
+      "label_x": 1.45,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "typ": "kurve",
+      "f": "gs",
+      "farbe": "blau",
+      "breite": 5,
+      "label": "g′",
+      "label_x": 0.95,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "typ": "punkt",
+      "x": 0,
+      "y": 0,
+      "name": "S",
+      "seite": "rechts",
+      "ab": "Sattelpunkt"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Sattelpunkt",
+     "db": -9
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Also: plus nach minus heißt Hochpunkt, minus nach plus heißt Tiefpunkt, und kein Wechsel heißt Sattelpunkt.",
+   "titel": "Das Vorzeichenwechsel-Kriterium",
+   "markiert": "Vorzeichenwechsel",
+   "buehne": {
+    "typ": "liste",
+    "punkte": [
+     {
+      "text": "+ nach −: Hochpunkt",
+      "markiert": "Hochpunkt",
+      "ab": "plus"
+     },
+     {
+      "text": "− nach +: Tiefpunkt",
+      "markiert": "Tiefpunkt",
+      "ab": "minus nach"
+     },
+     {
+      "text": "kein Wechsel: Sattelpunkt",
+      "markiert": "Sattelpunkt",
+      "ab": "kein"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "tick_001.wav",
+     "bei": "plus",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "minus nach",
+     "db": -10
+    },
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": "kein",
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 39.771,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 5.634,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.934
+   },
+   {
+    "id": "nullstellen",
+    "start": 5.634,
+    "dauer": 5.576,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.876
+   },
+   {
+    "id": "hoch",
+    "start": 11.21,
+    "dauer": 6.226,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.526
+   },
+   {
+    "id": "tief",
+    "start": 17.437,
+    "dauer": 5.901,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.201
+   },
+   {
+    "id": "sattel",
+    "start": 23.338,
+    "dauer": 8.351,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 7.651
+   },
+   {
+    "id": "merksatz",
+    "start": 31.689,
+    "dauer": 8.082,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.782
+   }
+  ]
+ },
+ "ton": "hoch-tief-sattelpunkt.mp3"
+}

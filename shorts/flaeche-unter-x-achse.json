@@ -1,0 +1,250 @@
+{
+ "id": "flaeche-unter-x-achse",
+ "nr": 7,
+ "titel": "Achtung: Fläche unter der x-Achse",
+ "thema": "integral",
+ "einheit": "flaechen",
+ "kicker": "Integral · Flächen berechnen",
+ "musik": {
+  "datei": "freepd-think-about-it.mp3",
+  "ab": 5,
+  "lautstaerke_db": -11
+ },
+ "graph": {
+  "funktionen": {
+   "f": "x*x - 1"
+  },
+  "bereich": {
+   "x": [
+    -0.8,
+    2.6
+   ],
+   "y": [
+    -1.6,
+    3.6
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Eine der beliebtesten Fallen im Abi: Flächen, die unterhalb der x-Achse liegen.",
+   "titel": "Die Falle unter der x-Achse",
+   "markiert": "Falle",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f(x) = x² − 1",
+      "label_x": 2.2,
+      "label_dx": -20,
+      "zeichnen": true
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    }
+   ]
+  },
+  {
+   "id": "integral",
+   "sprecher": "Berechnest du das Integral von null bis zwei, kommt zwei Drittel heraus. Das ist aber nicht die Fläche.",
+   "titel": "Das Integral sagt ⅔",
+   "markiert": "⅔",
+   "buehne": {
+    "typ": "graph",
+    "formel": "\\int_0^2 \\left(x^2-1\\right)dx = \\tfrac{2}{3}",
+    "objekte": [
+     {
+      "id": "fl",
+      "typ": "flaeche",
+      "f": "f",
+      "a": 0,
+      "b": 2,
+      "vorzeichen": true,
+      "wachsen": true,
+      "ab": 0.2
+     },
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f(x) = x² − 1",
+      "label_x": 2.2,
+      "label_dx": -20
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.2,
+     "db": -11
+    },
+    {
+     "datei": "sk-two-tone-hint-chime.mp3",
+     "bei": "nicht",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "negativ",
+   "sprecher": "Der Teil unter der Achse zählt negativ, minus zwei Drittel. Der Teil darüber zählt plus vier Drittel. Beides verrechnet sich.",
+   "titel": "Unten zählt negativ",
+   "markiert": "negativ",
+   "buehne": {
+    "typ": "graph",
+    "formel": "\\int_0^1 f\\,dx = -\\tfrac{2}{3} \\qquad \\int_1^2 f\\,dx = \\tfrac{4}{3}",
+    "objekte": [
+     {
+      "id": "fl",
+      "typ": "flaeche",
+      "f": "f",
+      "a": 0,
+      "b": 2,
+      "vorzeichen": true
+     },
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f(x) = x² − 1",
+      "label_x": 2.2,
+      "label_dx": -20
+     },
+     {
+      "typ": "text",
+      "x": 0.5,
+      "y": -0.45,
+      "text": "−⅔",
+      "farbe": "koralle",
+      "groesse": 40,
+      "ab": "minus zwei"
+     },
+     {
+      "typ": "text",
+      "x": 1.72,
+      "y": 0.75,
+      "text": "+4⁄3",
+      "farbe": "minze",
+      "groesse": 40,
+      "ab": "plus vier"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "minus zwei",
+     "db": -9
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "plus vier",
+     "db": -9
+    }
+   ]
+  },
+  {
+   "id": "richtig",
+   "sprecher": "Deshalb: erst die Nullstellen suchen, dann stückweise integrieren und die Beträge addieren. Die echte Fläche ist zwei.",
+   "titel": "Stückweise und mit Betrag",
+   "markiert": "mit Betrag",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "\\text{Nullstelle: } x = 1",
+     "A = \\left|\\int_0^1 f\\,dx\\right| + \\left|\\int_1^2 f\\,dx\\right|",
+     "= \\tfrac{2}{3} + \\tfrac{4}{3} = 2"
+    ],
+    "zeilen_ab": [
+     0.3,
+     "stückweise",
+     "echte"
+    ],
+    "markiert_zeile": 2
+   },
+   "sfx": [
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "stückweise",
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "echte",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Merk dir: Ein Integral ist eine Bilanz. Eine Fläche ist immer positiv.",
+   "titel": "Integral ist Bilanz, Fläche ist positiv",
+   "markiert": "Bilanz",
+   "buehne": {
+    "typ": "merksatz",
+    "tex": "A = \\sum_i \\left|\\int_{x_i}^{x_{i+1}} f(x)\\,dx\\right|",
+    "unter": "Lernpfad · Integral · Flächen berechnen"
+   },
+   "sfx": [
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": 0.3,
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 31.989,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 5.158,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.458
+   },
+   {
+    "id": "integral",
+    "start": 5.158,
+    "dauer": 5.588,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.888
+   },
+   {
+    "id": "negativ",
+    "start": 10.746,
+    "dauer": 7.399,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.699
+   },
+   {
+    "id": "richtig",
+    "start": 18.145,
+    "dauer": 7.213,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.513
+   },
+   {
+    "id": "merksatz",
+    "start": 25.358,
+    "dauer": 6.631,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.331
+   }
+  ]
+ },
+ "ton": "flaeche-unter-x-achse.mp3"
+}
