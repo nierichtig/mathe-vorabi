@@ -1,4 +1,4 @@
--- Mathe-Vorabi, Teil 14: Chromfarbenes Admin-Badge.
+-- Mathe-Vorabi, Teil 15: Chromfarbenes Admin-Badge.
 -- Im SQL-Editor von Supabase ausführen (nach 08-gedankenstriche.sql und 09-erfolge.sql).
 -- Das Abzeichen "abzeichen:admin" steht nicht im Shop und lässt sich nicht kaufen.
 -- Vergeben wird es nur hier: an das Profil mit dem Namen in v_name, und es kommt gleich in den ersten Badge-Platz.

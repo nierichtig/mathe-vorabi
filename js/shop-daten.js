@@ -76,7 +76,7 @@ window.SHOP_DATEN = {
     { id: "abzeichen:e", art: "abzeichen", kat: "profil", name: "Abzeichen e", zeichen: "e", preis: 25 },
     { id: "abzeichen:wurzel", art: "abzeichen", kat: "profil", name: "Abzeichen √", zeichen: "√", preis: 25 },
     { id: "abzeichen:phi", art: "abzeichen", kat: "profil", name: "Abzeichen φ", zeichen: "φ", preis: 25 },
-    // Nicht käuflich, nur per supabase/14-admin-badge.sql vergeben.
+    // Nicht käuflich, nur per supabase/15-admin-badge.sql vergeben.
     { id: "abzeichen:admin", art: "abzeichen", kat: "profil", name: "Admin", zeichen: "∀", klasse: "chrom", text: "Admin der Seite", preis: 1000000, versteckt: true },
 
     // ---------- App-Farbpaletten (css/paletten.css, Preise auch in supabase/11-erklaeren-dm.sql) ----------
