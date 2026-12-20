@@ -509,5 +509,5 @@ const rekonstruktion = einheit("rekonstruktion", "Rekonstruktion und Optimierung
 module.exports = {
   id: "analysis",
   titel: "Analysis",
-  einheiten: [funktionsklassen, kurvenscharen, grenzwerte, ableitung, tangenten, kurvendiskussion, rekonstruktion]
+  einheiten: [funktionsklassen, kurvenscharen, grenzwerte, ableitung, tangenten, kurvendiskussion, rekonstruktion, ...require("./analysis-q.js")]
 };

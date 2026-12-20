@@ -93,7 +93,7 @@ if (fehler.length) {
 }
 
 const kopf = "// Erzeugt von werkzeuge/bauen.js aus werkzeuge/inhalte/*.js. Nicht von Hand bearbeiten.\n" +
-  "// Inhalte: Merkteil Mathe Klasse 11. Mathe in $...$ (inline), karte.formel = Display-LaTeX.\n";
+  "// Inhalte: Merkteil Mathe Klasse 11 und 13, Lehrplan Thüringen 11/12. Mathe in $...$ (inline), karte.formel = Display-LaTeX.\n";
 const ziel = path.join(__dirname, "..", "js", "lernpfad-daten.js");
 fs.writeFileSync(ziel, kopf + "window.LERNPFAD = " + JSON.stringify(abschnitte, null, 1) + ";\n");
 console.log("OK: " + JSON.stringify(zaehler) + " -> " + path.relative(process.cwd(), ziel));

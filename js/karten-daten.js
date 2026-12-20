@@ -19,6 +19,15 @@ window.KARTEN = [
   { id: "bernoulli-formel", s: 0, art: "formel", name: "Bernoulli-Formel", formel: "P(X=k) = \\binom{n}{k} p^k (1-p)^{n-k}", text: "Genau k Treffer bei n unabhängigen Versuchen." },
   { id: "erwartungswert", s: 0, art: "formel", name: "Erwartungswert", formel: "E(X) = \\sum_i x_i \\cdot P(X = x_i)", text: "Der Mittelwert, wenn man das Experiment sehr oft wiederholt." },
   { id: "binomial-kennwerte", s: 0, art: "formel", name: "Kennwerte der Binomialverteilung", formel: "\\mu = np,\\quad \\sigma = \\sqrt{np(1-p)}", text: "Erwartungswert und Standardabweichung ohne Tabelle." },
+  { id: "eulersche-zahl", s: 0, art: "formel", name: "Eulersche Zahl", formel: "e = \\lim_{n\\to\\infty}\\left(1+\\frac1n\\right)^n", text: "Zinsen immer öfter verzinst, aber nie mehr als 2,718 …" },
+  { id: "ln-stammfunktion", s: 0, art: "formel", name: "Stammfunktion von 1/x", formel: "\\int \\frac{1}{x}\\,dx = \\ln|x| + C", text: "Die Lücke in der Potenzregel füllt der Logarithmus." },
+  { id: "e-integral", s: 0, art: "formel", name: "e-Funktion integrieren", formel: "\\int e^{ax+b}\\,dx = \\frac1a\\,e^{ax+b} + C", text: "Durch die innere Ableitung teilen." },
+  { id: "halbwertszeit", s: 0, art: "formel", name: "Halbwertszeit", formel: "T_H = \\frac{\\ln 2}{|k|}", text: "Hängt nicht davon ab, wie viel am Anfang da war." },
+  { id: "sinus-periode", s: 0, art: "formel", name: "Periode", formel: "p = \\frac{2\\pi}{b}", text: "Großes b, schnelle Schwingung." },
+  { id: "koordinatenform", s: 0, art: "formel", name: "Koordinatenform", formel: "n_1x_1 + n_2x_2 + n_3x_3 = d", text: "Die Koeffizienten sind der Normalenvektor." },
+  { id: "hessesche-normalform", s: 0, art: "formel", name: "Abstand Punkt und Ebene", formel: "d = \\frac{|\\vec n\\circ\\vec p - d_E|}{|\\vec n|}", text: "Hessesche Normalform: einsetzen, Betrag, fertig." },
+  { id: "prognoseintervall", s: 0, art: "formel", name: "Prognoseintervall", formel: "\\left[p \\pm c\\sqrt{\\tfrac{p(1-p)}{n}}\\right]", text: "Von der Grundgesamtheit auf die Stichprobe." },
+  { id: "stichprobenumfang", s: 0, art: "formel", name: "Stichprobenumfang", formel: "n \\ge \\left(\\frac{1{,}96}{2d}\\right)^2", text: "Halbe Abweichung kostet vierfache Stichprobe." },
 
   // ---------- Selten: berühmte Sätze ----------
   { id: "hauptsatz", s: 1, art: "satz", name: "Hauptsatz der Analysis", formel: "\\int_a^b f(x)\\,dx = F(b) - F(a)", text: "Verbindet Ableiten und Integrieren: Das eine macht das andere rückgängig." },
@@ -29,6 +38,9 @@ window.KARTEN = [
   { id: "sigma-regeln", s: 1, art: "satz", name: "Sigma-Regeln", formel: "P(|X - \\mu| \\le 2\\sigma) \\approx 95{,}4\\,\\%", text: "Fast alles liegt in zwei Standardabweichungen um den Erwartungswert." },
   { id: "bayes", s: 1, art: "satz", name: "Satz von Bayes", formel: "P_B(A) = \\frac{P(A)\\cdot P_A(B)}{P(B)}", text: "Dreht bedingte Wahrscheinlichkeiten um." },
   { id: "gauss-glocke", s: 1, art: "satz", name: "Gaußsche Glockenkurve", formel: "\\varphi(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}}\\, e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}", text: "Die Dichte der Normalverteilung." },
+  { id: "moivre-laplace", s: 1, art: "satz", name: "Satz von Moivre-Laplace", formel: "B(n;p) \\approx N(np;\\sqrt{np(1-p)})", text: "Für große n wird die Binomialverteilung zur Glocke. Faustregel: σ > 3." },
+  { id: "wurzel-n-gesetz", s: 1, art: "satz", name: "1-durch-Wurzel-n-Gesetz", formel: "\\text{Länge} \\sim \\frac{1}{\\sqrt n}", text: "Vierfache Stichprobe, halb so langes Intervall." },
+  { id: "konfidenzintervall", s: 1, art: "satz", name: "Konfidenzintervall", formel: "|h - p| \\le 1{,}96\\sqrt{\\tfrac{p(1-p)}{n}}", text: "Alle p, denen man nach der Stichprobe noch vertrauen kann." },
 
   // ---------- Episch: Mathematiker:innen ----------
   { id: "pascal", s: 2, art: "kopf", name: "Blaise Pascal", jahre: "1623–1662", zeichen: "\\binom{n}{k}", text: "Pascal-Dreieck, eine der ersten Rechenmaschinen und mit Fermat 1654 die Anfänge der Wahrscheinlichkeitsrechnung." },
@@ -41,6 +53,8 @@ window.KARTEN = [
   { id: "hilbert", s: 2, art: "kopf", name: "David Hilbert", jahre: "1862–1943", zeichen: "23", text: "Stellte 1900 in Paris 23 offene Probleme vor, die die Mathematik eines ganzen Jahrhunderts prägten." },
   { id: "kolmogorow", s: 2, art: "kopf", name: "Andrei Kolmogorow", jahre: "1903–1987", zeichen: "P(\\Omega) = 1", text: "Legte 1933 mit drei Axiomen das Fundament der modernen Wahrscheinlichkeitsrechnung." },
   { id: "mandelbrot", s: 2, art: "kopf", name: "Benoît Mandelbrot", jahre: "1924–2010", zeichen: "z^2 + c", text: "Prägte 1975 das Wort Fraktal. Nach ihm ist die Mandelbrot-Menge benannt." },
+  { id: "de-moivre", s: 2, art: "kopf", name: "Abraham de Moivre", jahre: "1667–1754", zeichen: "(\\cos x + i\\sin x)^n", text: "Fand als Erster die Glockenkurve als Näherung der Binomialverteilung." },
+  { id: "hesse", s: 2, art: "kopf", name: "Otto Hesse", jahre: "1811–1874", zeichen: "\\vec n_0 = \\frac{\\vec n}{|\\vec n|}", text: "Nach ihm ist die Normalform benannt, mit der man Abstände zu Ebenen berechnet." },
 
   // ---------- Legendär ----------
   { id: "gauss", s: 3, art: "kopf", name: "Carl Friedrich Gauß", jahre: "1777–1855", zeichen: "\\sum_{k=1}^{100} k = 5050", text: "Soll als Schulkind die Zahlen von 1 bis 100 in Sekunden addiert haben. Seine Glockenkurve war auf dem 10-DM-Schein." },

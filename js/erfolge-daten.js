@@ -39,12 +39,12 @@ window.ERFOLGE = {
     { id: "fehlerfrei", kat: "lernen", name: "Fehlerfrei", text: "Bestehe einen Einheitentest ohne Fehler.", metrik: "tests_perfekt", schwelle: 1, schwer: "mittel", icon: "ziel" },
     { id: "grosser-tag", kat: "lernen", name: "Großer Tag", text: "Sammle 300 XP an einem Tag.", metrik: "tag_xp", schwelle: 300, schwer: "mittel", icon: "tagstern" },
     { id: "allrounder", kat: "lernen", name: "Allrounder", text: "Bestehe in allen vier Abschnitten mindestens einen Test.", metrik: "test_abschnitte", schwelle: 4, schwer: "mittel", icon: "vierfeld" },
-    { id: "analysis", kat: "lernen", name: "Analysis komplett", text: "Schließe alle Einheiten der Analysis ab.", metrik: "abschnitt_analysis", schwelle: 7, schwer: "schwer", icon: "kurve" },
-    { id: "integral", kat: "lernen", name: "Integral komplett", text: "Schließe alle Einheiten der Integralrechnung ab.", metrik: "abschnitt_integralrechnung", schwelle: 4, schwer: "schwer", icon: "flaeche" },
-    { id: "geometrie", kat: "lernen", name: "Geometrie komplett", text: "Schließe alle Einheiten der Geometrie ab.", metrik: "abschnitt_geometrie", schwelle: 3, schwer: "schwer", icon: "wuerfel" },
-    { id: "stochastik", kat: "lernen", name: "Stochastik komplett", text: "Schließe alle Einheiten der Stochastik ab.", metrik: "abschnitt_stochastik", schwelle: 4, schwer: "schwer", icon: "glocke" },
-    { id: "abiturreif", kat: "lernen", name: "Abiturreif", text: "Schließe alle 18 Einheiten ab.", metrik: "einheiten", schwelle: 18, schwer: "schwer", icon: "hut" },
-    { id: "testsieger", kat: "lernen", name: "Testsieger", text: "Bestehe alle 18 Einheitentests ohne Fehler.", metrik: "tests_perfekt", schwelle: 18, schwer: "schwer", icon: "schildhaken" },
+    { id: "analysis", kat: "lernen", name: "Analysis komplett", text: "Schließe alle Einheiten der Analysis ab.", metrik: "abschnitt_analysis", schwelle: 10, schwer: "schwer", icon: "kurve" },
+    { id: "integral", kat: "lernen", name: "Integral komplett", text: "Schließe alle Einheiten der Integralrechnung ab.", metrik: "abschnitt_integralrechnung", schwelle: 5, schwer: "schwer", icon: "flaeche" },
+    { id: "geometrie", kat: "lernen", name: "Geometrie komplett", text: "Schließe alle Einheiten der Geometrie ab.", metrik: "abschnitt_geometrie", schwelle: 6, schwer: "schwer", icon: "wuerfel" },
+    { id: "stochastik", kat: "lernen", name: "Stochastik komplett", text: "Schließe alle Einheiten der Stochastik ab.", metrik: "abschnitt_stochastik", schwelle: 7, schwer: "schwer", icon: "glocke" },
+    { id: "abiturreif", kat: "lernen", name: "Abiturreif", text: "Schließe alle 28 Einheiten ab.", metrik: "einheiten", schwelle: 28, schwer: "schwer", icon: "hut" },
+    { id: "testsieger", kat: "lernen", name: "Testsieger", text: "Bestehe alle 28 Einheitentests ohne Fehler.", metrik: "tests_perfekt", schwelle: 28, schwer: "schwer", icon: "schildhaken" },
     { id: "marathon", kat: "lernen", name: "Marathon", text: "Sammle 1.000 XP an einem Tag.", metrik: "tag_xp", schwelle: 1000, schwer: "schwer", icon: "stoppuhr" },
 
     // ---------- Duelle ----------
@@ -77,7 +77,7 @@ window.ERFOLGE = {
     { id: "gesicht", kat: "feed", name: "Gesicht zeigen", text: "Lade ein Profilbild hoch.", metrik: "profilbild", schwelle: 1, schwer: "leicht", icon: "person" },
 
     // ---------- Shop und Sammlung ----------
-    { id: "sammler", kat: "sammeln", name: "Sammler", text: "Sammle {n} verschiedene Sammelkarten.", metrik: "karten", stufen: [5, 12, 20, 30, 38], badgeAb: 4, icon: "karten" },
+    { id: "sammler", kat: "sammeln", name: "Sammler", text: "Sammle {n} verschiedene Sammelkarten.", metrik: "karten", stufen: [5, 12, 20, 35, 52], badgeAb: 4, icon: "karten" },
     { id: "sparfuchs", kat: "sammeln", name: "Sparfuchs", text: "Verdiene {n} Gedankenstriche.", metrik: "gs_verdient", stufen: [100, 500, 1500, 3000, 6000], badgeAb: 4, icon: "schein" },
     { id: "schaufenster", kat: "sammeln", name: "Schaufensterbummel", text: "Kauf deinen ersten Artikel im Shop.", metrik: "kaeufe", schwelle: 1, schwer: "leicht", icon: "tuete" },
     { id: "herausgeputzt", kat: "sammeln", name: "Herausgeputzt", text: "Rüste etwas aus dem Shop aus.", metrik: "ausgeruestet", schwelle: 1, schwer: "leicht", icon: "sechseck" },

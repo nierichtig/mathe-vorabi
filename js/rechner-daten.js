@@ -145,7 +145,9 @@ window.RECHNER = {
         { typ: "wahl", frage: "Wie prüfst du, ob bei $x=1$ ein Hochpunkt liegt?", optionen: ["d(f(x),x,2)|x=1", "d(f(x),x)|x=1", "f(1)", "solve(f(x)=1,x)"], erklaerung: "f''(1) < 0 heißt Hochpunkt. Mit | setzt du x=1 ein." },
         { typ: "tippen", frage: "Nullstellen von $f$ als Liste.", antworten: ["zeros(f(x),x)"], loesung: "zeros(f(x),x)", erklaerung: "zeros(Term,Variable) gibt eine Liste zurück." },
         { typ: "bauen", frage: "Verhalten von $f$ für $x\\to-\\infty$.", teile: ["limit(", "f(x)", ",", "x", ",", "-∞", ")"], falle: ["solve(", "∞"], erklaerung: "limit(Term,Variable,Stelle) mit -∞ als Stelle." },
-        { typ: "wahl", frage: "Was gibt fMax(f(x),x) zurück?", optionen: ["Die Stelle, z. B. x=1", "Den y-Wert des Hochpunkts", "Den Punkt (1|e)", "Alle Extremstellen"], erklaerung: "Nur die Stelle. Den Funktionswert holst du mit f(1)." }
+        { typ: "wahl", frage: "Was gibt fMax(f(x),x) zurück?", optionen: ["Die Stelle, z. B. x=1", "Den y-Wert des Hochpunkts", "Den Punkt (1|e)", "Alle Extremstellen"], erklaerung: "Nur die Stelle. Den Funktionswert holst du mit f(1)." },
+        { typ: "tippen", frage: "Löse $e^{2x}-5e^{x}+6=0$.", antworten: ["solve(e^(2*x)-5*e^(x)+6=0,x)", "solve(e^(2x)-5e^(x)+6=0,x)", "solve(e^(2*x)-5*e^x+6=0,x)"], loesung: "solve(e^(2*x)-5*e^(x)+6=0,x)", erklaerung: "Der CAS braucht keine Substitution. Ergebnis x=ln(2) or x=ln(3)." },
+        { typ: "wahl", frage: "Du willst $f(x)=2\\sin(3x)$ ableiten und $f'(1)$ als Zahl. Worauf musst du achten?", optionen: ["Winkelmodus auf Bogenmaß (RAD)", "Winkelmodus auf Grad", "Erst approx, dann d", "sin großschreiben"], erklaerung: "In der Analysis rechnen sin und cos im Bogenmaß. Im Grad-Modus kommen falsche Werte heraus." }
       ]
     },
     {
@@ -210,7 +212,9 @@ window.RECHNER = {
         { typ: "wahl", frage: "Der Graph von $f$ schneidet zwischen 0 und 2 die x-Achse. Wie bekommst du die Gesamtfläche?", optionen: ["∫(abs(f(x)),x,0,2)", "∫(f(x),x,0,2)", "abs(∫(f(x),x,0,2))", "∫(f(x),x,2,0)"], erklaerung: "Der Betrag muss im Integral stehen, sonst heben sich Teilflächen auf." },
         { typ: "tippen", frage: "Berechne $\\int_0^1 e^{-x^2}\\,dx$ numerisch.", antworten: ["nInt(e^(-x^2),x,0,1)"], loesung: "nInt(e^(-x^2),x,0,1)", erklaerung: "nInt(Term,Variable,a,b) liefert direkt eine Dezimalzahl." },
         { typ: "bauen", frage: "Mittelwert von $f$ auf $[1;5]$.", teile: ["1/(5-1)", "*", "∫(", "f(x)", ",", "x", ",", "1", ",", "5", ")"], falle: ["1/5-1", "d("], erklaerung: "Mittelwert = 1/(b-a) mal Integral von a bis b." },
-        { typ: "wahl", frage: "Was liefert ∫(x-x^2,x,0,1)?", optionen: ["1/6", "0.17", "-1/6", "1/3"], erklaerung: "Bei ganzzahligen Grenzen rechnet der CAS exakt: 1/2 - 1/3 = 1/6." }
+        { typ: "wahl", frage: "Was liefert ∫(x-x^2,x,0,1)?", optionen: ["1/6", "0.17", "-1/6", "1/3"], erklaerung: "Bei ganzzahligen Grenzen rechnet der CAS exakt: 1/2 - 1/3 = 1/6." },
+        { typ: "tippen", frage: "Berechne $\\int_1^4 \\frac{2}{x}\\,dx$.", antworten: ["∫(2/x,x,1,4)", "integral(2/x,x,1,4)"], loesung: "∫(2/x,x,1,4)", erklaerung: "Exakt kommt 4*ln(2) heraus, also 2·ln(4) ≈ 2.77259." },
+        { typ: "bauen", frage: "Bestand nach $t$ Wochen: Starthöhe 10 cm, Wachstumsrate $r(s)=2e^{-0{,}5s}$.", teile: ["10", "+", "∫(", "2*e^(-0.5*s)", ",", "s", ",", "0", ",", "t", ")"], falle: ["d(", "2*e^(-0.5*t)"], erklaerung: "Bestand = Anfangswert + Integral der Rate von 0 bis t. Ergebnis 14-4*e^(-0.5*t)." }
       ]
     },
     {
@@ -274,6 +278,38 @@ window.RECHNER = {
           menue: "Menü › Matrix & Vektor, Eintrag rref",
           beispiel: { eingabe: "rref([[1,1,1,6][1,-1,0,-1][1,0,1,4]])", ausgabe: "[[1,0,0,1][0,1,0,2][0,0,1,3]]" },
           tipp: "Letzte Spalte ablesen: x=1, y=2, z=3. Eine Nullzeile mit Wert ungleich 0 heißt: keine Lösung."
+        },
+        {
+          name: "Koordinatenform",
+          wofuer: "Normalenvektor und rechte Seite d einer Ebene aus Stützvektor und Spannvektoren.",
+          syntax: ["n:=crossP(u,v)", "dotP(n,a)"],
+          menue: "Menü › Matrix & Vektor › Vektor",
+          beispiel: { eingabe: "dotP(crossP([2,1,0],[0,2,3]),[1,0,2])", ausgabe: "11" },
+          tipp: "crossP([2,1,0],[0,2,3]) ergibt [3 -6 4]. Also E: 3x₁−6x₂+4x₃=11."
+        },
+        {
+          name: "Schnitt Gerade und Ebene",
+          wofuer: "Koordinaten der Geraden in die Koordinatenform einsetzen und nach t lösen.",
+          syntax: ["solve(n₁*(x-Term)+n₂*(y-Term)+n₃*(z-Term)=d,t)"],
+          menue: "Menü › Algebra › Löse",
+          beispiel: { eingabe: "solve(1+2*t+2*t=9,t)", ausgabe: "t=2" },
+          tipp: "Gerade (1|0|0)+t·(0|1|1) in x₁+2x₂+2x₃=9. Danach t in die Gerade einsetzen. „false“ heißt parallel, „true“ heißt: Die Gerade liegt in der Ebene."
+        },
+        {
+          name: "Abstand Punkt und Ebene",
+          wofuer: "Hessesche Normalform in einer Zeile: Betrag von n·p − d durch die Länge von n.",
+          syntax: ["abs(dotP(n,p)-d)/norm(n)"],
+          menue: "Katalog › abs, Menü › Matrix & Vektor",
+          beispiel: { eingabe: "abs(dotP([2,-1,2],[4,1,3])-5)/norm([2,-1,2])", ausgabe: "8/3" },
+          tipp: "Ebene 2x₁−x₂+2x₃=5, Punkt (4|1|3). Mit approx() bekommst du 2.66667."
+        },
+        {
+          name: "Winkel Gerade und Ebene",
+          wofuer: "Schnittwinkel über den Sinus, weil n senkrecht auf der Ebene steht.",
+          syntax: ["sin⁻¹(abs(dotP(u,n))/(norm(u)*norm(n)))"],
+          menue: "Taste trig › sin⁻¹",
+          beispiel: { eingabe: "sin⁻¹(abs(dotP([1,0,0],[1,0,1]))/(norm([1,0,0])*norm([1,0,1])))", ausgabe: "45" },
+          tipp: "Winkel zwischen zwei Ebenen: cos⁻¹ mit den beiden Normalenvektoren. Grad-Modus einstellen."
         }
       ],
       aufgaben: [
@@ -284,13 +320,17 @@ window.RECHNER = {
         { typ: "wahl", frage: "dotP(u,v) ergibt 0. Was heißt das?", optionen: ["u und v sind orthogonal", "u und v sind parallel", "u ist der Nullvektor", "Die Geraden schneiden sich"], erklaerung: "Skalarprodukt 0 bedeutet: senkrecht zueinander." },
         { typ: "bauen", frage: "Winkel zwischen $\\vec u$ und $\\vec v$ (Grad-Modus).", teile: ["cos⁻¹(", "dotP(u,v)", "/", "(norm(u)*norm(v))", ")"], falle: ["sin⁻¹(", "crossP(u,v)"], erklaerung: "cos α = Skalarprodukt geteilt durch das Produkt der Beträge." },
         { typ: "wahl", frage: "solve für den Schnitt zweier Geraden gibt „false“ aus. Was folgt?", optionen: ["Die Geraden haben keinen Schnittpunkt", "Die Geraden sind identisch", "Du musst nInt nehmen", "Der Schnittpunkt ist der Ursprung"], erklaerung: "false heißt: das Gleichungssystem hat keine Lösung." },
-        { typ: "tippen", frage: "Kreuzprodukt von $\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}$ und $\\begin{pmatrix}4\\\\5\\\\6\\end{pmatrix}$.", antworten: ["crossP([1,2,3],[4,5,6])", "crossP([1;2;3],[4;5;6])"], loesung: "crossP([1,2,3],[4,5,6])", erklaerung: "crossP(Vektor1,Vektor2) ergibt [-3 6 -3]." }
+        { typ: "tippen", frage: "Kreuzprodukt von $\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}$ und $\\begin{pmatrix}4\\\\5\\\\6\\end{pmatrix}$.", antworten: ["crossP([1,2,3],[4,5,6])", "crossP([1;2;3],[4;5;6])"], loesung: "crossP([1,2,3],[4,5,6])", erklaerung: "crossP(Vektor1,Vektor2) ergibt [-3 6 -3]." },
+        { typ: "bauen", frage: "Abstand des Punktes $P$ (Vektor p) zur Ebene $\\vec n\\cdot\\vec x=d$.", teile: ["abs(", "dotP(n,p)", "-d", ")", "/norm(n)"], falle: ["crossP(n,p)", "/d"], erklaerung: "Hessesche Normalform: |n·p − d| geteilt durch die Länge von n." },
+        { typ: "wahl", frage: "Gerade in Koordinatenform eingesetzt, solve(…,t) gibt „true“. Was heißt das?", optionen: ["Die Gerade liegt in der Ebene", "Die Gerade ist parallel zur Ebene", "Die Gerade schneidet die Ebene bei t=1", "Die Gerade steht senkrecht auf der Ebene"], erklaerung: "Jedes t erfüllt die Gleichung, also liegt jeder Punkt der Geraden in der Ebene. „false“ hieße parallel." },
+        { typ: "tippen", frage: "Rechte Seite $d$ der Ebene mit Normalenvektor $\\vec n=\\begin{pmatrix}3\\\\-6\\\\4\\end{pmatrix}$ durch $A(1\\mid0\\mid2)$.", antworten: ["dotP([3,-6,4],[1,0,2])", "dotP([1,0,2],[3,-6,4])", "dotP([3;-6;4],[1;0;2])"], loesung: "dotP([3,-6,4],[1,0,2])", erklaerung: "d = n·a, hier 11." },
+        { typ: "wahl", frage: "Welcher Befehl gibt den Schnittwinkel zwischen Gerade (Richtung u) und Ebene (Normalenvektor n)?", optionen: ["sin⁻¹(abs(dotP(u,n))/(norm(u)*norm(n)))", "cos⁻¹(abs(dotP(u,n))/(norm(u)*norm(n)))", "tan⁻¹(dotP(u,n))", "crossP(u,n)"], erklaerung: "Zwischen u und n liegt 90° − α, darum Sinus statt Kosinus." }
       ]
     },
     {
       id: "stochastik",
       titel: "Stochastik",
-      unter: "Binomial- und Normalverteilung",
+      unter: "Binomial- und Normalverteilung, Prognose- und Konfidenzintervalle",
       thema: "stochastik",
       befehle: [
         {
@@ -348,6 +388,38 @@ window.RECHNER = {
           menue: "Menü › Wahrscheinlichkeit › Verteilungen › Inverse Normal",
           beispiel: { eingabe: "invNorm(0.95,100,15)", ausgabe: "124.673" },
           tipp: "Die Fläche zählt immer von links. Für die oberen 5 % also 0.95 eingeben."
+        },
+        {
+          name: "Prognoseintervall",
+          wofuer: "Grenzen μ ± c·σ für die Trefferanzahl, c aus den Sigma-Regeln.",
+          syntax: ["n*p-c*√(n*p*(1-p))", "n*p+c*√(n*p*(1-p))"],
+          menue: "Wurzel über die Vorlagen-Taste",
+          beispiel: { eingabe: "150*0.12-1.96*√(150*0.12*0.88)", ausgabe: "10.1993" },
+          tipp: "Obere Grenze mit +: 25.8007. Danach nach innen runden: [11; 25]. Vorher prüfen, ob σ > 3 ist."
+        },
+        {
+          name: "Konfidenzintervall",
+          wofuer: "Alle p, in deren Prognoseintervall die beobachtete relative Häufigkeit h liegt.",
+          syntax: ["solve(abs(h-p)=c*√(p*(1-p)/n),p)"],
+          menue: "Menü › Algebra › Löse",
+          beispiel: { eingabe: "solve(abs(0.36-p)=1.96*√(p*(1-p)/100),p)", ausgabe: "p=0.272711 or p=0.457648" },
+          tipp: "Die beiden Lösungen sind die Grenzen des Konfidenzintervalls. Für 99 % statt 1.96 die 2.58 nehmen."
+        },
+        {
+          name: "Stichprobenumfang",
+          wofuer: "Kleinstes n, damit h mit 95 % höchstens um d von p abweicht.",
+          syntax: ["solve(1.96*√(0.25/n)=d,n)"],
+          menue: "Menü › Algebra › Löse",
+          beispiel: { eingabe: "solve(1.96*√(0.25/n)=0.04,n)", ausgabe: "n=600.25" },
+          tipp: "Immer aufrunden: n = 601. Kennst du p ungefähr, setz p*(1-p) statt 0.25 ein."
+        },
+        {
+          name: "Grenze mit solve",
+          wofuer: "Intervallgrenze a bei der Normalverteilung, wenn invNorm nicht passt.",
+          syntax: ["solve(normCdf(-∞,a,μ,σ)=Wert,a)"],
+          menue: "Menü › Algebra › Löse",
+          beispiel: { eingabe: "solve(normCdf(-∞,a,25,3)=0.4,a)", ausgabe: "a=24.24" },
+          tipp: "Dasselbe wie invNorm(0.4,25,3). Mit solve klappen auch symmetrische Intervalle: normCdf(μ-k,μ+k,μ,σ)=0.9."
         }
       ],
       aufgaben: [
@@ -360,7 +432,12 @@ window.RECHNER = {
         { typ: "bauen", frage: "Ab welchem IQ gehört man zu den besten 5 %? ($\\mu=100$, $\\sigma=15$)", teile: ["invNorm(", "0.95", ",", "100", ",", "15", ")"], falle: ["0.05", "normCdf("], erklaerung: "Die Fläche zählt von links: 95 % liegen darunter. Ergebnis 124.673." },
         { typ: "wahl", frage: "Wofür steht normPdf?", optionen: ["Höhe der Glockenkurve an einer Stelle", "Wahrscheinlichkeit für ein Intervall", "Grenze zu einer Fläche", "Erwartungswert"], erklaerung: "Pdf ist die Dichte. Wahrscheinlichkeiten gibt normCdf." },
         { typ: "wahl", frage: "Welche Argument-Reihenfolge hat binomCdf?", optionen: ["n, p, untere, obere", "untere, obere, n, p", "p, n, untere, obere", "n, untere, obere, p"], erklaerung: "Erst die Parameter n und p, dann die Grenzen. Bei normCdf ist es umgekehrt." },
-        { typ: "tippen", frage: "Berechne $\\binom{5}{2}$.", antworten: ["nCr(5,2)"], loesung: "nCr(5,2)", erklaerung: "nCr(n,k) ergibt 10." }
+        { typ: "tippen", frage: "Berechne $\\binom{5}{2}$.", antworten: ["nCr(5,2)"], loesung: "nCr(5,2)", erklaerung: "nCr(n,k) ergibt 10." },
+        { typ: "bauen", frage: "95-%-Konfidenzintervall für $h=0{,}36$ bei $n=100$.", teile: ["solve(", "abs(0.36-p)", "=", "1.96*√(p*(1-p)/100)", ",p)"], falle: ["normCdf(", "2.58*√(p*(1-p)/100)"], erklaerung: "Die Lösungen 0.272711 und 0.457648 sind die Grenzen." },
+        { typ: "tippen", frage: "Stichprobenumfang für eine Abweichung von höchstens $d=0{,}04$ (95 %, ohne Vorwissen über $p$).", antworten: ["solve(1.96*√(0.25/n)=0.04,n)", "solve(1.96*sqrt(0.25/n)=0.04,n)", "solve(1.96*√(.25/n)=.04,n)"], loesung: "solve(1.96*√(0.25/n)=0.04,n)", erklaerung: "Ergebnis n=600.25, also mindestens 601 Personen." },
+        { typ: "wahl", frage: "$X\\sim B(150;\\,0{,}12)$. Was berechnet 150*0.12+1.96*√(150*0.12*0.88)?", optionen: ["obere Grenze des 95-%-Prognoseintervalls", "untere Grenze des 95-%-Konfidenzintervalls", "die Standardabweichung", "P(X ≤ 18)"], erklaerung: "μ + 1,96σ ist die obere Grenze, hier 25.8007." },
+        { typ: "wahl", frage: "$\\mu=25$, $\\sigma=3$. Welche Eingabe liefert $a$ mit $P(X>a)=0{,}2$?", optionen: ["invNorm(0.8,25,3)", "invNorm(0.2,25,3)", "normCdf(0.2,∞,25,3)", "solve(normPdf(a,25,3)=0.2,a)"], erklaerung: "invNorm zählt die Fläche von links: rechts 0,2 heißt links 0,8." },
+        { typ: "wahl", frage: "Gilt die Sigma-Regel für $X\\sim B(50;\\,0{,}1)$?", optionen: ["Nein, σ = √4.5 ≈ 2.12 ist kleiner als 3", "Ja, n ist größer als 30", "Ja, immer", "Nein, p muss 0.5 sein"], erklaerung: "Laplace-Bedingung σ > 3 ist nicht erfüllt." }
       ]
     }
   ]

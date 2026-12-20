@@ -239,5 +239,5 @@ const rotation = einheit("rotation", "Rotationskörper und Bogenlänge", "efunkt
 module.exports = {
   id: "integralrechnung",
   titel: "Integralrechnung",
-  einheiten: [integral, flaechen, bestaende, rotation]
+  einheiten: [integral, flaechen, bestaende, ...require("./integral-q.js"), rotation]
 };

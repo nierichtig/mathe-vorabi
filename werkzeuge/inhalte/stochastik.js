@@ -227,8 +227,8 @@ const binomial = einheit("binomial", "Binomialverteilung", "stochastik",
   ]);
 
 // ===================== Ausblick Normalverteilung und Testen (Formeldokument S. 7–8) =====================
-const normal = einheit("normalverteilung", "Ausblick: Normalverteilung und Testen", "stochastik",
-  "Du kennst die Sigma-Regeln, Prognose- und Konfidenzintervall und die Fehler beim Testen aus dem Formeldokument.",
+const normal = einheit("normalverteilung", "Kompakt: Formeldokument und Testen", "stochastik",
+  "Du wiederholst Sigma-Regeln, Prognose- und Konfidenzintervall kompakt nach dem Formeldokument und kennst die Fehler beim Testen.",
   "Formeldokument S. 7–8",
   [
     input("nv-1", "Sigma-Regeln und Intervalle", [
@@ -263,5 +263,5 @@ const normal = einheit("normalverteilung", "Ausblick: Normalverteilung und Teste
 module.exports = {
   id: "stochastik",
   titel: "Stochastik",
-  einheiten: [zufallsgroessen, bernoulli, binomial, normal]
+  einheiten: [zufallsgroessen, bernoulli, binomial, ...require("./stochastik-q.js"), normal]
 };
