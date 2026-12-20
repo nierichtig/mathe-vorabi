@@ -1,0 +1,400 @@
+{
+  "id": "ortskurve",
+  "nr": 19,
+  "titel": "Funktionenscharen: eine Ortskurve entsteht",
+  "thema": "analysis",
+  "einheit": "kurvenscharen",
+  "kicker": "Analysis · Kurvenscharen",
+  "musik": {
+    "datei": "freepd-kalimba-relaxation.mp3",
+    "ab": 20,
+    "lautstaerke_db": -13
+  },
+  "graph": {
+    "funktionen": {
+      "fa": "x*x + 2*x",
+      "fb": "x*x",
+      "fc": "x*x - 2*x",
+      "fd": "x*x - 4*x",
+      "o": "-x*x"
+    },
+    "bereich": {
+      "x": [
+        -3.2,
+        4.4
+      ],
+      "y": [
+        -5.2,
+        4.2
+      ]
+    }
+  },
+  "szenen": [
+    {
+      "id": "hook",
+      "sprecher": "Eine Funktionenschar ist eine ganze Familie von Graphen. Jeder Wert für t liefert einen neuen.",
+      "titel": "Eine ganze Familie von Graphen",
+      "markiert": "Familie",
+      "buehne": {
+        "typ": "graph",
+        "formel": "f_t(x) = x^2 - 2tx",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "fa",
+            "label": "t = −1",
+            "farbe": "leise",
+            "label_x": -2.75,
+            "label_dx": -6,
+            "label_dy": 0,
+            "label_ausrichtung": "right",
+            "ab": 0.6
+          },
+          {
+            "typ": "kurve",
+            "f": "fb",
+            "label": "t = 0",
+            "farbe": "leise",
+            "label_x": -1.95,
+            "label_dx": -8,
+            "label_dy": 0,
+            "label_ausrichtung": "right",
+            "ab": 1.2
+          },
+          {
+            "typ": "kurve",
+            "f": "fc",
+            "label": "t = 1",
+            "farbe": "leise",
+            "label_x": 3.1,
+            "label_dx": 10,
+            "label_dy": 0,
+            "label_ausrichtung": "left",
+            "ab": 1.7999999999999998
+          },
+          {
+            "typ": "kurve",
+            "f": "fd",
+            "label": "t = 2",
+            "label_x": 4.0,
+            "label_dx": 10,
+            "label_dy": 0,
+            "label_ausrichtung": "left",
+            "ab": 2.4
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-lofi-reverse-riser.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": 0.6,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": 1.2,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": 1.7999999999999998,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": 2.4,
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "scheitel",
+      "sprecher": "Jeder Graph hat einen Tiefpunkt. Und diese Tiefpunkte liegen nicht wild verteilt, sondern auf einer Linie.",
+      "titel": "Wo liegen die Tiefpunkte?",
+      "markiert": "Tiefpunkte",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "fa",
+            "label": "t = −1",
+            "farbe": "leise",
+            "label_x": -2.75,
+            "label_dx": -6,
+            "label_dy": 0,
+            "label_ausrichtung": "right"
+          },
+          {
+            "typ": "kurve",
+            "f": "fb",
+            "label": "t = 0",
+            "farbe": "leise",
+            "label_x": -1.95,
+            "label_dx": -8,
+            "label_dy": 0,
+            "label_ausrichtung": "right"
+          },
+          {
+            "typ": "kurve",
+            "f": "fc",
+            "label": "t = 1",
+            "farbe": "leise",
+            "label_x": 3.1,
+            "label_dx": 10,
+            "label_dy": 0,
+            "label_ausrichtung": "left"
+          },
+          {
+            "typ": "kurve",
+            "f": "fd",
+            "label": "t = 2",
+            "label_x": 4.0,
+            "label_dx": 10,
+            "label_dy": 0,
+            "label_ausrichtung": "left"
+          },
+          {
+            "typ": "punkt",
+            "x": -1,
+            "y": -1,
+            "farbe": "blau",
+            "ab": 0.4
+          },
+          {
+            "typ": "punkt",
+            "x": 0,
+            "y": 0,
+            "farbe": "blau",
+            "ab": 0.75
+          },
+          {
+            "typ": "punkt",
+            "x": 1,
+            "y": -1,
+            "farbe": "blau",
+            "ab": 1.1
+          },
+          {
+            "typ": "punkt",
+            "x": 2,
+            "y": -4,
+            "farbe": "blau",
+            "ab": 1.4499999999999997
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": 0.4,
+          "db": -9
+        },
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": 0.75,
+          "db": -9
+        },
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": 1.1,
+          "db": -9
+        },
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": 1.4499999999999997,
+          "db": -9
+        }
+      ]
+    },
+    {
+      "id": "rechnung",
+      "sprecher": "Berechne den Tiefpunkt allgemein. f Strich gleich null liefert x gleich t. Einsetzen ergibt y gleich minus t Quadrat.",
+      "titel": "Tiefpunkt in Abhängigkeit von t",
+      "markiert": "von t",
+      "buehne": {
+        "typ": "rechnung",
+        "zeilen": [
+          "f_t'(x) = 2x - 2t = 0 \\;\\Rightarrow\\; x = t",
+          "f_t(t) = t^2 - 2t^2 = -t^2",
+          "T_t\\,(\\,t \\mid -t^2\\,)"
+        ],
+        "zeilen_ab": [
+          "f Strich",
+          "Einsetzen",
+          "minus t Quadrat"
+        ],
+        "markiert_zeile": 2
+      },
+      "sfx": [
+        {
+          "datei": "sk-book-page-flip.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "f Strich",
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Einsetzen",
+          "db": -10
+        },
+        {
+          "datei": "sk-glockenspiel-success-chime.mp3",
+          "bei": "minus t Quadrat",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "eliminieren",
+      "sprecher": "Jetzt das t loswerden. Aus x gleich t folgt t gleich x. In y einsetzen: y gleich minus x Quadrat. Das ist die Ortskurve.",
+      "titel": "t eliminieren",
+      "markiert": "eliminieren",
+      "buehne": {
+        "typ": "graph",
+        "formel": "x = t \\;\\Rightarrow\\; y = -x^2",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "fa",
+            "label": "t = −1",
+            "farbe": "leise",
+            "label_x": -2.75,
+            "label_dx": -6,
+            "label_dy": 0,
+            "label_ausrichtung": "right"
+          },
+          {
+            "typ": "kurve",
+            "f": "fb",
+            "label": "t = 0",
+            "farbe": "leise",
+            "label_x": -1.95,
+            "label_dx": -8,
+            "label_dy": 0,
+            "label_ausrichtung": "right"
+          },
+          {
+            "typ": "kurve",
+            "f": "fc",
+            "label": "t = 1",
+            "farbe": "leise",
+            "label_x": 3.1,
+            "label_dx": 10,
+            "label_dy": 0,
+            "label_ausrichtung": "left"
+          },
+          {
+            "typ": "kurve",
+            "f": "fd",
+            "label": "t = 2",
+            "label_x": 4.0,
+            "label_dx": 10,
+            "label_dy": 0,
+            "label_ausrichtung": "left"
+          },
+          {
+            "typ": "punkt",
+            "x": -1,
+            "y": -1,
+            "farbe": "blau"
+          },
+          {
+            "typ": "punkt",
+            "x": 0,
+            "y": 0,
+            "farbe": "blau"
+          },
+          {
+            "typ": "punkt",
+            "x": 1,
+            "y": -1,
+            "farbe": "blau"
+          },
+          {
+            "typ": "punkt",
+            "x": 2,
+            "y": -4,
+            "farbe": "blau"
+          },
+          {
+            "typ": "kurve",
+            "f": "o",
+            "label": "y = −x²",
+            "farbe": "blau",
+            "gestrichelt": true,
+            "breite": 5,
+            "zeichnen": true,
+            "label_x": -2.0,
+            "label_dx": -12,
+            "ab": "Ortskurve"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": "Ortskurve",
+          "db": -11
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "Ortskurve",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "merksatz",
+      "sprecher": "Das Rezept: Punkt mit t berechnen, x nach t auflösen, in y einsetzen. Fertig ist die Ortskurve.",
+      "titel": "Ortskurve in drei Schritten",
+      "markiert": "drei Schritten",
+      "buehne": {
+        "typ": "liste",
+        "punkte": [
+          {
+            "text": "Punkt abhängig von t",
+            "markiert": "t",
+            "ab": "Punkt"
+          },
+          {
+            "text": "x = … nach t auflösen",
+            "markiert": "auflösen",
+            "ab": "auflösen"
+          },
+          {
+            "text": "in y einsetzen",
+            "markiert": "einsetzen",
+            "ab": "einsetzen"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "tick_001.wav",
+          "bei": "Punkt",
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "auflösen",
+          "db": -10
+        },
+        {
+          "datei": "sk-achievement-sparkle.mp3",
+          "bei": "einsetzen",
+          "db": -11
+        }
+      ]
+    }
+  ]
+}

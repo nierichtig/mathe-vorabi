@@ -1,0 +1,202 @@
+{
+  "id": "integrationsregeln",
+  "nr": 27,
+  "titel": "Integrieren heißt rückwärts ableiten",
+  "thema": "integral",
+  "einheit": "integral",
+  "kicker": "Integral · Stammfunktionen",
+  "musik": {
+    "datei": "holizna-keeping-cool.mp3",
+    "ab": 40,
+    "lautstaerke_db": -12
+  },
+  "szenen": [
+    {
+      "id": "hook",
+      "sprecher": "Integrieren wirkt schwer. Dabei ist es nur Ableiten, aber rückwärts. Du suchst eine Funktion F, deren Ableitung f ist.",
+      "titel": "Rückwärts ableiten",
+      "markiert": "rückwärts",
+      "buehne": {
+        "typ": "formel",
+        "tex": "F'(x) = f(x)",
+        "unter": "gesucht: F",
+        "unter_markiert": "F",
+        "unter_ab": "suchst"
+      },
+      "sfx": [
+        {
+          "datei": "sk-lofi-reverse-riser.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-short-pop.mp3",
+          "bei": "suchst",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "potenz",
+      "sprecher": "Potenzregel: Hochzahl um eins erhöhen und durch die neue Hochzahl teilen. Aus x hoch drei wird x hoch vier durch vier. Probe: Ableiten ergibt wieder x hoch drei.",
+      "titel": "Potenzen: hoch eins, dann teilen",
+      "markiert": "teilen",
+      "buehne": {
+        "typ": "rechnung",
+        "zeilen": [
+          "x^n \\;\\to\\; \\dfrac{x^{n+1}}{n+1}",
+          "x^3 \\;\\to\\; \\dfrac{x^4}{4}",
+          "\\text{Probe: } \\left(\\dfrac{x^4}{4}\\right)' = x^3 \\;\\checkmark"
+        ],
+        "zeilen_ab": [
+          0.3,
+          "Aus x",
+          "Probe"
+        ],
+        "markiert_zeile": 2
+      },
+      "sfx": [
+        {
+          "datei": "sk-book-page-flip.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": 0.3,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Aus x",
+          "db": -10
+        },
+        {
+          "datei": "sk-glockenspiel-success-chime.mp3",
+          "bei": "Probe",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "e",
+      "sprecher": "Bei e hoch k x teilst du durch k. Denn beim Ableiten kommt die innere Ableitung k als Faktor dazu.",
+      "titel": "e-Funktion: durch k teilen",
+      "markiert": "durch k",
+      "buehne": {
+        "typ": "formel",
+        "tex": "e^{kx} \\;\\to\\; \\dfrac{1}{k}\\,e^{kx}",
+        "unter": "Kettenregel rückwärts",
+        "unter_markiert": "rückwärts",
+        "unter_ab": "Denn"
+      },
+      "sfx": [
+        {
+          "datei": "sk-quick-air-whoosh.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-short-pop.mp3",
+          "bei": "Denn",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "weitere",
+      "sprecher": "Und die Klassiker: eins durch x wird l n von x. Sinus wird minus Kosinus. Kosinus wird Sinus.",
+      "titel": "Die Klassiker",
+      "markiert": "Klassiker",
+      "buehne": {
+        "typ": "liste",
+        "punkte": [
+          {
+            "tex": "\\dfrac{1}{x} \\;\\to\\; \\ln|x|",
+            "ab": "eins durch"
+          },
+          {
+            "tex": "\\sin x \\;\\to\\; -\\cos x",
+            "ab": "Sinus wird"
+          },
+          {
+            "tex": "\\cos x \\;\\to\\; \\sin x",
+            "ab": "Kosinus wird"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "tick_001.wav",
+          "bei": "eins durch",
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Sinus wird",
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Kosinus wird",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "summe",
+      "sprecher": "Summen integrierst du Stück für Stück, Faktoren bleiben stehen. Und vergiss das plus C nicht.",
+      "titel": "Summen und Faktoren",
+      "markiert": "plus C",
+      "buehne": {
+        "typ": "rechnung",
+        "zeilen": [
+          "\\int (6x^2 + 4)\\,dx",
+          "= 6 \\cdot \\dfrac{x^3}{3} + 4x + C",
+          "= 2x^3 + 4x + C"
+        ],
+        "zeilen_ab": [
+          0.3,
+          "Faktoren",
+          "plus C"
+        ],
+        "markiert_zeile": 2
+      },
+      "sfx": [
+        {
+          "datei": "tick_001.wav",
+          "bei": 0.3,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Faktoren",
+          "db": -10
+        },
+        {
+          "datei": "sk-glockenspiel-success-chime.mp3",
+          "bei": "plus C",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "merksatz",
+      "sprecher": "Merk dir: Jede Stammfunktion kannst du durch Ableiten prüfen. Kommt f heraus, stimmt sie.",
+      "titel": "Probe durch Ableiten",
+      "markiert": "Ableiten",
+      "buehne": {
+        "typ": "merksatz",
+        "tex": "\\int f(x)\\,dx = F(x) + C \\;\\Leftrightarrow\\; F' = f",
+        "unter": "Lernpfad · Integral · Integral und Hauptsatz"
+      },
+      "sfx": [
+        {
+          "datei": "sk-achievement-sparkle.mp3",
+          "bei": 0.3,
+          "db": -11
+        }
+      ]
+    }
+  ]
+}

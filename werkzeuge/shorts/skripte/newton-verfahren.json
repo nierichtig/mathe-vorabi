@@ -1,0 +1,295 @@
+{
+  "id": "newton-verfahren",
+  "nr": 22,
+  "titel": "Newton-Verfahren: mit Tangenten zur Nullstelle",
+  "thema": "analysis",
+  "einheit": "tangenten",
+  "kicker": "Analysis · Tangenten",
+  "musik": {
+    "datei": "holizna-chills.mp3",
+    "ab": 60,
+    "lautstaerke_db": -12
+  },
+  "graph": {
+    "funktionen": {
+      "f": "x*x - 2"
+    },
+    "bereich": {
+      "x": [
+        -0.5,
+        2.7
+      ],
+      "y": [
+        -2.6,
+        4.4
+      ]
+    },
+    "schritt": {
+      "x": 0.5,
+      "y": 1
+    }
+  },
+  "szenen": [
+    {
+      "id": "hook",
+      "sprecher": "Wurzel aus zwei, ohne Taschenrechner, auf sechs Stellen genau? Mit dem Newton-Verfahren brauchst du dafür nur drei Schritte.",
+      "titel": "√2 in drei Schritten",
+      "markiert": "drei Schritten",
+      "buehne": {
+        "typ": "formel",
+        "tex": "x^2 - 2 = 0 \\;\\Rightarrow\\; x = \\sqrt{2} \\approx\\, ?",
+        "unter": "nur drei Schritte",
+        "unter_markiert": "drei Schritte",
+        "unter_ab": "Newton"
+      },
+      "sfx": [
+        {
+          "datei": "sk-lofi-reverse-riser.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-short-pop.mp3",
+          "bei": "Newton",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "sprecher": "Starte mit einer Schätzung, x null gleich zwei. Lege dort die Tangente an den Graphen. Wo sie die x-Achse trifft, liegt die nächste Schätzung: eins Komma fünf.",
+      "titel": "Tangente an der Schätzung",
+      "markiert": "Tangente",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "f(x) = x² − 2",
+            "label_x": 2.35,
+            "label_dx": -20,
+            "label_dy": -30,
+            "zeichnen": true
+          },
+          {
+            "typ": "lot",
+            "x": 2,
+            "f": "f",
+            "ab": "Schätzung"
+          },
+          {
+            "typ": "punkt",
+            "x": 2,
+            "name": "x₀ = 2",
+            "f": "f",
+            "seite": "rechts",
+            "ab": "Schätzung"
+          },
+          {
+            "typ": "tangente",
+            "f": "f",
+            "x0": 2,
+            "von": 1.3,
+            "bis": 2.6,
+            "farbe": "blau",
+            "ab": "Tangente"
+          },
+          {
+            "typ": "punkt",
+            "x": 1.5,
+            "y": 0,
+            "name": "x₁ = 1,5",
+            "seite": "unten",
+            "farbe": "blau",
+            "ab": "nächste"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-quick-air-whoosh.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": "Schätzung",
+          "db": -9
+        },
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": "Tangente",
+          "db": -11
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "nächste",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "nochmal",
+      "sprecher": "Und das Ganze nochmal. Tangente bei eins Komma fünf, Schnitt mit der x-Achse bei eins Komma vier eins sieben. Schon ganz nah dran.",
+      "titel": "Und nochmal",
+      "markiert": "nochmal",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "f(x) = x² − 2",
+            "label_x": 2.35,
+            "label_dx": -20,
+            "label_dy": -30
+          },
+          {
+            "typ": "tangente",
+            "f": "f",
+            "x0": 2,
+            "von": 1.3,
+            "bis": 2.6,
+            "farbe": "leise"
+          },
+          {
+            "typ": "lot",
+            "x": 1.5,
+            "f": "f",
+            "ab": 0.3
+          },
+          {
+            "typ": "punkt",
+            "x": 1.5,
+            "f": "f",
+            "farbe": "blau",
+            "ab": 0.3
+          },
+          {
+            "typ": "tangente",
+            "f": "f",
+            "x0": 1.5,
+            "von": 1.1,
+            "bis": 2.0,
+            "farbe": "blau",
+            "ab": "Tangente"
+          },
+          {
+            "typ": "punkt",
+            "x": 1.41667,
+            "y": 0,
+            "name": "x₂ ≈ 1,417",
+            "seite": "unten",
+            "farbe": "blau",
+            "ab": "Schnitt"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": 0.3,
+          "db": -9
+        },
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": "Tangente",
+          "db": -11
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "Schnitt",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "formel",
+      "sprecher": "Die Formel dahinter: Neue Stelle gleich alte Stelle minus Funktionswert durch Ableitung.",
+      "titel": "Die Newton-Formel",
+      "markiert": "Newton-Formel",
+      "buehne": {
+        "typ": "formel",
+        "tex": "x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}",
+        "unter": "minus Funktionswert durch Ableitung",
+        "unter_markiert": "durch Ableitung",
+        "unter_ab": "minus"
+      },
+      "sfx": [
+        {
+          "datei": "sk-quick-air-whoosh.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "minus",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "werte",
+      "sprecher": "Die Werte: zwei, eins Komma fünf, eins Komma vier eins sieben, und dann schon eins Komma vier eins vier zwei eins. Das stimmt auf sechs Stellen.",
+      "titel": "Schnell ganz genau",
+      "markiert": "ganz genau",
+      "buehne": {
+        "typ": "rechnung",
+        "zeilen": [
+          "x_0 = 2",
+          "x_1 = 1{,}5",
+          "x_2 \\approx 1{,}41667",
+          "x_3 \\approx 1{,}41421"
+        ],
+        "zeilen_ab": [
+          0.2,
+          "eins Komma fünf",
+          "eins Komma vier eins sieben",
+          "dann schon"
+        ],
+        "markiert_zeile": 3
+      },
+      "sfx": [
+        {
+          "datei": "tick_001.wav",
+          "bei": 0.2,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "eins Komma fünf",
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "eins Komma vier eins sieben",
+          "db": -10
+        },
+        {
+          "datei": "sk-glockenspiel-success-chime.mp3",
+          "bei": "dann schon",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "merksatz",
+      "sprecher": "Merk dir: Tangente anlegen, Nullstelle der Tangente nehmen, wiederholen.",
+      "titel": "Tangente, Nullstelle, wiederholen",
+      "markiert": "wiederholen",
+      "buehne": {
+        "typ": "merksatz",
+        "tex": "x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}",
+        "unter": "Lernpfad · Analysis · Tangenten"
+      },
+      "sfx": [
+        {
+          "datei": "sk-achievement-sparkle.mp3",
+          "bei": 0.3,
+          "db": -11
+        }
+      ]
+    }
+  ]
+}

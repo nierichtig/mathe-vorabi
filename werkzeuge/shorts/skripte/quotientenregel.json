@@ -1,0 +1,201 @@
+{
+  "id": "quotientenregel",
+  "nr": 13,
+  "titel": "Quotientenregel: NAZ minus ZAN",
+  "thema": "analysis",
+  "einheit": "ableitung",
+  "kicker": "Analysis · Ableitungsregeln",
+  "musik": {
+    "datei": "freepd-be-chillin.mp3",
+    "ab": 6,
+    "lautstaerke_db": -13
+  },
+  "szenen": [
+    {
+      "id": "hook",
+      "sprecher": "Wie leitet man einen Bruch ab? Mit der Quotientenregel. Und mit einem Merkspruch vergisst du sie nie wieder: NAZ minus ZAN.",
+      "titel": "Einen Bruch ableiten",
+      "markiert": "Bruch",
+      "buehne": {
+        "typ": "formel",
+        "tex": "f(x) = \\dfrac{2x}{x+1}",
+        "unter": "NAZ minus ZAN",
+        "unter_markiert": "NAZ minus ZAN",
+        "unter_ab": "NAZ"
+      },
+      "sfx": [
+        {
+          "datei": "sk-lofi-reverse-riser.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-short-pop.mp3",
+          "bei": "NAZ",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "regel",
+      "sprecher": "Die Regel: Nenner mal Ableitung des Zählers, minus Zähler mal Ableitung des Nenners. Und alles geteilt durch den Nenner im Quadrat.",
+      "titel": "Die Quotientenregel",
+      "markiert": "Quotientenregel",
+      "buehne": {
+        "typ": "formel",
+        "tex": "\\left(\\dfrac{Z}{N}\\right)' = \\dfrac{N \\cdot Z' - Z \\cdot N'}{N^2}",
+        "unter": "Nenner im Quadrat",
+        "unter_markiert": "im Quadrat",
+        "unter_ab": "geteilt"
+      },
+      "sfx": [
+        {
+          "datei": "sk-quick-air-whoosh.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "geteilt",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "spruch",
+      "sprecher": "NAZ heißt: Nenner, Ableitung, Zähler. ZAN heißt: Zähler, Ableitung, Nenner. Die Reihenfolge ist wichtig, wegen dem Minus.",
+      "titel": "Der Merkspruch",
+      "markiert": "Merkspruch",
+      "buehne": {
+        "typ": "liste",
+        "punkte": [
+          {
+            "text": "NAZ: Nenner · Ableitung Zähler",
+            "markiert": "NAZ",
+            "ab": "NAZ heißt"
+          },
+          {
+            "text": "minus",
+            "ab": "ZAN heißt"
+          },
+          {
+            "text": "ZAN: Zähler · Ableitung Nenner",
+            "markiert": "ZAN",
+            "ab": "ZAN heißt"
+          },
+          {
+            "text": "alles durch Nenner²",
+            "markiert": "Nenner²",
+            "ab": "Reihenfolge"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "tick_001.wav",
+          "bei": "NAZ heißt",
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "ZAN heißt",
+          "db": -10
+        },
+        {
+          "datei": "sk-two-tone-hint-chime.mp3",
+          "bei": "Reihenfolge",
+          "db": -12
+        }
+      ]
+    },
+    {
+      "id": "teile",
+      "sprecher": "Für unser Beispiel: Der Zähler ist zwei x, abgeleitet zwei. Der Nenner ist x plus eins, abgeleitet eins.",
+      "titel": "Teile bestimmen",
+      "markiert": "Teile",
+      "buehne": {
+        "typ": "rechnung",
+        "zeilen": [
+          "Z = 2x, \\quad Z' = 2",
+          "N = x+1, \\quad N' = 1"
+        ],
+        "zeilen_ab": [
+          "Der Zähler",
+          "Der Nenner"
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-book-page-flip.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Der Zähler",
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Der Nenner",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "einsetzen",
+      "sprecher": "Einsetzen: x plus eins mal zwei, minus zwei x mal eins, durch x plus eins zum Quadrat. Oben bleibt nur zwei übrig.",
+      "titel": "Einsetzen",
+      "markiert": "Einsetzen",
+      "buehne": {
+        "typ": "rechnung",
+        "zeilen": [
+          "f'(x) = \\dfrac{(x+1) \\cdot 2 - 2x \\cdot 1}{(x+1)^2}",
+          "= \\dfrac{2x + 2 - 2x}{(x+1)^2}",
+          "= \\dfrac{2}{(x+1)^2}"
+        ],
+        "zeilen_ab": [
+          0.3,
+          "Oben",
+          "nur zwei"
+        ],
+        "markiert_zeile": 2
+      },
+      "sfx": [
+        {
+          "datei": "tick_001.wav",
+          "bei": 0.3,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Oben",
+          "db": -10
+        },
+        {
+          "datei": "sk-glockenspiel-success-chime.mp3",
+          "bei": "nur zwei",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "merksatz",
+      "sprecher": "Merk dir: NAZ minus ZAN, durch Nenner Quadrat.",
+      "titel": "NAZ minus ZAN durch N²",
+      "markiert": "NAZ minus ZAN",
+      "buehne": {
+        "typ": "merksatz",
+        "tex": "\\left(\\dfrac{Z}{N}\\right)' = \\dfrac{NZ' - ZN'}{N^2}",
+        "unter": "Lernpfad · Analysis · Ableitung"
+      },
+      "sfx": [
+        {
+          "datei": "sk-achievement-sparkle.mp3",
+          "bei": 0.3,
+          "db": -11
+        }
+      ]
+    }
+  ]
+}

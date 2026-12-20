@@ -1,0 +1,260 @@
+{
+  "id": "uneigentliches-integral",
+  "nr": 26,
+  "titel": "Unendlich lang, aber endliche Fläche",
+  "thema": "integral",
+  "einheit": "e-integral",
+  "kicker": "Integral · Uneigentliche Integrale",
+  "musik": {
+    "datei": "freepd-think-about-it.mp3",
+    "ab": 20,
+    "lautstaerke_db": -13
+  },
+  "graph": {
+    "funktionen": {
+      "f": "1/(x*x)",
+      "h": "1/x"
+    },
+    "bereich": {
+      "x": [
+        -0.4,
+        8.6
+      ],
+      "y": [
+        -0.35,
+        1.7
+      ]
+    },
+    "schritt": {
+      "x": 1,
+      "y": 0.5
+    }
+  },
+  "szenen": [
+    {
+      "id": "hook",
+      "sprecher": "Eine Fläche, die unendlich lang ist, aber trotzdem einen endlichen Inhalt hat. Klingt unmöglich? Schau dir eins durch x Quadrat an.",
+      "titel": "Unendlich lang, endlich groß?",
+      "markiert": "endlich",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "1/x²",
+            "von": 0.3,
+            "label_x": 1.25,
+            "label_dx": 14,
+            "label_ausrichtung": "left",
+            "label_dy": -10,
+            "zeichnen": true
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-lofi-reverse-riser.mp3",
+          "bei": 0,
+          "db": -12
+        }
+      ]
+    },
+    {
+      "id": "bisb",
+      "sprecher": "Statt bis unendlich rechnen wir erst einmal nur von eins bis zu einer Grenze b. Das Integral ist eins minus eins durch b.",
+      "titel": "Erst bis zu einer Grenze b",
+      "markiert": "Grenze b",
+      "buehne": {
+        "typ": "graph",
+        "formel": "\\int_1^b \\frac{1}{x^2}\\,dx = 1 - \\frac{1}{b}",
+        "formel_ab": "Das Integral",
+        "objekte": [
+          {
+            "id": "A",
+            "typ": "flaeche",
+            "f": "f",
+            "a": 1,
+            "b": 8.6,
+            "farbe": "blau",
+            "wachsen": {
+              "dauer": 3.0
+            },
+            "ab": 0.4
+          },
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "1/x²",
+            "von": 0.3,
+            "label_x": 1.25,
+            "label_dx": 14,
+            "label_ausrichtung": "left",
+            "label_dy": -10
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-quick-air-whoosh.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": 0.4,
+          "db": -11
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "Das Integral",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "grenzwert",
+      "sprecher": "Jetzt lass b gegen unendlich laufen. Eins durch b wird beliebig klein. Übrig bleibt genau eins.",
+      "titel": "b → ∞",
+      "markiert": "b → ∞",
+      "buehne": {
+        "typ": "rechnung",
+        "zeilen": [
+          "b = 10: \\; 1 - 0{,}1 = 0{,}9",
+          "b = 1000: \\; 1 - 0{,}001 = 0{,}999",
+          "\\lim_{b\\to\\infty}\\left(1 - \\tfrac{1}{b}\\right) = 1"
+        ],
+        "zeilen_ab": [
+          0.3,
+          "Eins durch",
+          "Übrig"
+        ],
+        "markiert_zeile": 2
+      },
+      "sfx": [
+        {
+          "datei": "tick_001.wav",
+          "bei": 0.3,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Eins durch",
+          "db": -10
+        },
+        {
+          "datei": "sk-glockenspiel-success-chime.mp3",
+          "bei": "Übrig",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "vergleich",
+      "sprecher": "Aber Vorsicht: Bei eins durch x klappt das nicht. Der natürliche Logarithmus von b wächst ohne Grenze. Diese Fläche ist unendlich.",
+      "titel": "1/x: unendlich groß",
+      "markiert": "unendlich",
+      "buehne": {
+        "typ": "graph",
+        "formel": "\\int_1^b \\frac{1}{x}\\,dx = \\ln b \\to \\infty",
+        "formel_ab": "Logarithmus",
+        "objekte": [
+          {
+            "id": "B",
+            "typ": "flaeche",
+            "f": "h",
+            "a": 1,
+            "b": 8.6,
+            "farbe": "koralle",
+            "deckkraft": 0.25,
+            "ab": 0.4
+          },
+          {
+            "id": "A",
+            "typ": "flaeche",
+            "f": "f",
+            "a": 1,
+            "b": 8.6,
+            "farbe": "blau"
+          },
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "1/x²",
+            "von": 0.3,
+            "label_x": 1.25,
+            "label_dx": 14,
+            "label_ausrichtung": "left",
+            "label_dy": -10
+          },
+          {
+            "typ": "kurve",
+            "f": "h",
+            "label": "1/x",
+            "von": 0.4,
+            "farbe": "koralle",
+            "zeichnen": true,
+            "label_x": 6.5,
+            "label_dy": -30,
+            "ab": 0.2
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": 0.2,
+          "db": -11
+        },
+        {
+          "datei": "sk-wrong-answer-buzzer.mp3",
+          "bei": "unendlich",
+          "db": -16
+        }
+      ]
+    },
+    {
+      "id": "regel",
+      "sprecher": "So schreibst du es auf: Integral bis b berechnen, dann den Grenzwert für b gegen unendlich bilden.",
+      "titel": "So schreibst du es auf",
+      "markiert": "aufschreiben",
+      "buehne": {
+        "typ": "formel",
+        "tex": "\\int_1^{\\infty} f(x)\\,dx = \\lim_{b\\to\\infty} \\int_1^{b} f(x)\\,dx",
+        "unter": "erst b, dann Grenzwert",
+        "unter_markiert": "Grenzwert",
+        "unter_ab": "Grenzwert"
+      },
+      "sfx": [
+        {
+          "datei": "sk-quick-air-whoosh.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-short-pop.mp3",
+          "bei": "Grenzwert",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "merksatz",
+      "sprecher": "Merk dir: Eine unendlich lange Fläche kann endlich sein. Ob sie es ist, entscheidet der Grenzwert.",
+      "titel": "Der Grenzwert entscheidet",
+      "markiert": "Grenzwert",
+      "buehne": {
+        "typ": "merksatz",
+        "tex": "\\int_1^{\\infty} \\frac{1}{x^2}\\,dx = 1",
+        "unter": "Lernpfad · Integral · e-Funktion und 1/x"
+      },
+      "sfx": [
+        {
+          "datei": "sk-achievement-sparkle.mp3",
+          "bei": 0.3,
+          "db": -11
+        }
+      ]
+    }
+  ]
+}

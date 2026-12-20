@@ -1,0 +1,302 @@
+{
+  "id": "aenderungsrate-bestand",
+  "nr": 28,
+  "titel": "Von der Änderungsrate zum Bestand",
+  "thema": "integral",
+  "einheit": "bestaende",
+  "kicker": "Integral · Bestände",
+  "musik": {
+    "datei": "freepd-slice-of-life.mp3",
+    "ab": 10,
+    "lautstaerke_db": -13
+  },
+  "graph": {
+    "funktionen": {
+      "r": "4 - x"
+    },
+    "bereich": {
+      "x": [
+        -0.6,
+        6.8
+      ],
+      "y": [
+        -2.8,
+        4.8
+      ]
+    },
+    "x_beschriftung": [
+      [
+        1,
+        "1"
+      ],
+      [
+        2,
+        "2"
+      ],
+      [
+        3,
+        "3"
+      ],
+      [
+        4,
+        "4"
+      ],
+      [
+        5,
+        "5"
+      ],
+      [
+        6,
+        "6 min"
+      ]
+    ]
+  },
+  "szenen": [
+    {
+      "id": "hook",
+      "sprecher": "In einem Tank sind zehn Liter Wasser. Die Kurve zeigt, wie viele Liter pro Minute hinein- oder herausfließen. Wie viel ist nach sechs Minuten drin?",
+      "titel": "Wie viel ist im Tank?",
+      "markiert": "im Tank",
+      "buehne": {
+        "typ": "graph",
+        "formel": "r(t) = 4 - t \\quad \\text{(Liter pro Minute)}",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "r",
+            "label": "r(t)",
+            "von": 0,
+            "bis": 6.3,
+            "label_x": 0.6,
+            "label_dx": 14,
+            "label_ausrichtung": "left",
+            "label_dy": -20,
+            "zeichnen": true
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-lofi-reverse-riser.mp3",
+          "bei": 0,
+          "db": -12
+        }
+      ]
+    },
+    {
+      "id": "zufluss",
+      "sprecher": "Solange r positiv ist, fließt Wasser hinein. Die Fläche bis Minute vier ist der Zufluss: acht Liter.",
+      "titel": "Fläche oben: Zufluss",
+      "markiert": "Zufluss",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "id": "vz",
+            "typ": "flaeche",
+            "f": "r",
+            "a": 0,
+            "b": 6,
+            "vorzeichen": true,
+            "wachsen": true,
+            "ab": 0.3
+          },
+          {
+            "typ": "kurve",
+            "f": "r",
+            "label": "r(t)",
+            "von": 0,
+            "bis": 6.3,
+            "label_x": 0.6,
+            "label_dx": 14,
+            "label_ausrichtung": "left",
+            "label_dy": -20
+          },
+          {
+            "typ": "text",
+            "x": 1.3,
+            "y": 1.2,
+            "text": "+ 8 L",
+            "groesse": 44,
+            "farbe": "minze",
+            "ab": "acht Liter"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": 0.3,
+          "db": -11
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "acht Liter",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "abfluss",
+      "sprecher": "Danach ist r negativ, Wasser fließt ab. Die Fläche unter der Achse sind zwei Liter, die verloren gehen.",
+      "titel": "Fläche unten: Abfluss",
+      "markiert": "Abfluss",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "id": "vz",
+            "typ": "flaeche",
+            "f": "r",
+            "a": 0,
+            "b": 6,
+            "vorzeichen": true
+          },
+          {
+            "typ": "kurve",
+            "f": "r",
+            "label": "r(t)",
+            "von": 0,
+            "bis": 6.3,
+            "label_x": 0.6,
+            "label_dx": 14,
+            "label_ausrichtung": "left",
+            "label_dy": -20
+          },
+          {
+            "typ": "text",
+            "x": 1.3,
+            "y": 1.2,
+            "text": "+ 8 L",
+            "groesse": 44,
+            "farbe": "minze"
+          },
+          {
+            "typ": "text",
+            "x": 5.35,
+            "y": -0.55,
+            "text": "− 2 L",
+            "groesse": 40,
+            "farbe": "koralle",
+            "ab": "zwei Liter"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "zwei Liter",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "bestand",
+      "sprecher": "Bestand gleich Anfangsbestand plus Integral der Änderungsrate. Zehn plus acht minus zwei. Nach sechs Minuten sind sechzehn Liter im Tank.",
+      "titel": "Anfang plus Integral",
+      "markiert": "plus Integral",
+      "buehne": {
+        "typ": "rechnung",
+        "zeilen": [
+          "B(6) = B(0) + \\int_0^6 r(t)\\,dt",
+          "= 10 + 8 - 2",
+          "= 16 \\text{ Liter}"
+        ],
+        "zeilen_ab": [
+          0.3,
+          "Zehn plus",
+          "sechzehn"
+        ],
+        "markiert_zeile": 2
+      },
+      "sfx": [
+        {
+          "datei": "sk-book-page-flip.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Zehn plus",
+          "db": -10
+        },
+        {
+          "datei": "sk-glockenspiel-success-chime.mp3",
+          "bei": "sechzehn",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "maximum",
+      "sprecher": "Und wann war am meisten drin? Genau dort, wo r null wird und das Vorzeichen wechselt: nach vier Minuten, mit achtzehn Litern.",
+      "titel": "Maximum, wo r = 0",
+      "markiert": "r = 0",
+      "buehne": {
+        "typ": "graph",
+        "formel": "B(4) = 10 + 8 = 18 \\text{ Liter}",
+        "formel_ab": "achtzehn",
+        "objekte": [
+          {
+            "id": "vz",
+            "typ": "flaeche",
+            "f": "r",
+            "a": 0,
+            "b": 6,
+            "vorzeichen": true
+          },
+          {
+            "typ": "kurve",
+            "f": "r",
+            "label": "r(t)",
+            "von": 0,
+            "bis": 6.3,
+            "label_x": 0.6,
+            "label_dx": 14,
+            "label_ausrichtung": "left",
+            "label_dy": -20
+          },
+          {
+            "typ": "punkt",
+            "x": 4,
+            "y": 0,
+            "name": "t = 4",
+            "seite": "oben",
+            "farbe": "blau",
+            "ab": "null wird"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": "null wird",
+          "db": -9
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "achtzehn",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "merksatz",
+      "sprecher": "Merk dir: Die Fläche unter der Änderungsrate ist die Änderung des Bestands. Dazu kommt der Anfangswert.",
+      "titel": "Anfangswert plus Fläche",
+      "markiert": "Anfangswert",
+      "buehne": {
+        "typ": "merksatz",
+        "tex": "B(t) = B(0) + \\int_0^t r(s)\\,ds",
+        "unter": "Lernpfad · Integral · Bestände rekonstruieren"
+      },
+      "sfx": [
+        {
+          "datei": "sk-achievement-sparkle.mp3",
+          "bei": 0.3,
+          "db": -11
+        }
+      ]
+    }
+  ]
+}

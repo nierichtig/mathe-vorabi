@@ -1,0 +1,331 @@
+{
+ "id": "hauptsatz",
+ "nr": 23,
+ "titel": "Hauptsatz: warum Stammfunktion und Fläche zusammenhängen",
+ "thema": "integral",
+ "einheit": "integral",
+ "kicker": "Integral · Hauptsatz",
+ "musik": {
+  "datei": "freepd-study-and-relax.mp3",
+  "ab": 30,
+  "lautstaerke_db": -12
+ },
+ "graph": {
+  "funktionen": {
+   "f": "0.5*x + 1"
+  },
+  "bereich": {
+   "x": [
+    -0.6,
+    4.4
+   ],
+   "y": [
+    -0.7,
+    3.6
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Warum berechnet man Flächen ausgerechnet mit Stammfunktionen? Das ist der Hauptsatz, und die Idee dahinter ist ganz einfach.",
+   "titel": "Warum Stammfunktionen?",
+   "markiert": "Stammfunktionen",
+   "buehne": {
+    "typ": "formel",
+    "tex": "\\int_a^b f(x)\\,dx = F(b) - F(a)",
+    "unter": "die Idee ist einfach",
+    "unter_markiert": "einfach",
+    "unter_ab": "Idee"
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-short-pop.mp3",
+     "bei": "Idee",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "flaechenfunktion",
+   "sprecher": "Lass die Fläche unter f bei null starten und bis zu einer Stelle x laufen. Diese mitwachsende Fläche nennen wir A von x.",
+   "titel": "Die Flächenfunktion A(x)",
+   "markiert": "A(x)",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 3.9,
+      "label_dx": -10,
+      "label_dy": -30,
+      "zeichnen": true
+     },
+     {
+      "id": "A",
+      "typ": "flaeche",
+      "f": "f",
+      "a": 0,
+      "b": 2,
+      "farbe": "blau",
+      "wachsen": {
+       "dauer": 2.0
+      },
+      "ab": 0.6
+     },
+     {
+      "typ": "text",
+      "x": 1.0,
+      "y": 0.8,
+      "text": "A(x)",
+      "groesse": 44,
+      "ab": "nennen"
+     },
+     {
+      "typ": "punkt",
+      "x": 2,
+      "y": 0,
+      "name": "x",
+      "seite": "unten",
+      "ab": "Stelle x"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": 0.6,
+     "db": -11
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "nennen",
+     "db": -9
+    }
+   ]
+  },
+  {
+   "id": "streifen",
+   "sprecher": "Geht x ein winziges Stück h weiter, kommt ein schmaler Streifen dazu. Der ist fast ein Rechteck: Höhe f von x, Breite h.",
+   "titel": "Ein Streifen kommt dazu",
+   "markiert": "Streifen",
+   "buehne": {
+    "typ": "graph",
+    "formel": "A(x+h) - A(x) \\approx f(x) \\cdot h",
+    "formel_ab": "Höhe",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 3.9,
+      "label_dx": -10,
+      "label_dy": -30
+     },
+     {
+      "id": "A",
+      "typ": "flaeche",
+      "f": "f",
+      "a": 0,
+      "b": 2,
+      "farbe": "blau"
+     },
+     {
+      "typ": "text",
+      "x": 1.0,
+      "y": 0.8,
+      "text": "A(x)",
+      "groesse": 44
+     },
+     {
+      "typ": "punkt",
+      "x": 2,
+      "y": 0,
+      "name": "x",
+      "seite": "unten"
+     },
+     {
+      "typ": "flaeche",
+      "f": "f",
+      "a": 2,
+      "b": 2.35,
+      "farbe": "koralle",
+      "deckkraft": 0.6,
+      "ab": "Streifen"
+     },
+     {
+      "typ": "text",
+      "x": 2.18,
+      "y": -0.4,
+      "text": "h",
+      "groesse": 34,
+      "farbe": "koralle",
+      "ab": "Streifen"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": "Streifen",
+     "db": -11
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Höhe",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "ableitung",
+   "sprecher": "Teil durch h und lass h gegen null gehen. Links steht dann die Ableitung von A, rechts steht f. Die Flächenfunktion ist also eine Stammfunktion von f.",
+   "titel": "A′(x) = f(x)",
+   "markiert": "A′(x) = f(x)",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "\\dfrac{A(x+h) - A(x)}{h} \\approx f(x)",
+     "h \\to 0: \\quad A'(x) = f(x)"
+    ],
+    "zeilen_ab": [
+     "Teil durch",
+     "Links"
+    ],
+    "markiert_zeile": 1
+   },
+   "sfx": [
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Teil durch",
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "Links",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "beispiel",
+   "sprecher": "Deshalb reicht es, irgendeine Stammfunktion zu nehmen und die Grenzen einzusetzen. Von null bis zwei ergibt das hier genau drei.",
+   "titel": "Grenzen einsetzen",
+   "markiert": "einsetzen",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "F(x) = 0{,}25x^2 + x",
+     "\\int_0^2 (0{,}5x + 1)\\,dx = F(2) - F(0)",
+     "= 1 + 2 - 0 = 3"
+    ],
+    "zeilen_ab": [
+     0.3,
+     "Grenzen",
+     "genau drei"
+    ],
+    "markiert_zeile": 2
+   },
+   "sfx": [
+    {
+     "datei": "tick_001.wav",
+     "bei": 0.3,
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Grenzen",
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "genau drei",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Merk dir: Die Fläche wächst genau so schnell, wie f hoch ist. Darum ist die Flächenfunktion eine Stammfunktion.",
+   "titel": "Die Fläche wächst mit f",
+   "markiert": "wächst",
+   "buehne": {
+    "typ": "merksatz",
+    "tex": "A'(x) = f(x)",
+    "unter": "Lernpfad · Integral · Integral und Hauptsatz"
+   },
+   "sfx": [
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": 0.3,
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 45.703,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 6.784,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.084
+   },
+   {
+    "id": "flaechenfunktion",
+    "start": 6.784,
+    "dauer": 7.26,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.56
+   },
+   {
+    "id": "streifen",
+    "start": 14.043,
+    "dauer": 7.097,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.397
+   },
+   {
+    "id": "ableitung",
+    "start": 21.14,
+    "dauer": 8.885,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 8.185
+   },
+   {
+    "id": "beispiel",
+    "start": 30.025,
+    "dauer": 7.434,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.734
+   },
+   {
+    "id": "merksatz",
+    "start": 37.459,
+    "dauer": 8.244,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.944
+   }
+  ]
+ },
+ "ton": "hauptsatz.mp3"
+}

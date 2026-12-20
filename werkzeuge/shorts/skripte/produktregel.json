@@ -1,0 +1,373 @@
+{
+  "id": "produktregel",
+  "nr": 12,
+  "titel": "Produktregel als wachsendes Rechteck",
+  "thema": "analysis",
+  "einheit": "ableitung",
+  "kicker": "Analysis · Ableitungsregeln",
+  "musik": {
+    "datei": "holizna-day-dreams.mp3",
+    "ab": 10,
+    "lautstaerke_db": -12
+  },
+  "graph": {
+    "funktionen": {
+      "v": "2.4",
+      "v2": "2.9"
+    },
+    "bereich": {
+      "x": [
+        -0.9,
+        4.3
+      ],
+      "y": [
+        -0.9,
+        3.7
+      ]
+    },
+    "achsen": false
+  },
+  "szenen": [
+    {
+      "id": "hook",
+      "sprecher": "Die Ableitung von u mal v ist nicht einfach u Strich mal v Strich. Warum nicht? Das zeigt dir ein Rechteck.",
+      "titel": "Warum nicht einfach u′ · v′?",
+      "markiert": "nicht",
+      "buehne": {
+        "typ": "formel",
+        "tex": "(u \\cdot v)' \\neq u' \\cdot v'",
+        "unter": "ein Rechteck erklärt es",
+        "unter_markiert": "Rechteck",
+        "unter_ab": "Rechteck"
+      },
+      "sfx": [
+        {
+          "datei": "sk-lofi-reverse-riser.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-wrong-answer-buzzer.mp3",
+          "bei": 1.6,
+          "db": -16
+        },
+        {
+          "datei": "sk-short-pop.mp3",
+          "bei": "Rechteck",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "rechteck",
+      "sprecher": "Stell dir u und v als Seiten eines Rechtecks vor. Seine Fläche ist dann genau das Produkt u mal v.",
+      "titel": "Fläche = u · v",
+      "markiert": "u · v",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "id": "uv",
+            "typ": "flaeche",
+            "f": "v",
+            "a": 0,
+            "b": 3,
+            "farbe": "blau",
+            "deckkraft": 0.25,
+            "wachsen": true,
+            "ab": 0.3
+          },
+          {
+            "typ": "text",
+            "x": 1.5,
+            "y": -0.4,
+            "text": "u",
+            "groesse": 46,
+            "ab": "Seiten"
+          },
+          {
+            "typ": "text",
+            "x": -0.4,
+            "y": 1.2,
+            "text": "v",
+            "groesse": 46,
+            "ab": "Seiten"
+          },
+          {
+            "typ": "text",
+            "x": 1.5,
+            "y": 1.2,
+            "text": "u · v",
+            "groesse": 56,
+            "ab": "Produkt"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-quick-air-whoosh.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": 0.3,
+          "db": -11
+        },
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": "Produkt",
+          "db": -9
+        }
+      ]
+    },
+    {
+      "id": "wachsen",
+      "sprecher": "Jetzt wachsen beide Seiten ein kleines Stück. Rechts kommt ein Streifen v mal Delta u dazu, oben ein Streifen u mal Delta v.",
+      "titel": "Beide Seiten wachsen",
+      "markiert": "wachsen",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "id": "uv",
+            "typ": "flaeche",
+            "f": "v",
+            "a": 0,
+            "b": 3,
+            "farbe": "blau",
+            "deckkraft": 0.25
+          },
+          {
+            "typ": "text",
+            "x": 1.5,
+            "y": -0.4,
+            "text": "u",
+            "groesse": 46
+          },
+          {
+            "typ": "text",
+            "x": -0.4,
+            "y": 1.2,
+            "text": "v",
+            "groesse": 46
+          },
+          {
+            "typ": "text",
+            "x": 1.5,
+            "y": 1.2,
+            "text": "u · v",
+            "groesse": 56
+          },
+          {
+            "typ": "flaeche",
+            "f": "v",
+            "a": 3,
+            "b": 3.5,
+            "farbe": "minze",
+            "deckkraft": 0.5,
+            "ab": "Rechts"
+          },
+          {
+            "typ": "text",
+            "x": 3.25,
+            "y": -0.4,
+            "text": "Δu",
+            "groesse": 36,
+            "farbe": "minze",
+            "ab": "Rechts"
+          },
+          {
+            "typ": "text",
+            "x": 3.9,
+            "y": 1.2,
+            "text": "v·Δu",
+            "groesse": 34,
+            "farbe": "minze",
+            "ausrichtung": "left",
+            "ab": "Rechts"
+          },
+          {
+            "typ": "flaeche",
+            "f": "v2",
+            "g": "v",
+            "a": 0,
+            "b": 3,
+            "farbe": "koralle",
+            "deckkraft": 0.5,
+            "ab": "oben"
+          },
+          {
+            "typ": "text",
+            "x": -0.4,
+            "y": 2.65,
+            "text": "Δv",
+            "groesse": 36,
+            "farbe": "koralle",
+            "ab": "oben"
+          },
+          {
+            "typ": "text",
+            "x": 1.5,
+            "y": 3.25,
+            "text": "u·Δv",
+            "groesse": 34,
+            "farbe": "koralle",
+            "ab": "oben"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": "Rechts",
+          "db": -11
+        },
+        {
+          "datei": "sk-plastic-ruler-swoosh.mp3",
+          "bei": "oben",
+          "db": -11
+        }
+      ]
+    },
+    {
+      "id": "ecke",
+      "sprecher": "Das winzige Eckstück fällt im Grenzwert weg. Übrig bleiben genau zwei Streifen. Daher kommen die zwei Summanden.",
+      "titel": "Zwei Streifen, zwei Summanden",
+      "markiert": "zwei Summanden",
+      "buehne": {
+        "typ": "graph",
+        "formel": "\\Delta(uv) \\approx v\\,\\Delta u + u\\,\\Delta v",
+        "formel_ab": "Übrig",
+        "objekte": [
+          {
+            "id": "uv",
+            "typ": "flaeche",
+            "f": "v",
+            "a": 0,
+            "b": 3,
+            "farbe": "blau",
+            "deckkraft": 0.25
+          },
+          {
+            "typ": "text",
+            "x": 1.5,
+            "y": 1.2,
+            "text": "u · v",
+            "groesse": 56
+          },
+          {
+            "typ": "flaeche",
+            "f": "v",
+            "a": 3,
+            "b": 3.5,
+            "farbe": "minze",
+            "deckkraft": 0.5
+          },
+          {
+            "typ": "flaeche",
+            "f": "v2",
+            "g": "v",
+            "a": 0,
+            "b": 3,
+            "farbe": "koralle",
+            "deckkraft": 0.5
+          },
+          {
+            "typ": "flaeche",
+            "f": "v2",
+            "g": "v",
+            "a": 3,
+            "b": 3.5,
+            "farbe": "leise",
+            "deckkraft": 0.5,
+            "ab": 0.2
+          },
+          {
+            "typ": "text",
+            "x": 3.25,
+            "y": 3.25,
+            "text": "winzig",
+            "groesse": 30,
+            "farbe": "leise",
+            "ab": 0.2
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-soft-ui-tap.mp3",
+          "bei": 0.2,
+          "db": -9
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "Übrig",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "regel",
+      "sprecher": "Die Regel lautet also: u Strich mal v plus u mal v Strich. Zum Beispiel bei x Quadrat mal e hoch x. Abgeleitet: zwei x mal e hoch x plus x Quadrat mal e hoch x.",
+      "titel": "Die Produktregel",
+      "markiert": "Produktregel",
+      "buehne": {
+        "typ": "rechnung",
+        "zeilen": [
+          "(u \\cdot v)' = u' \\cdot v + u \\cdot v'",
+          "f(x) = x^2 \\cdot e^x",
+          "f'(x) = 2x \\cdot e^x + x^2 \\cdot e^x",
+          "= (x^2 + 2x)\\,e^x"
+        ],
+        "zeilen_ab": [
+          0.2,
+          "Zum Beispiel",
+          "Abgeleitet",
+          "plus x Quadrat"
+        ],
+        "markiert_zeile": 3
+      },
+      "sfx": [
+        {
+          "datei": "sk-book-page-flip.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Zum Beispiel",
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "Abgeleitet",
+          "db": -10
+        },
+        {
+          "datei": "sk-glockenspiel-success-chime.mp3",
+          "bei": "plus x Quadrat",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "merksatz",
+      "sprecher": "Merk dir: Einer wird abgeleitet, der andere bleibt stehen, und dann umgekehrt. Beides addieren.",
+      "titel": "Abwechselnd ableiten, dann addieren",
+      "markiert": "addieren",
+      "buehne": {
+        "typ": "merksatz",
+        "tex": "(u \\cdot v)' = u'v + uv'",
+        "unter": "Lernpfad · Analysis · Ableitung"
+      },
+      "sfx": [
+        {
+          "datei": "sk-achievement-sparkle.mp3",
+          "bei": 0.3,
+          "db": -11
+        }
+      ]
+    }
+  ]
+}

@@ -99,5 +99,185 @@ window.SHORTS = [
   "kicker": "Stochastik · Sigma-Regeln",
   "sekunden": 40,
   "musik": "Good Vibes · HoliznaCC0"
+ },
+ {
+  "id": "produktregel",
+  "titel": "Produktregel als wachsendes Rechteck",
+  "einheit": "ableitung",
+  "thema": "analysis",
+  "kicker": "Analysis · Ableitungsregeln",
+  "sekunden": 46,
+  "musik": "Day Dreams · HoliznaCC0"
+ },
+ {
+  "id": "quotientenregel",
+  "titel": "Quotientenregel: NAZ minus ZAN",
+  "einheit": "ableitung",
+  "thema": "analysis",
+  "kicker": "Analysis · Ableitungsregeln",
+  "sekunden": 44,
+  "musik": "Be Chillin · Kevin MacLeod (FreePD)"
+ },
+ {
+  "id": "kurvendiskussion-6-schritte",
+  "titel": "Kurvendiskussion in 6 Schritten",
+  "einheit": "kurvendiskussion",
+  "thema": "analysis",
+  "kicker": "Analysis · Kurvendiskussion",
+  "sekunden": 52,
+  "musik": "City Lights · HoliznaCC0"
+ },
+ {
+  "id": "wendepunkt",
+  "titel": "Wendepunkt: wo die Kurve umlenkt",
+  "einheit": "kurvendiskussion",
+  "thema": "analysis",
+  "kicker": "Analysis · Kurvendiskussion",
+  "sekunden": 40,
+  "musik": "Sunday Dub · Kevin MacLeod (FreePD)"
+ },
+ {
+  "id": "monotonie",
+  "titel": "Monotonie an f′ ablesen",
+  "einheit": "kurvendiskussion",
+  "thema": "analysis",
+  "kicker": "Analysis · Kurvendiskussion",
+  "sekunden": 39,
+  "musik": "April Showers · HoliznaCC0"
+ },
+ {
+  "id": "asymptoten-e-funktion",
+  "titel": "Asymptoten von e-Funktionen erkennen",
+  "einheit": "e-funktion",
+  "thema": "analysis",
+  "kicker": "Analysis · e-Funktion",
+  "sekunden": 45,
+  "musik": "Fresh Fit · HoliznaCC0"
+ },
+ {
+  "id": "parameter-a-k",
+  "titel": "a und k in a · eᵏˣ",
+  "einheit": "wachstum",
+  "thema": "analysis",
+  "kicker": "Analysis · Wachstum und Zerfall",
+  "sekunden": 42,
+  "musik": "Hopeful · Kevin MacLeod (FreePD)"
+ },
+ {
+  "id": "ortskurve",
+  "titel": "Funktionenscharen: eine Ortskurve entsteht",
+  "einheit": "kurvenscharen",
+  "thema": "analysis",
+  "kicker": "Analysis · Kurvenscharen",
+  "sekunden": 37,
+  "musik": "Kalimba Relaxation Music · Kevin MacLeod (FreePD)"
+ },
+ {
+  "id": "extremwert-schachtel",
+  "titel": "Die größte Schachtel aus einem Blatt",
+  "einheit": "rekonstruktion",
+  "thema": "analysis",
+  "kicker": "Analysis · Optimierung",
+  "sekunden": 46,
+  "musik": "Bus Stop · HoliznaCC0"
+ },
+ {
+  "id": "steckbriefaufgabe",
+  "titel": "Steckbrief: aus 4 Bedingungen eine Funktion",
+  "einheit": "rekonstruktion",
+  "thema": "analysis",
+  "kicker": "Analysis · Rekonstruktion",
+  "sekunden": 43,
+  "musik": "City Sunshine · Kevin MacLeod (FreePD)"
+ },
+ {
+  "id": "newton-verfahren",
+  "titel": "Newton-Verfahren: mit Tangenten zur Nullstelle",
+  "einheit": "tangenten",
+  "thema": "analysis",
+  "kicker": "Analysis · Tangenten",
+  "sekunden": 44,
+  "musik": "Chills · HoliznaCC0"
+ },
+ {
+  "id": "hauptsatz",
+  "titel": "Hauptsatz: warum Stammfunktion und Fläche zusammenhängen",
+  "einheit": "integral",
+  "thema": "integral",
+  "kicker": "Integral · Hauptsatz",
+  "sekunden": 46,
+  "musik": "Study and Relax · Kevin MacLeod (FreePD)"
+ },
+ {
+  "id": "mittelwert-integral",
+  "titel": "Mittelwert einer Funktion als Rechteck",
+  "einheit": "integral",
+  "thema": "integral",
+  "kicker": "Integral · Mittelwert",
+  "sekunden": 36,
+  "musik": "Ukulele Song · Kevin MacLeod (FreePD)"
+ },
+ {
+  "id": "rotationskoerper",
+  "titel": "Rotationskörper: der Graph dreht sich zum Glas",
+  "einheit": "rotation",
+  "thema": "integral",
+  "kicker": "Integral · Rotationskörper",
+  "sekunden": 41,
+  "musik": "Clouds · HoliznaCC0"
+ },
+ {
+  "id": "uneigentliches-integral",
+  "titel": "Unendlich lang, aber endliche Fläche",
+  "einheit": "e-integral",
+  "thema": "integral",
+  "kicker": "Integral · Uneigentliche Integrale",
+  "sekunden": 43,
+  "musik": "Think About It · Kevin MacLeod (FreePD)"
+ },
+ {
+  "id": "integrationsregeln",
+  "titel": "Integrieren heißt rückwärts ableiten",
+  "einheit": "integral",
+  "thema": "integral",
+  "kicker": "Integral · Stammfunktionen",
+  "sekunden": 43,
+  "musik": "Keeping Cool · HoliznaCC0"
+ },
+ {
+  "id": "aenderungsrate-bestand",
+  "titel": "Von der Änderungsrate zum Bestand",
+  "einheit": "bestaende",
+  "thema": "integral",
+  "kicker": "Integral · Bestände",
+  "sekunden": 45,
+  "musik": "Slice of Life · Kevin MacLeod (FreePD)"
+ },
+ {
+  "id": "vektor-pfeil",
+  "titel": "Vektor als Pfeil, Ortsvektor als Adresse",
+  "einheit": "raum-vektoren",
+  "thema": "geometrie",
+  "kicker": "Geometrie · Vektoren",
+  "sekunden": 41,
+  "musik": "Groovin · Kevin MacLeod (FreePD)"
+ },
+ {
+  "id": "geradengleichung",
+  "titel": "Geradengleichung: Start plus Richtung mal t",
+  "einheit": "geraden",
+  "thema": "geometrie",
+  "kicker": "Geometrie · Geraden",
+  "sekunden": 39,
+  "musik": "Good Vibes · HoliznaCC0"
+ },
+ {
+  "id": "lage-geraden",
+  "titel": "Lage zweier Geraden: vier Fälle",
+  "einheit": "geraden",
+  "thema": "geometrie",
+  "kicker": "Geometrie · Lagebeziehungen",
+  "sekunden": 44,
+  "musik": "Lost In Thought · HoliznaCC0"
  }
 ];

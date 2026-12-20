@@ -1,0 +1,406 @@
+{
+ "id": "kurvendiskussion-6-schritte",
+ "nr": 14,
+ "titel": "Kurvendiskussion in 6 Schritten",
+ "thema": "analysis",
+ "einheit": "kurvendiskussion",
+ "kicker": "Analysis · Kurvendiskussion",
+ "musik": {
+  "datei": "holizna-city-lights.mp3",
+  "ab": 20,
+  "lautstaerke_db": -13
+ },
+ "graph": {
+  "funktionen": {
+   "f": "x*x*x - 6*x*x + 9*x"
+  },
+  "bereich": {
+   "x": [
+    -0.9,
+    4.6
+   ],
+   "y": [
+    -1.6,
+    5.6
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Kurvendiskussion im Schnelldurchlauf. Sechs Schritte, ein Beispiel: f von x gleich x hoch drei minus sechs x Quadrat plus neun x.",
+   "titel": "Sechs Schritte, ein Beispiel",
+   "markiert": "Sechs Schritte",
+   "buehne": {
+    "typ": "formel",
+    "tex": "f(x) = x^3 - 6x^2 + 9x",
+    "unter": "D · S · N · E · W · ∞",
+    "unter_ab": "ein Beispiel"
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-short-pop.mp3",
+     "bei": "ein Beispiel",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "ds",
+   "sprecher": "Eins: Definitionsbereich, hier alle reellen Zahlen. Zwei: Symmetrie. Gerade und ungerade Exponenten gemischt, also keine.",
+   "titel": "1 Definitionsbereich, 2 Symmetrie",
+   "markiert": "Symmetrie",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "D = \\mathbb{R}",
+     "x^3,\\; x^2,\\; x^1 \\;\\Rightarrow\\; \\text{keine Symmetrie}"
+    ],
+    "zeilen_ab": [
+     "Eins",
+     "Zwei"
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Eins",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Zwei",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "n",
+   "sprecher": "Drei: Nullstellen. x ausklammern, binomische Formel, fertig. Null und drei.",
+   "titel": "3 Nullstellen",
+   "markiert": "Nullstellen",
+   "buehne": {
+    "typ": "graph",
+    "formel": "x\\,(x-3)^2 = 0 \\;\\Rightarrow\\; x = 0,\\; x = 3",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 4.15,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0,
+      "zeichnen": true
+     },
+     {
+      "typ": "punkt",
+      "x": 0,
+      "y": 0,
+      "name": "N₁",
+      "seite": "links",
+      "farbe": "blau",
+      "ab": "Null und"
+     },
+     {
+      "typ": "punkt",
+      "x": 3,
+      "y": 0,
+      "name": "N₂",
+      "seite": "unten",
+      "farbe": "blau",
+      "ab": "drei."
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-quick-air-whoosh.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "Null und",
+     "db": -9
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "drei.",
+     "db": -9
+    }
+   ]
+  },
+  {
+   "id": "e",
+   "sprecher": "Vier: Extrempunkte. f Strich gleich null bei eins und drei. Hochpunkt bei eins und vier, Tiefpunkt bei drei und null.",
+   "titel": "4 Extrempunkte",
+   "markiert": "Extrempunkte",
+   "buehne": {
+    "typ": "graph",
+    "formel": "f'(x) = 3(x-1)(x-3)",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 4.15,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "typ": "lot",
+      "x": 1,
+      "f": "f",
+      "ab": "Hochpunkt"
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "name": "H(1 | 4)",
+      "f": "f",
+      "seite": "oben",
+      "ab": "Hochpunkt"
+     },
+     {
+      "typ": "punkt",
+      "x": 3,
+      "name": "T(3 | 0)",
+      "f": "f",
+      "seite": "unten",
+      "ab": "Tiefpunkt"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Hochpunkt",
+     "db": -10
+    },
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Tiefpunkt",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "w",
+   "sprecher": "Fünf: Wendepunkte. f zwei Strich gleich null bei zwei. Der Wendepunkt liegt bei zwei und zwei.",
+   "titel": "5 Wendepunkt",
+   "markiert": "Wendepunkt",
+   "buehne": {
+    "typ": "graph",
+    "formel": "f''(x) = 6x - 12 = 0 \\;\\Rightarrow\\; x = 2",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 4.15,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "name": "H",
+      "f": "f",
+      "seite": "oben"
+     },
+     {
+      "typ": "punkt",
+      "x": 3,
+      "name": "T",
+      "f": "f",
+      "seite": "unten"
+     },
+     {
+      "typ": "tangente",
+      "f": "f",
+      "x0": 2,
+      "von": 1.2,
+      "bis": 2.8,
+      "farbe": "blau",
+      "ab": "Der Wendepunkt"
+     },
+     {
+      "typ": "punkt",
+      "x": 2,
+      "name": "W(2 | 2)",
+      "f": "f",
+      "seite": "rechts",
+      "farbe": "blau",
+      "ab": "Der Wendepunkt"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-glass-ding.mp3",
+     "bei": "Der Wendepunkt",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "grenz",
+   "sprecher": "Sechs: Verhalten im Unendlichen. Es zählt die höchste Potenz, x hoch drei. Für große x geht f gegen plus unendlich, für sehr kleine x gegen minus unendlich.",
+   "titel": "6 Verhalten im Unendlichen",
+   "markiert": "Unendlichen",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "x \\to +\\infty: \\; f(x) \\to +\\infty",
+     "x \\to -\\infty: \\; f(x) \\to -\\infty"
+    ],
+    "zeilen_ab": [
+     "Für große",
+     "für sehr"
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Für große",
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "für sehr",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "fertig",
+   "sprecher": "Und fertig: Mit diesen sechs Schritten kannst du jeden Graphen skizzieren.",
+   "titel": "Alles in einem Bild",
+   "markiert": "einem Bild",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f",
+      "label_x": 4.15,
+      "label_dx": 14,
+      "label_ausrichtung": "left",
+      "label_dy": 0
+     },
+     {
+      "typ": "punkt",
+      "x": 0,
+      "y": 0,
+      "name": "N₁",
+      "seite": "links",
+      "farbe": "blau"
+     },
+     {
+      "typ": "punkt",
+      "x": 1,
+      "name": "H",
+      "f": "f",
+      "seite": "oben"
+     },
+     {
+      "typ": "punkt",
+      "x": 3,
+      "name": "T",
+      "f": "f",
+      "seite": "unten"
+     },
+     {
+      "typ": "punkt",
+      "x": 2,
+      "name": "W",
+      "f": "f",
+      "seite": "rechts",
+      "farbe": "blau"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": 0.3,
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 52.348,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 8.467,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 7.767
+   },
+   {
+    "id": "ds",
+    "start": 8.467,
+    "dauer": 8.316,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 7.616
+   },
+   {
+    "id": "n",
+    "start": 16.783,
+    "dauer": 5.692,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.992
+   },
+   {
+    "id": "e",
+    "start": 22.476,
+    "dauer": 7.527,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 6.827
+   },
+   {
+    "id": "w",
+    "start": 30.002,
+    "dauer": 6.18,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.48
+   },
+   {
+    "id": "grenz",
+    "start": 36.182,
+    "dauer": 10.336,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 9.636
+   },
+   {
+    "id": "fertig",
+    "start": 46.518,
+    "dauer": 5.829,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 3.529
+   }
+  ]
+ },
+ "ton": "kurvendiskussion-6-schritte.mp3"
+}

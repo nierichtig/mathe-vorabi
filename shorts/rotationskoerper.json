@@ -1,0 +1,353 @@
+{
+ "id": "rotationskoerper",
+ "nr": 25,
+ "titel": "Rotationskörper: der Graph dreht sich zum Glas",
+ "thema": "integral",
+ "einheit": "rotation",
+ "kicker": "Integral · Rotationskörper",
+ "musik": {
+  "datei": "holizna-clouds.mp3",
+  "ab": 40,
+  "lautstaerke_db": -12
+ },
+ "graph": {
+  "funktionen": {
+   "f": "sqrt(max(x,0))",
+   "g": "-sqrt(max(x,0))",
+   "eo": "2*sqrt(max(0, 1-((x-4)/0.4)**2))",
+   "eu": "-2*sqrt(max(0, 1-((x-4)/0.4)**2))",
+   "so": "1.414*sqrt(max(0, 1-((x-2)/0.28)**2))",
+   "su": "-1.414*sqrt(max(0, 1-((x-2)/0.28)**2))",
+   "s2": "2"
+  },
+  "bereich": {
+   "x": [
+    -0.6,
+    5.0
+   ],
+   "y": [
+    -2.8,
+    2.8
+   ]
+  }
+ },
+ "szenen": [
+  {
+   "id": "hook",
+   "sprecher": "Lass den Graphen von Wurzel x um die x-Achse rotieren. Es entsteht ein Körper, der aussieht wie ein Glas. Wie viel passt hinein?",
+   "titel": "Ein Graph wird zum Glas",
+   "markiert": "Glas",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f(x) = √x",
+      "von": 0,
+      "bis": 4,
+      "label_x": 3.2,
+      "label_dx": -14,
+      "label_dy": -34,
+      "zeichnen": true
+     },
+     {
+      "typ": "kurve",
+      "f": "g",
+      "von": 0,
+      "bis": 4,
+      "farbe": "leise",
+      "gestrichelt": true,
+      "zeichnen": true,
+      "ab": "rotieren"
+     },
+     {
+      "typ": "kurve",
+      "f": "eo",
+      "von": 3.6,
+      "bis": 4.4,
+      "farbe": "leise",
+      "breite": 4,
+      "ab": "Körper"
+     },
+     {
+      "typ": "kurve",
+      "f": "eu",
+      "von": 3.6,
+      "bis": 4.4,
+      "farbe": "leise",
+      "breite": 4,
+      "ab": "Körper"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-lofi-reverse-riser.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "sk-plastic-ruler-swoosh.mp3",
+     "bei": "rotieren",
+     "db": -11
+    },
+    {
+     "datei": "sk-short-pop.mp3",
+     "bei": "Körper",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "scheibe",
+   "sprecher": "Schneide den Körper in dünne Scheiben. Jede Scheibe ist ein flacher Zylinder mit Radius f von x.",
+   "titel": "Lauter dünne Scheiben",
+   "markiert": "Scheiben",
+   "buehne": {
+    "typ": "graph",
+    "objekte": [
+     {
+      "typ": "kurve",
+      "f": "f",
+      "label": "f(x) = √x",
+      "von": 0,
+      "bis": 4,
+      "label_x": 3.2,
+      "label_dx": -14,
+      "label_dy": -34
+     },
+     {
+      "typ": "kurve",
+      "f": "g",
+      "von": 0,
+      "bis": 4,
+      "farbe": "leise",
+      "gestrichelt": true
+     },
+     {
+      "typ": "kurve",
+      "f": "eo",
+      "von": 3.6,
+      "bis": 4.4,
+      "farbe": "leise",
+      "breite": 4
+     },
+     {
+      "typ": "kurve",
+      "f": "eu",
+      "von": 3.6,
+      "bis": 4.4,
+      "farbe": "leise",
+      "breite": 4
+     },
+     {
+      "typ": "kurve",
+      "f": "so",
+      "von": 1.72,
+      "bis": 2.28,
+      "farbe": "blau",
+      "breite": 5,
+      "ab": "Scheiben"
+     },
+     {
+      "typ": "kurve",
+      "f": "su",
+      "von": 1.72,
+      "bis": 2.28,
+      "farbe": "blau",
+      "breite": 5,
+      "ab": "Scheiben"
+     },
+     {
+      "typ": "lot",
+      "x": 2,
+      "f": "f",
+      "farbe": "blau",
+      "ab": "Radius"
+     },
+     {
+      "typ": "text",
+      "x": 2.45,
+      "y": 0.7,
+      "text": "r = f(x)",
+      "groesse": 32,
+      "farbe": "blau",
+      "ausrichtung": "left",
+      "ab": "Radius"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "datei": "sk-finger-snap.mp3",
+     "bei": "Schneide",
+     "db": -12
+    },
+    {
+     "datei": "sk-soft-ui-tap.mp3",
+     "bei": "Radius",
+     "db": -9
+    }
+   ]
+  },
+  {
+   "id": "volumen",
+   "sprecher": "Eine Scheibe hat das Volumen Pi mal Radius Quadrat mal Dicke. Alle Scheiben aufsummiert ergibt das Integral.",
+   "titel": "Pi mal r² mal Dicke",
+   "markiert": "r²",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "V_{\\text{Scheibe}} = \\pi \\cdot f(x)^2 \\cdot \\Delta x",
+     "V = \\pi \\int_a^b f(x)^2\\,dx"
+    ],
+    "zeilen_ab": [
+     0.3,
+     "aufsummiert"
+    ],
+    "markiert_zeile": 1
+   },
+   "sfx": [
+    {
+     "datei": "sk-book-page-flip.mp3",
+     "bei": 0,
+     "db": -12
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": 0.3,
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "aufsummiert",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "rechnung",
+   "sprecher": "Für unser Glas von null bis vier: Wurzel x zum Quadrat ist einfach x. Das Integral ergibt acht, also acht Pi, rund fünfundzwanzig Komma eins.",
+   "titel": "V = 8π ≈ 25,1",
+   "markiert": "8π",
+   "buehne": {
+    "typ": "rechnung",
+    "zeilen": [
+     "V = \\pi \\int_0^4 \\left(\\sqrt{x}\\right)^2 dx = \\pi \\int_0^4 x\\,dx",
+     "= \\pi \\left[\\tfrac{1}{2}x^2\\right]_0^4 = 8\\pi",
+     "\\approx 25{,}1"
+    ],
+    "zeilen_ab": [
+     0.3,
+     "Das Integral",
+     "rund"
+    ],
+    "markiert_zeile": 1
+   },
+   "sfx": [
+    {
+     "datei": "tick_001.wav",
+     "bei": 0.3,
+     "db": -10
+    },
+    {
+     "datei": "tick_001.wav",
+     "bei": "Das Integral",
+     "db": -10
+    },
+    {
+     "datei": "sk-glockenspiel-success-chime.mp3",
+     "bei": "rund",
+     "db": -10
+    }
+   ]
+  },
+  {
+   "id": "falle",
+   "sprecher": "Die häufigste Falle: Das Quadrat vergessen. Ohne Quadrat rechnest du keine Scheiben, sondern Unsinn.",
+   "titel": "Falle: das Quadrat vergessen",
+   "markiert": "Quadrat",
+   "buehne": {
+    "typ": "formel",
+    "tex": "\\pi \\int_a^b f(x)^{\\mathbf{2}}\\,dx",
+    "unter": "nicht π ∫ f(x) dx",
+    "unter_markiert": "nicht",
+    "unter_ab": "Ohne"
+   },
+   "sfx": [
+    {
+     "datei": "sk-wrong-answer-buzzer.mp3",
+     "bei": "Ohne",
+     "db": -16
+    }
+   ]
+  },
+  {
+   "id": "merksatz",
+   "sprecher": "Merk dir: Rotationsvolumen gleich Pi mal Integral von f Quadrat.",
+   "titel": "Pi mal Integral von f²",
+   "markiert": "f²",
+   "buehne": {
+    "typ": "merksatz",
+    "tex": "V = \\pi \\int_a^b f(x)^2\\,dx",
+    "unter": "Lernpfad · Integral · Rotationskörper"
+   },
+   "sfx": [
+    {
+     "datei": "sk-achievement-sparkle.mp3",
+     "bei": 0.3,
+     "db": -11
+    }
+   ]
+  }
+ ],
+ "zeiten": {
+  "gesamt": 40.792,
+  "szenen": [
+   {
+    "id": "hook",
+    "start": 0.0,
+    "dauer": 7.863,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 7.163
+   },
+   {
+    "id": "scheibe",
+    "start": 7.863,
+    "dauer": 5.716,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.016
+   },
+   {
+    "id": "volumen",
+    "start": 13.579,
+    "dauer": 6.238,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.538
+   },
+   {
+    "id": "rechnung",
+    "start": 19.817,
+    "dauer": 8.827,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 8.127
+   },
+   {
+    "id": "falle",
+    "start": 28.644,
+    "dauer": 5.762,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 5.062
+   },
+   {
+    "id": "merksatz",
+    "start": 34.406,
+    "dauer": 6.387,
+    "sprechen_ab": 0.25,
+    "sprechdauer": 4.087
+   }
+  ]
+ },
+ "ton": "rotationskoerper.mp3"
+}

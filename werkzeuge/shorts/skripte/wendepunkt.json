@@ -1,0 +1,339 @@
+{
+  "id": "wendepunkt",
+  "nr": 15,
+  "titel": "Wendepunkt: wo die Kurve umlenkt",
+  "thema": "analysis",
+  "einheit": "kurvendiskussion",
+  "kicker": "Analysis · Kurvendiskussion",
+  "musik": {
+    "datei": "freepd-sunday-dub.mp3",
+    "ab": 12,
+    "lautstaerke_db": -13
+  },
+  "graph": {
+    "funktionen": {
+      "f": "x*x*x - 3*x*x + 1",
+      "s": "0.9*(x-1)"
+    },
+    "bereich": {
+      "x": [
+        -1.5,
+        3.3
+      ],
+      "y": [
+        -3.8,
+        3.2
+      ]
+    }
+  },
+  "szenen": [
+    {
+      "id": "hook",
+      "sprecher": "Stell dir vor, du fährst mit dem Fahrrad den Graphen entlang. Irgendwo musst du das Lenkrad umschlagen. Genau dort ist der Wendepunkt.",
+      "titel": "Wo lenkst du um?",
+      "markiert": "lenkst",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "f",
+            "label_x": 2.75,
+            "label_dx": 14,
+            "label_ausrichtung": "left",
+            "label_dy": 0,
+            "zeichnen": true
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-lofi-reverse-riser.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "Wendepunkt",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "rechts",
+      "sprecher": "Links fährst du eine Rechtskurve, der Graph ist nach unten gekrümmt. Dort ist f zwei Strich negativ.",
+      "titel": "Rechtskurve: f″ < 0",
+      "markiert": "f″ < 0",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "id": "vz",
+            "typ": "flaeche",
+            "f": "s",
+            "a": -1.6,
+            "b": 3.4,
+            "vorzeichen": true,
+            "deckkraft": 0.18
+          },
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "f",
+            "label_x": 2.75,
+            "label_dx": 14,
+            "label_ausrichtung": "left",
+            "label_dy": 0
+          },
+          {
+            "typ": "tangente",
+            "f": "f",
+            "x0": -0.3,
+            "von": -0.9,
+            "bis": 0.3,
+            "farbe": "koralle",
+            "ab": 0.3
+          },
+          {
+            "typ": "tangente",
+            "f": "f",
+            "x0": 0.4,
+            "von": -0.2,
+            "bis": 1.0,
+            "farbe": "koralle",
+            "ab": 1.0
+          },
+          {
+            "typ": "text",
+            "x": -0.6,
+            "y": 2.4,
+            "text": "Rechtskurve",
+            "groesse": 36,
+            "farbe": "koralle",
+            "ab": "Rechtskurve"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-quick-air-whoosh.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": 0.3,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": 1.0,
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "sprecher": "Rechts fährst du eine Linkskurve, der Graph ist nach oben gekrümmt. Dort ist f zwei Strich positiv.",
+      "titel": "Linkskurve: f″ > 0",
+      "markiert": "f″ > 0",
+      "buehne": {
+        "typ": "graph",
+        "objekte": [
+          {
+            "id": "vz",
+            "typ": "flaeche",
+            "f": "s",
+            "a": -1.6,
+            "b": 3.4,
+            "vorzeichen": true,
+            "deckkraft": 0.18
+          },
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "f",
+            "label_x": 2.75,
+            "label_dx": 14,
+            "label_ausrichtung": "left",
+            "label_dy": 0
+          },
+          {
+            "typ": "text",
+            "x": -0.6,
+            "y": 2.4,
+            "text": "Rechtskurve",
+            "groesse": 36,
+            "farbe": "koralle"
+          },
+          {
+            "typ": "tangente",
+            "f": "f",
+            "x0": 1.6,
+            "von": 1.0,
+            "bis": 2.2,
+            "farbe": "minze",
+            "ab": 0.3
+          },
+          {
+            "typ": "tangente",
+            "f": "f",
+            "x0": 2.4,
+            "von": 1.95,
+            "bis": 2.85,
+            "farbe": "minze",
+            "ab": 1.0
+          },
+          {
+            "typ": "text",
+            "x": 2.0,
+            "y": -3.45,
+            "text": "Linkskurve",
+            "groesse": 36,
+            "farbe": "minze",
+            "ab": "Linkskurve"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "tick_001.wav",
+          "bei": 0.3,
+          "db": -10
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": 1.0,
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "w",
+      "sprecher": "Der Wechsel passiert, wo f zwei Strich null wird und das Vorzeichen wechselt. Hier bei x gleich eins.",
+      "titel": "Wechsel bei f″ = 0",
+      "markiert": "f″ = 0",
+      "buehne": {
+        "typ": "graph",
+        "formel": "f''(x) = 6x - 6 = 0 \\;\\Rightarrow\\; x = 1",
+        "objekte": [
+          {
+            "id": "vz",
+            "typ": "flaeche",
+            "f": "s",
+            "a": -1.6,
+            "b": 3.4,
+            "vorzeichen": true,
+            "deckkraft": 0.18
+          },
+          {
+            "typ": "kurve",
+            "f": "f",
+            "label": "f",
+            "label_x": 2.75,
+            "label_dx": 14,
+            "label_ausrichtung": "left",
+            "label_dy": 0
+          },
+          {
+            "typ": "text",
+            "x": -0.6,
+            "y": 2.4,
+            "text": "Rechtskurve",
+            "groesse": 36,
+            "farbe": "koralle"
+          },
+          {
+            "typ": "text",
+            "x": 2.0,
+            "y": -3.45,
+            "text": "Linkskurve",
+            "groesse": 36,
+            "farbe": "minze"
+          },
+          {
+            "typ": "tangente",
+            "f": "f",
+            "x0": 1,
+            "von": 0.3,
+            "bis": 1.7,
+            "farbe": "blau",
+            "ab": "Hier"
+          },
+          {
+            "typ": "punkt",
+            "x": 1,
+            "name": "W(1 | −1)",
+            "f": "f",
+            "seite": "rechts",
+            "farbe": "blau",
+            "ab": "Hier"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "datei": "sk-glass-ding.mp3",
+          "bei": "Hier",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "sprecher": "Für die Rechnung gilt: f zwei Strich gleich null ist notwendig. Hinreichend ist zusätzlich f drei Strich ungleich null.",
+      "titel": "Notwendig und hinreichend",
+      "markiert": "hinreichend",
+      "buehne": {
+        "typ": "rechnung",
+        "zeilen": [
+          "f''(x_W) = 0 \\quad \\text{(notwendig)}",
+          "f'''(x_W) \\neq 0 \\quad \\text{(hinreichend)}",
+          "f'''(1) = 6 \\neq 0 \\;\\checkmark"
+        ],
+        "zeilen_ab": [
+          "notwendig",
+          "Hinreichend",
+          "ungleich"
+        ],
+        "markiert_zeile": 2
+      },
+      "sfx": [
+        {
+          "datei": "sk-book-page-flip.mp3",
+          "bei": 0,
+          "db": -12
+        },
+        {
+          "datei": "tick_001.wav",
+          "bei": "notwendig",
+          "db": -10
+        },
+        {
+          "datei": "sk-glockenspiel-success-chime.mp3",
+          "bei": "ungleich",
+          "db": -10
+        }
+      ]
+    },
+    {
+      "id": "merksatz",
+      "sprecher": "Merk dir: Am Wendepunkt wechselt die Krümmung. Rechtskurve wird Linkskurve oder umgekehrt.",
+      "titel": "Krümmung wechselt",
+      "markiert": "Krümmung",
+      "buehne": {
+        "typ": "merksatz",
+        "tex": "f''(x) = 0 \\;\\wedge\\; f'''(x) \\neq 0",
+        "unter": "Lernpfad · Analysis · Kurvendiskussion"
+      },
+      "sfx": [
+        {
+          "datei": "sk-achievement-sparkle.mp3",
+          "bei": 0.3,
+          "db": -11
+        }
+      ]
+    }
+  ]
+}
