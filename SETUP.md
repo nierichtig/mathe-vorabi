@@ -83,6 +83,11 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 2. Den kompletten Inhalt von `supabase/14-liga-fix.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
    Danach laden Profil, Liga und Statistik auch zu Wochenbeginn wieder. Das Skript löscht keine Daten und darf mehrfach laufen.
 
+## 2n. Abi-Fitness
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/16-fitness.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Ab dann merkt sich die App jede beantwortete Aufgabe (Lernpfad, Feed, Duell) mit Thema und Format und rechnet daraus die Abi-Fitness unter `#fitness`.
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.
