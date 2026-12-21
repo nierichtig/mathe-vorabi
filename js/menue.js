@@ -400,6 +400,7 @@
           el("div", { class: "start__chips" }, [zaehler, streakChip])
         ]),
         weiterPlatz,
+        window.MatheTruhen ? window.MatheTruhen.startKarte() : null,
         el("nav", { class: "schnell", "aria-label": "Schnellzugriff" }, [el("ul", null, schnell.map(function (x) {
           return el("li", null, [el("a", { class: "schnell__link", href: x.href, "data-farbe": x.farbe, title: x.titel || x.name }, [
             el("span", { class: "schnell__kreis" }, [x.bild || symbol(x.symbol), x.zahl ? el("span", { class: "badge", text: x.zahl > 9 ? "9+" : String(x.zahl) }) : null]),
@@ -451,12 +452,16 @@
       const t = tage[heute] || { xp: 0, runden: 0 };
       const geschafft = (S && S.streakStand().heuteErledigt) || t.runden > 0;
       const feedMin = window.MatheFeed ? Math.floor(window.MatheFeed.heuteSekunden() / 60) : 0;
-      const Sh = window.MatheShop;
+      const Sh = window.MatheShop, T = window.MatheTruhen;
+      // Jedes Tagesziel bringt eine Truhe (js/truhen.js, supabase/16-truhen.sql).
+      const truhe = function (stufe) { return T ? [T.truheBild(stufe, "truhe--mini"), T.stufen[stufe].truhe] : []; };
       zielePlatz.replaceChildren(
-        zielZeile({ titel: "Eine Lektion lernen", href: "#lernen", wert: geschafft ? 1 : 0, ziel: 1, anzeige: geschafft ? "Streak gesichert" : "Sichert deinen Streak" }),
-        zielZeile({ titel: FEED_ZIEL_MIN + " Minuten im Feed", href: "#feed", wert: feedMin, ziel: FEED_ZIEL_MIN, anzeige: Math.min(feedMin, FEED_ZIEL_MIN) + " von " + FEED_ZIEL_MIN + " min" }),
+        zielZeile({ titel: "Eine Lektion lernen", href: "#lernen", wert: geschafft ? 1 : 0, ziel: 1, anzeige: geschafft ? "Streak gesichert" : "Sichert deinen Streak",
+          belohnung: T ? ["Belohnung:"].concat(truhe(0)) : null }),
+        zielZeile({ titel: FEED_ZIEL_MIN + " Minuten im Feed", href: "#feed", wert: feedMin, ziel: FEED_ZIEL_MIN, anzeige: Math.min(feedMin, FEED_ZIEL_MIN) + " von " + FEED_ZIEL_MIN + " min",
+          belohnung: T ? ["Belohnung:"].concat(truhe(0)) : null }),
         zielZeile({ titel: k.zahl(TAGESZIEL_XP) + " XP sammeln", href: "#lernen", wert: t.xp || 0, ziel: TAGESZIEL_XP, anzeige: k.zahl(Math.min(t.xp || 0, TAGESZIEL_XP)) + " von " + k.zahl(TAGESZIEL_XP) + " XP",
-          belohnung: Sh ? ["Belohnung: 5", Sh.strich(), "und 1 Sammelkarte"] : null })
+          belohnung: Sh ? ["Belohnung: 5", Sh.strich(), "1 Sammelkarte"].concat(T ? [", "].concat(truhe(1)) : []) : null })
       );
       const montag = wochenStart();
       wochePlatz.replaceChildren.apply(wochePlatz, WT_KURZ.map(function (name, i) {

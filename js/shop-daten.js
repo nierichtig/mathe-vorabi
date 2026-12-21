@@ -20,7 +20,8 @@ window.SHOP_DATEN = {
     { id: "fraktale", name: "Fraktale", unter: "Statussymbole für dein Profil" },
     { id: "profil", name: "Profil", unter: "Titel, Namensfarbe, Rahmen, Abzeichen" },
     { id: "designs", name: "App-Designs", unter: "Farbpaletten, Tafel, Karopapier, Nacht" },
-    { id: "extras", name: "Extras", unter: "Streak-Schutz, Leben, Kartenpakete" }
+    { id: "extras", name: "Extras", unter: "Streak-Schutz, Leben, Kartenpakete" },
+    { id: "truhen", name: "Truhen", unter: "Mit Kopfrechnen aufwerten" }
   ],
 
   artikel: [
@@ -78,6 +79,13 @@ window.SHOP_DATEN = {
     { id: "abzeichen:phi", art: "abzeichen", kat: "profil", name: "Abzeichen φ", zeichen: "φ", preis: 25 },
     // Nicht käuflich, nur per supabase/15-admin-badge.sql vergeben.
     { id: "abzeichen:admin", art: "abzeichen", kat: "profil", name: "Admin", zeichen: "∀", klasse: "chrom", text: "Admin der Seite", preis: 1000000, versteckt: true },
+    // Nicht käuflich, nur aus Truhen (supabase/16-truhen.sql).
+    { id: "abzeichen:truhe-nabla", art: "abzeichen", kat: "profil", name: "Nabla", zeichen: "∇", klasse: "truhe-episch", text: "Aus einer Truhe", preis: 1000000, versteckt: true },
+    { id: "abzeichen:truhe-partiell", art: "abzeichen", kat: "profil", name: "Partiell", zeichen: "∂", klasse: "truhe-episch", text: "Aus einer Truhe", preis: 1000000, versteckt: true },
+    { id: "abzeichen:truhe-senkrecht", art: "abzeichen", kat: "profil", name: "Senkrecht", zeichen: "⊥", klasse: "truhe-episch", text: "Aus einer Truhe", preis: 1000000, versteckt: true },
+    { id: "abzeichen:truhe-aleph", art: "abzeichen", kat: "profil", name: "Aleph", zeichen: "ℵ", klasse: "truhe-legendaer", text: "Aus einer legendären Truhe", preis: 1000000, versteckt: true },
+    { id: "abzeichen:truhe-ringintegral", art: "abzeichen", kat: "profil", name: "Ringintegral", zeichen: "∮", klasse: "truhe-legendaer", text: "Aus einer legendären Truhe", preis: 1000000, versteckt: true },
+    { id: "abzeichen:truhe-zeta", art: "abzeichen", kat: "profil", name: "Zeta", zeichen: "ζ", klasse: "truhe-legendaer", text: "Aus einer legendären Truhe", preis: 1000000, versteckt: true },
 
     // ---------- App-Farbpaletten (css/paletten.css, Preise auch in supabase/11-erklaeren-dm.sql) ----------
     { id: "appfarbe:minzeis", art: "appfarbe", kat: "designs", name: "Farbpalette Minzeis", preis: 80, text: "Frisches Grün, ruhig für lange Lernabende." },
