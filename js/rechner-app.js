@@ -6,7 +6,7 @@
 //   #rechner-speedrun-<bereich> Lauf auf Zeit (10 Aufgaben)
 //   #rechner-ueben-<bereich>    dieselben Aufgaben ohne Uhr, mit Tipps und Lösungsweg (5 Aufgaben, XP)
 // Dazu ein schwebender Rechner-Knopf in Lektionen (#lektion-…) mit passenden Befehlen zur Aufgabe.
-// Rechenkern: js/cas.js (window.MatheCAS). Aufgaben: js/rechner-aufgaben.js. Bestenliste: supabase/16-rechner-speedrun.sql.
+// Rechenkern: js/cas.js (window.MatheCAS). Aufgaben: js/rechner-aufgaben.js. Bestenliste: supabase/19-rechner-speedrun.sql.
 (function () {
   "use strict";
 

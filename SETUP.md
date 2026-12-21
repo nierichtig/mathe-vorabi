@@ -85,7 +85,7 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 
 ## 2n. Speedrun-Bestenliste im Rechner
 1. Wieder **SQL Editor > New query**.
-2. Den kompletten Inhalt von `supabase/16-rechner-speedrun.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+2. Den kompletten Inhalt von `supabase/19-rechner-speedrun.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
    Danach speichert der Speedrun im Rechner (#rechner-speedrun) die Zeiten und zeigt die Kurs-Bestenliste. Ohne das Skript läuft der Rechner trotzdem, nur die Bestenliste fehlt.
 
 ## 3. Kursliste füllen

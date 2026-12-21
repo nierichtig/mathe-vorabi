@@ -1,4 +1,4 @@
--- Mathe-Vorabi, Teil 16: Speedrun im eigenen Taschenrechner (js/rechner-app.js, Route #rechner-speedrun).
+-- Mathe-Vorabi, Teil 19: Speedrun im eigenen Taschenrechner (js/rechner-app.js, Route #rechner-speedrun).
 -- Läuft nach schema.sql und 02-sozial.sql. Einmal komplett im Supabase SQL Editor ausführen.
 -- Es löscht nichts und darf mehrfach laufen.
 --
