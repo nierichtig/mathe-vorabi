@@ -363,6 +363,7 @@
     }
     if (window.MatheProfil && window.MatheProfil.route(h)) return;
     if (window.MatheFitness && window.MatheFitness.route(h)) return;
+    if (window.MatheTruhen && window.MatheTruhen.route(h)) return;
     if (window.MatheVideos && window.MatheVideos.route(h)) return;
     if (window.MatheMenue && window.MatheMenue.route(h)) return;
     if (window.MatheFeed && window.MatheFeed.route(h)) return;

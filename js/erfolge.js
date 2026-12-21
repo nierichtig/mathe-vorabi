@@ -376,7 +376,7 @@
             else auswahl.push(b);
             meldung.textContent = ""; meldung.classList.remove("ist-fehler");
             malen();
-          } }, [badgeKnoten(b, "mittel"), el("span", { class: "badge-wahl__name", text: info.name }), el("span", { class: "badge-wahl__art", text: info.klasse === "chrom" ? "Admin" : info.art === "abzeichen" ? "Shop" : "Verdient" })])]);
+          } }, [badgeKnoten(b, "mittel"), el("span", { class: "badge-wahl__name", text: info.name }), el("span", { class: "badge-wahl__art", text: info.klasse === "chrom" ? "Admin" : /^truhe-/.test(info.klasse) ? "Truhe" : info.art === "abzeichen" ? "Shop" : "Verdient" })])]);
         }));
       }
       malen();
