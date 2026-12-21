@@ -83,6 +83,13 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 2. Den kompletten Inhalt von `supabase/14-liga-fix.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
    Danach laden Profil, Liga und Statistik auch zu Wochenbeginn wieder. Das Skript löscht keine Daten und darf mehrfach laufen.
 
+## 2n. Speedrun (Ableiten/Integrieren gegen die Uhr)
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/16-speedrun.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Danach gibt es die Kurs-Bestenliste pro Modus und Zeit, und Speedruns geben XP (4 pro Aufgabe, höchstens 200 am Tag).
+   Ohne das Skript läuft der Speedrun trotzdem, merkt sich den Bestwert aber nur auf dem Gerät.
+   Die Aufgaben prüft `node werkzeuge/speedrun-test.js` (jede Lösung numerisch gegen die Ableitung).
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.

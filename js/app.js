@@ -367,6 +367,7 @@
     if (window.MatheFeed && window.MatheFeed.route(h)) return;
     if (window.MatheErklaeren && window.MatheErklaeren.route(h)) return;
     if (window.MatheRechner && window.MatheRechner.route(h)) return;
+    if (window.MatheSpeedrun && window.MatheSpeedrun.route(h)) return;
     if (window.Lernpfad && window.Lernpfad.route(h)) return;
     if (h === "rangliste") return ansichtRangliste();
     // Alte Themen-Runden gibt es nicht mehr.
@@ -387,6 +388,7 @@
     if (window.MatheShorts) window.MatheShorts.abgemeldet();
     if (window.MatheShop) window.MatheShop.abgemeldet();
     if (window.MatheErfolge) window.MatheErfolge.abgemeldet();
+    if (window.MatheSpeedrun) window.MatheSpeedrun.abgemeldet();
     nutzer = null;
     stand = leer();
     xpAktualisieren();

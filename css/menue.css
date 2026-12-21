@@ -238,7 +238,7 @@ body.im-fokus .topbar { margin-left: 0; padding-left: 0; }
 .start__chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 /* ---------- Schnellzugriff ---------- */
-.schnell ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
+.schnell ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
 .schnell__link { display: grid; justify-items: center; gap: var(--space-xs); padding: var(--space-2xs) 0; color: var(--color-ink); text-decoration: none; font: 600 var(--text-sm)/1.2 var(--font-display); text-align: center; }
 .schnell__kreis { --f: var(--color-paper-2); --f-deep: var(--color-rule-2); --f-ink: var(--color-ink); --edge: 4px; position: relative; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--grain), var(--f); color: var(--f-ink); box-shadow: 0 var(--edge) 0 0 var(--f-deep); transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap); }
 .schnell__kreis .symbol { width: 30px; height: 30px; }
@@ -303,7 +303,7 @@ body.im-fokus .topbar { margin-left: 0; padding-left: 0; }
 }
 @media (max-width: 40rem) {
   .start__heute { grid-template-columns: minmax(0, 1fr); }
-  .schnell ul { gap: var(--space-2xs); }
+  .schnell ul { gap: var(--space-sm) var(--space-2xs); grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .schnell__kreis { width: 54px; height: 54px; }
   .schnell__kreis .symbol { width: 26px; height: 26px; }
   .schnell__link { font-size: var(--text-xs); }
