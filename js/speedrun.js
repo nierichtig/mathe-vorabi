@@ -1,6 +1,6 @@
 // Ableiten/Integrieren-Speedrun: 60, 120 oder 300 Sekunden, so viele Aufgaben wie möglich.
 // Route: #speedrun. Eingabe über js/formel.js, Aufgaben aus js/speedrun-aufgaben.js.
-// Online: supabase/16-speedrun.sql (speedrun_starten, speedrun_beenden, speedrun_bestenliste).
+// Online: supabase/17-speedrun.sql (speedrun_starten, speedrun_beenden, speedrun_bestenliste).
 (function () {
   "use strict";
 
@@ -18,7 +18,7 @@
   ];
   const DAUERN = [60, 120, 300];
 
-  let ohneSkript = false;   // 16-speedrun.sql fehlt noch
+  let ohneSkript = false;   // 17-speedrun.sql fehlt noch
   let laufStopp = null;     // beendet Timer, wenn man die Seite verlässt
 
   // ---------- Lokaler Speicher ----------
@@ -266,6 +266,15 @@
       letzte.classList.remove("ist-neu"); void letzte.offsetWidth; letzte.classList.add("ist-neu");
     }
 
+    // Für die Abi-Fitness (js/fitness.js): jede Antwort einer Lernpfad-Einheit zuordnen.
+    function melden(richtig) {
+      const mitE = /e\^|ln|\/x|\/\(/.test(aufgabe.f) && !/sin|cos/.test(aufgabe.f);
+      const einheit = aufgabe.art === "ableiten"
+        ? (/sin|cos/.test(aufgabe.f) ? "trigonometrie" : mitE ? "e-funktion" : "ableitung")
+        : (mitE ? "e-integral" : "integral");
+      document.dispatchEvent(new CustomEvent("mv:aufgabe", { detail: { einheit: einheit, format: "term", quelle: "speedrun", richtig: richtig } }));
+    }
+
     function istRichtig(baum) {
       const pruef = aufgabe.art === "ableiten" ? F().gleich : F().stammGleich;
       return pruef(baum, aufgabe.loesungBaum, aufgabe.bereich);
@@ -282,6 +291,7 @@
         return;
       }
       if (istRichtig(baum)) {
+        if (!aufgabe.fehlversuche) melden(true);
         richtige++;
         zaehler.textContent = String(richtige);
         zaehler.parentNode.classList.remove("ist-plus"); void zaehler.offsetWidth; zaehler.parentNode.classList.add("ist-plus");
@@ -291,6 +301,7 @@
         naechste();
       } else {
         fehler++;
+        if (!aufgabe.fehlversuche) melden(false);
         aufgabe.fehlversuche++;
         rueckmeldung.className = "sr-karte__meldung ist-fehler";
         rueckmeldung.textContent = aufgabe.fehlversuche > 1 ? "Stimmt noch nicht. Esc überspringt." : "Stimmt nicht.";
@@ -301,6 +312,7 @@
 
     function ueberspringen() {
       if (vorbei || !aufgabe) return;
+      if (!aufgabe.fehlversuche) melden(false);
       verlauf.push({ art: aufgabe.art, baum: aufgabe.baum, loesungBaum: aufgabe.loesungBaum, richtig: false });
       letzteZeigen(verlauf[verlauf.length - 1]);
       naechste();
@@ -423,7 +435,7 @@
       meldung.className = "feld__hilfe"; meldung.textContent = "Speichert …";
       laufVersprechen.then(function (id) {
         if (id == null) {
-          if (ohneSkript) { meldung.textContent = "Bestenliste und XP brauchen supabase/16-speedrun.sql."; lokalVerbuchen(); return; }
+          if (ohneSkript) { meldung.textContent = "Bestenliste und XP brauchen supabase/17-speedrun.sql."; lokalVerbuchen(); return; }
           throw laufFehler || { message: "Der Speedrun konnte nicht gestartet werden." };
         }
         return k.sb.rpc("speedrun_beenden", { p_lauf: id, p_richtig: richtige, p_fehler: fehler }).then(function (a) {
