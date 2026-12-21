@@ -100,6 +100,11 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 2. Den kompletten Inhalt von `supabase/18-truhen.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
    Danach gibt es Truhen für die Tagesziele und im Shop, XP-Boosts und unendliche Leben. Das Skript löscht nichts und darf mehrfach laufen.
 
+## 2q. Speedrun-Bestenliste im Rechner
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/19-rechner-speedrun.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Danach speichert der Speedrun im Rechner (#rechner-speedrun) die Zeiten und zeigt die Kurs-Bestenliste. Ohne das Skript läuft der Rechner trotzdem, nur die Bestenliste fehlt.
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.
