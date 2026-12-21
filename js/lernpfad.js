@@ -49,7 +49,10 @@
   }
 
   // ---------- Leben ----------
+  // Unendliche Leben aus einer Truhe (js/truhen.js)
+  function unendlich() { return !!(window.MatheTruhen && window.MatheTruhen.lebenUnendlich()); }
   function leben() {
+    if (unendlich()) return { anzahl: LEBEN_MAX, naechstesIn: 0, unendlich: true };
     const l = lesen(LEBEN_KEY, { anzahl: LEBEN_MAX, seit: Date.now() });
     if (l.anzahl < LEBEN_MAX) {
       const dazu = Math.floor((Date.now() - l.seit) / LEBEN_MS);
@@ -62,6 +65,7 @@
     return { anzahl: l.anzahl, naechstesIn: l.anzahl < LEBEN_MAX ? Math.max(0, l.seit + LEBEN_MS - Date.now()) : 0 };
   }
   function lebenAbziehen() {
+    if (unendlich()) return LEBEN_MAX;
     const jetzt = leben();
     const l = { anzahl: Math.max(0, jetzt.anzahl - 1), seit: jetzt.anzahl === LEBEN_MAX ? Date.now() : lesen(LEBEN_KEY, { seit: Date.now() }).seit };
     schreiben(LEBEN_KEY, l);
@@ -85,7 +89,7 @@
     const l = document.getElementById("leben-anzahl");
     if (l) {
       const jetzt = leben();
-      l.textContent = String(jetzt.anzahl);
+      l.textContent = jetzt.unendlich ? "∞" : String(jetzt.anzahl);
       l.closest(".status__eintrag").classList.toggle("ist-leer", jetzt.anzahl === 0);
     }
   }
@@ -472,7 +476,7 @@
 
     document.body.classList.add("im-fokus");
     const balken = el("span", { class: "lektion__balken-wert" });
-    const lebenZahl = el("span", { class: "num", text: String(leben().anzahl) });
+    const lebenZahl = el("span", { class: "num", text: leben().unendlich ? "∞" : String(leben().anzahl) });
     const leiste = el("div", { class: "lektion__leiste" }, [
       el("a", { class: "lektion__schliessen", href: "#lernen", "aria-label": "Lektion beenden, zurück zum Lernpfad" }, [form("schliessen", "form")]),
       el("div", { class: "lektion__balken", role: "progressbar", "aria-label": "Fortschritt in der Lektion", "aria-valuemin": "0", "aria-valuemax": String(schritte.length), "aria-valuenow": "0" }, [balken]),
@@ -597,7 +601,7 @@
           form_.querySelector("input").setAttribute("aria-invalid", richtig ? "false" : "true");
         }
         let restLeben = leben().anzahl;
-        if (!richtig && mitLeben) { restLeben = lebenAbziehen(); lebenZahl.textContent = String(restLeben); }
+        if (!richtig && mitLeben) { restLeben = lebenAbziehen(); lebenZahl.textContent = leben().unendlich ? "∞" : String(restLeben); }
         rueckmeldung(a, richtig, xp, restLeben);
       });
 

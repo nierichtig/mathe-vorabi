@@ -232,6 +232,23 @@
     kopfAktualisieren();
   }
 
+  // Truhen im lokalen Modus (js/truhen.js): Kauf abbuchen und Inhalt gutschreiben.
+  function lokalTruhe(kosten, inhalt) {
+    if (online()) return;
+    lokalAendern(function (k) {
+      if (kosten) lokalBuchen(k, -kosten, "truhe-kauf");
+      let gs = 0;
+      (inhalt || []).forEach(function (x) {
+        if (x.art === "gs") gs += x.menge;
+        else if (x.art === "karte") k.karten.unshift({ id: k.naechsteId++, karte: x.id, neu: false, quelle: "truhe" });
+        else if (x.art === "schutz") k.schutz = Math.min(2, k.schutz + x.menge);
+        else if (x.art === "badge") k.besitz[x.id] = { stufe: 1, daten: {} };
+      });
+      if (gs) lokalBuchen(k, gs, "truhe");
+    });
+    kopfAktualisieren();
+  }
+
   function verkaufen(ids) {
     if (!online()) {
       return Promise.resolve(lokalAendern(function (k) {
@@ -417,7 +434,7 @@
         return el("a", { href: "#shop-" + c.id, class: "shop-kat__link", "aria-current": c.id === aktiv ? "page" : null }, [el("span", { class: "shop-kat__name", text: c.name }), el("span", { class: "shop-kat__unter", text: c.unter })]);
       }));
       const liste = D().artikel.filter(function (a) { return a.kat === aktiv && !a.versteckt; });
-      const raster = el("ul", { class: "shop-raster" + (aktiv === "fraktale" ? " shop-raster--fraktale" : "") }, liste.map(function (a) { return el("li", null, [artikelKarte(a, meldung)]); }));
+      const raster = aktiv === "truhen" && window.MatheTruhen ? window.MatheTruhen.shopBlock() : el("ul", { class: "shop-raster" + (aktiv === "fraktale" ? " shop-raster--fraktale" : "") }, liste.map(function (a) { return el("li", null, [artikelKarte(a, meldung)]); }));
       huelle.replaceChildren.apply(huelle, [kopf("Shop"), tabs("shop"), katNav, meldung, raster, aktiv === "extras" ? verdienenBlock() : null].filter(Boolean));
     });
   }
@@ -540,7 +557,7 @@
   }
   function grundText(g) {
     return { start: "Startguthaben", tagesziel: "Tagesziel", "xp-meilenstein": "XP-Meilenstein", boss: "Kurs-Boss", woche: "Wochenrangliste", "liga-aufstieg": "Liga-Aufstieg",
-      duell: "Duell gewonnen", streak: "Streak", "karten-verkauf": "Karten verkauft", kauf: "Kauf", upgrade: "Upgrade", geschenk: "Geschenk bekommen", "geschenk-weg": "Verschenkt" }[g] || g;
+      duell: "Duell gewonnen", streak: "Streak", truhe: "Truhe", "truhe-kauf": "Truhe gekauft", "karten-verkauf": "Karten verkauft", kauf: "Kauf", upgrade: "Upgrade", geschenk: "Geschenk bekommen", "geschenk-weg": "Verschenkt" }[g] || g;
   }
 
   // ---------- Ansicht: ein Fraktal ----------
@@ -969,7 +986,7 @@
     route: route, angemeldet: angemeldet, abgemeldet: abgemeldet, laden: laden,
     konto: function () { return konto; },
     deko: deko, nameKnoten: nameKnoten, rahmen: rahmen, fraktalBild: fraktalBild, kartenKnoten: kartenKnoten,
-    badges: badges, badgesSetzen: badgesSetzen, lokalGutschreiben: lokalGutschreiben, artikel: artikel, fenster: fenster,
+    badges: badges, badgesSetzen: badgesSetzen, lokalGutschreiben: lokalGutschreiben, lokalTruhe: lokalTruhe, artikel: artikel, fenster: fenster,
     profilSektion: profilSektion, tippKnopf: tippKnopf, lebenKnopf: lebenKnopf, preis: preis, strich: strich,
     videoGesehen: videoGesehen, videoStarten: videoStarten, videoAbschliessen: videoAbschliessen, fehlerText: fehlerText
   };

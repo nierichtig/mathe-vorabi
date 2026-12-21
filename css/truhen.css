@@ -1,0 +1,234 @@
+/* Truhen (#truhen, #truhe-<id>, Shop-Kategorie Truhen). Karton-Truhe als SVG, Farben je Stufe wie die Sammelkarten. */
+
+/* ---------- Farben je Stufe ---------- */
+.truhe, .truhe-buehne, .truhen-banner, .truhen-shopkarte {
+  --t-f: var(--color-kraft); --t-deep: oklch(44% 0.07 55); --t-band: oklch(78% 0.02 85); --t-band-deep: oklch(58% 0.02 80); --t-glow: oklch(85% 0.08 75);
+}
+.truhe--selten, [data-stufe="selten"] { --t-f: var(--color-pfad-analysis); --t-deep: var(--color-pfad-analysis-deep); --t-band: oklch(90% 0.01 250); --t-band-deep: oklch(66% 0.02 250); --t-glow: oklch(78% 0.12 250); }
+.truhe--episch, [data-stufe="episch"] { --t-f: oklch(58% 0.19 305); --t-deep: oklch(42% 0.16 305); --t-band: oklch(84% 0.13 88); --t-band-deep: oklch(64% 0.12 75); --t-glow: oklch(74% 0.17 305); }
+.truhe--legendaer, [data-stufe="legendaer"] { --t-f: oklch(80% 0.15 88); --t-deep: oklch(56% 0.13 70); --t-band: oklch(97% 0.03 95); --t-band-deep: oklch(74% 0.08 85); --t-glow: oklch(88% 0.16 92); }
+.truhe--gewoehnlich { --t-f: var(--color-kraft); --t-deep: oklch(44% 0.07 55); --t-band: oklch(78% 0.02 85); --t-band-deep: oklch(58% 0.02 80); --t-glow: oklch(85% 0.08 75); }
+
+/* ---------- Truhe ---------- */
+.truhe { display: inline-grid; place-items: center; width: 96px; flex: none; }
+.truhe-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.truhe-svg__holz { fill: var(--t-f); transition: fill var(--dur-long) var(--ease-out); }
+.truhe-svg__fuge { fill: none; stroke: var(--t-deep); stroke-width: 2; opacity: 0.35; }
+.truhe-svg__band { fill: var(--t-band); stroke: var(--t-band-deep); stroke-width: 2; transition: fill var(--dur-long) var(--ease-out); }
+.truhe-svg__rand { fill: none; stroke: var(--t-deep); stroke-width: 3.5; stroke-linejoin: round; transition: stroke var(--dur-long) var(--ease-out); }
+.truhe-svg__glanz { fill: none; stroke: oklch(100% 0 0 / 0.45); stroke-width: 4; stroke-linecap: round; }
+.truhe-svg__platte { fill: var(--t-band); stroke: var(--t-deep); stroke-width: 3; transition: fill var(--dur-long) var(--ease-out); }
+.truhe-svg__loch { fill: var(--t-deep); }
+.truhe-svg__schatten { fill: oklch(20% 0.014 255 / 0.12); }
+.truhe-svg__deckel { transform-box: fill-box; transform-origin: 8% 100%; transition: transform 520ms var(--ease-spring); }
+.truhe-svg__schloss { transform-box: fill-box; transform-origin: 50% 0; transition: transform 380ms var(--ease-in), opacity 380ms var(--ease-in); }
+
+.truhe--mini { width: 34px; }
+.truhe--gross { width: min(220px, 56vw); }
+.truhe--offen .truhe-svg__deckel { transform: translate(-4px, -30px) rotate(-16deg); }
+.truhe--offen .truhe-svg__schloss { transform: translateY(26px) rotate(24deg); opacity: 0; }
+.truhe--mini.truhe--offen .truhe-svg__deckel { transform: translate(-2px, -14px) rotate(-14deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .truhe--schwebt { animation: truhe-schweben 3.2s var(--ease-in-out) infinite; }
+  .truhe.ist-ungeduldig { animation: truhe-zittern 160ms linear infinite; }
+  .truhe.ist-aufwertung { animation: truhe-aufwerten 620ms var(--ease-spring); }
+  .truhe.ist-aufwertung .truhe-svg { animation: truhe-blitz 620ms var(--ease-out); }
+  .truhe.ist-oeffnen { animation: truhe-ruck 650ms var(--ease-in-out); }
+}
+@keyframes truhe-schweben { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes truhe-zittern { 0%, 100% { rotate: 0deg; } 25% { rotate: -2.5deg; } 75% { rotate: 2.5deg; } }
+@keyframes truhe-aufwerten { 0% { scale: 1; } 30% { scale: 1.16; rotate: -5deg; } 62% { scale: 0.95; rotate: 3deg; } 100% { scale: 1; rotate: 0deg; } }
+@keyframes truhe-blitz { 0% { filter: brightness(1); } 25% { filter: brightness(1.8) saturate(1.3); } 100% { filter: brightness(1); } }
+@keyframes truhe-ruck { 0% { scale: 1; } 20% { scale: 1.06 0.92; translate: 0 6px; } 45% { rotate: -6deg; } 60% { rotate: 6deg; } 75% { rotate: -3deg; } 100% { scale: 1; rotate: 0deg; translate: 0 0; } }
+
+/* ---------- Übersicht ---------- */
+.truhen-kopf h1 { margin: 0; }
+.truhen-block { display: grid; gap: var(--space-md); margin-top: var(--space-xl); }
+.truhen-block h2 { margin: 0; font-size: var(--text-section); }
+.truhen-leer { margin-top: var(--space-lg); color: var(--color-muted); }
+.truhen-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
+.truhen-raster > li { display: grid; }
+.truhen-kachel {
+  --edge: 5px; display: grid; justify-items: center; gap: var(--space-2xs); padding: var(--space-md) var(--space-sm) var(--space-sm);
+  border-radius: var(--radius-card); background: var(--grain), var(--color-card); color: var(--color-ink); text-decoration: none; text-align: center;
+  box-shadow: inset 0 0 0 2px var(--color-rule), 0 var(--edge) 0 var(--color-edge); margin-bottom: var(--edge);
+  transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap);
+}
+.truhen-kachel:hover { --edge: 7px; translate: 0 -2px; }
+.truhen-kachel:active { --edge: 1px; translate: 0 4px; }
+.truhen-kachel:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.truhen-kachel .truhe { width: 104px; margin-bottom: var(--space-2xs); }
+.truhen-kachel__name { font: 600 var(--text-md)/1.2 var(--font-display); }
+.truhen-kachel__quelle { font-size: var(--text-xs); color: var(--color-muted); }
+
+.truhen-zweispaltig { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+.truhen-zweispaltig .sheet { padding: var(--space-lg); display: grid; gap: var(--space-sm); justify-items: start; }
+.truhen-zweispaltig p { margin: 0; color: var(--color-muted); }
+.truhen-aufgaben { display: grid; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; width: 100%; }
+.truhen-aufgabe { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-sm); padding: var(--space-xs) 0; border-bottom: 1px solid var(--color-rule); }
+.truhen-aufgabe:last-child { border-bottom: 0; }
+.truhen-aufgabe__haken { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--color-rule-2); }
+.truhen-aufgabe.ist-fertig .truhen-aufgabe__haken { background: var(--color-mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='%23123' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 70% no-repeat; box-shadow: none; }
+.truhen-aufgabe__titel { color: var(--color-ink); font-weight: 600; text-decoration: none; }
+.truhen-aufgabe__titel:hover { text-decoration: underline; text-decoration-color: var(--color-accent); }
+.truhen-aufgabe.ist-fertig .truhen-aufgabe__titel { color: var(--color-muted); text-decoration: line-through; }
+.truhen-aufgabe__lohn { display: inline-flex; align-items: center; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+
+.truhen-erklaerung { margin: 0; max-width: 60ch; color: var(--color-muted); }
+.truhen-tabelle-huelle { overflow-x: auto; }
+.truhen-tabelle { border-collapse: collapse; min-width: 30rem; width: 100%; background: var(--grain), var(--color-card); border-radius: var(--radius-stock); box-shadow: inset 0 0 0 2px var(--color-rule); }
+.truhen-tabelle th, .truhen-tabelle td { padding: var(--space-xs) var(--space-sm); text-align: center; border-bottom: 1px solid var(--color-rule); }
+.truhen-tabelle tbody tr:last-child > * { border-bottom: 0; }
+.truhen-tabelle tbody th { text-align: left; font-weight: 600; }
+.truhen-tabelle thead th { font: 600 var(--text-sm)/1.2 var(--font-display); vertical-align: bottom; }
+.truhen-tabelle thead th > * { display: block; margin: 0 auto; }
+.truhen-tabelle thead .truhe { width: 40px; margin-bottom: 4px; }
+
+.truhen-verlauf { display: grid; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.truhen-verlauf li { display: flex; align-items: center; gap: var(--space-sm); }
+.truhen-verlauf .truhe { width: 40px; }
+.truhen-verlauf__text { display: grid; gap: 2px; font-size: var(--text-sm); color: var(--color-muted); }
+.truhen-verlauf__text strong { color: var(--color-ink); font-size: var(--text-md); }
+
+.effekte { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+.effekt { display: inline-flex; align-items: center; gap: var(--space-xs); padding: 6px var(--space-sm) 6px 6px; border-radius: var(--radius-pill); background: var(--color-paper-2); font-size: var(--text-sm); }
+.effekt strong { font-weight: 600; }
+.effekt__bild { width: 26px; height: 26px; }
+.effekt--boost { background: oklch(93% 0.06 96); }
+.effekt--leben { background: oklch(93% 0.04 22); }
+
+@media (max-width: 720px) {
+  .truhen-zweispaltig { grid-template-columns: 1fr; }
+}
+
+/* ---------- Bühne: Truhe öffnen ---------- */
+.truhe-buehne {
+  position: relative; display: grid; justify-items: center; gap: var(--space-sm); width: 100%; max-width: 36rem; margin: 0 auto; padding: var(--space-lg) var(--space-md) var(--space-xl);
+  text-align: center; border-radius: var(--radius-card); background: var(--grain), radial-gradient(120% 80% at 50% 70%, color-mix(in srgb, var(--t-glow) 22%, var(--color-card)), var(--color-card));
+  box-shadow: var(--shadow-card); overflow: hidden; transition: background var(--dur-long) var(--ease-out);
+}
+.truhe-buehne__titel { margin: 0; font-size: var(--text-display); }
+.truhe-buehne__quelle { margin: -6px 0 0; font-size: var(--text-sm); color: var(--color-muted); }
+.truhe-buehne__intro { display: grid; justify-items: center; gap: var(--space-md); }
+.truhe-buehne__regel { margin: 0; max-width: 32ch; }
+.btn--gross { min-height: 60px; padding: 0 var(--space-xl); font-size: var(--text-lg); }
+.truhe-buehne__bild { position: relative; display: grid; place-items: center; width: 100%; min-height: 200px; padding: var(--space-md) 0 0; }
+.truhe-buehne__bild > * { grid-area: 1 / 1; }
+.truhe-buehne__bonus { margin: 0; font-weight: 600; color: var(--t-deep); }
+
+.truhe-schritte { display: flex; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.truhe-schritte__punkt { width: 14px; height: 14px; border-radius: 50%; background: var(--color-paper-3); box-shadow: inset 0 0 0 2px var(--color-rule-2); transition: background var(--dur-short), scale var(--dur-short) var(--ease-spring); }
+.truhe-schritte__punkt.ist-aktuell { scale: 1.3; box-shadow: inset 0 0 0 2px var(--color-ink); }
+.truhe-schritte__punkt.ist-richtig { background: var(--color-mint); box-shadow: inset 0 0 0 2px var(--color-mint-deep); }
+.truhe-schritte__punkt.ist-verpasst { background: var(--color-gesperrt-deep); }
+
+/* Kopfrechnen */
+.kopfrechnen { display: grid; justify-items: center; gap: var(--space-xs); width: 100%; max-width: 22rem; }
+.kopfrechnen[hidden] { display: none; }
+.kopfrechnen__zeile { display: flex; align-items: center; justify-content: center; gap: var(--space-sm); margin: 0; font: 600 clamp(2rem, 9vw, 2.8rem)/1 var(--font-display); }
+.kopfrechnen__gleich { color: var(--color-muted); }
+.kopfrechnen__feld {
+  width: 3.4em; min-height: 1.5em; padding: 0 0.2em; border: 0; border-radius: var(--radius-input); background: var(--color-card);
+  box-shadow: inset 0 0 0 3px var(--color-ink); font: inherit; text-align: center; color: var(--color-ink);
+}
+.kopfrechnen__feld:focus { outline: none; box-shadow: inset 0 0 0 3px var(--color-focus), 0 0 0 4px color-mix(in srgb, var(--color-focus) 25%, transparent); }
+.kopfrechnen__feld.ist-falsch { box-shadow: inset 0 0 0 3px var(--color-error); }
+.kopfrechnen__zeit { position: relative; width: 100%; height: 10px; border-radius: 999px; background: var(--color-paper-3); overflow: hidden; }
+.kopfrechnen__zeit-balken { position: absolute; inset: 0; border-radius: inherit; background: var(--color-mint-deep); transform-origin: 0 50%; }
+.kopfrechnen.ist-knapp .kopfrechnen__zeit-balken { background: var(--color-error); }
+.kopfrechnen__zeit-text { font-size: var(--text-sm); color: var(--color-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .kopfrechnen.ist-neu .kopfrechnen__zeile { animation: aufgabe-rein 260ms var(--ease-snap); }
+  .kopfrechnen__feld.ist-falsch { animation: feld-wackeln 320ms var(--ease-out); }
+}
+@keyframes aufgabe-rein { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes feld-wackeln { 0%, 100% { translate: 0; } 20% { translate: -8px; } 40% { translate: 7px; } 60% { translate: -5px; } 80% { translate: 3px; } }
+
+/* Strahlen und Funken */
+.truhe-strahlen {
+  width: 340px; height: 340px; border-radius: 50%; opacity: 0; scale: 0.6;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--t-glow) 70%, transparent) 0deg 9deg, transparent 9deg 24deg);
+  -webkit-mask: radial-gradient(closest-side, #000 20%, transparent); mask: radial-gradient(closest-side, #000 20%, transparent);
+  transition: opacity 600ms var(--ease-out), scale 800ms var(--ease-spring); pointer-events: none;
+}
+.truhe-strahlen.ist-an { opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: no-preference) { .truhe-strahlen.ist-an { animation: strahlen-drehen 14s linear infinite; } }
+@keyframes strahlen-drehen { to { rotate: 360deg; } }
+.truhe-funken { position: relative; width: 0; height: 0; pointer-events: none; }
+.funke {
+  position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 2px; background: var(--t-glow); box-shadow: 0 0 0 2px var(--t-deep);
+  animation: funke-fliegen 900ms var(--ease-out) var(--v) both;
+}
+.funke:nth-child(3n) { border-radius: 50%; background: var(--color-accent); }
+.funke:nth-child(3n + 1) { width: 7px; height: 14px; }
+@keyframes funke-fliegen {
+  0% { opacity: 1; transform: rotate(var(--w)) translateY(0) scale(0.4); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--w)) translateY(calc(var(--d) * -1)) scale(1) rotate(180deg); }
+}
+
+/* Beute */
+.truhe-beute { display: grid; justify-items: center; gap: var(--space-md); width: 100%; }
+.truhe-beute[hidden] { display: none; }
+.truhe-beute__titel { margin: 0; font-size: var(--text-section); }
+.truhe-beute__liste { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
+.beute {
+  display: grid; justify-items: center; align-content: start; gap: 2px; width: 8rem; padding: var(--space-sm) var(--space-xs);
+  border-radius: var(--radius-stock); background: var(--grain), var(--color-card); box-shadow: inset 0 0 0 2px var(--color-rule), 0 4px 0 var(--color-edge);
+}
+.beute--karte { width: auto; padding: 0; background: none; box-shadow: none; }
+.beute--karte .sk { width: 8rem; }
+.beute__bild { position: relative; display: grid; place-items: center; height: 56px; }
+.beute__symbol { width: 48px; height: 48px; }
+.beute__symbol--eis { filter: hue-rotate(185deg) saturate(1.3) brightness(1.05); }
+.beute__note { width: 84px; height: auto; }
+.beute__mal { position: absolute; right: -10px; bottom: 0; padding: 1px 6px; border-radius: 999px; background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-xs)/1.4 var(--font-display); }
+.beute__wert { font: 600 var(--text-lg)/1.2 var(--font-display); }
+.beute__name { font-weight: 600; font-size: var(--text-sm); }
+.beute__unter { font-size: var(--text-xs); color: var(--color-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .truhe-beute__liste > li { animation: beute-rein 520ms var(--ease-spring) calc(var(--i, 0) * 140ms + 150ms) both; }
+}
+@keyframes beute-rein { from { opacity: 0; translate: 0 -60px; scale: 0.4; } to { opacity: 1; translate: 0 0; scale: 1; } }
+
+/* ---------- Startseite ---------- */
+.start__truhen:empty { display: none; }
+.truhen-banner {
+  --edge: 5px; display: flex; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card);
+  background: var(--grain), color-mix(in srgb, var(--t-glow) 28%, var(--color-card)); color: var(--color-ink); text-decoration: none;
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--t-deep) 45%, transparent), 0 var(--edge) 0 color-mix(in srgb, var(--t-deep) 55%, var(--color-edge)); margin-bottom: var(--edge);
+  transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap);
+}
+.truhen-banner:hover { --edge: 7px; translate: 0 -2px; }
+.truhen-banner:active { --edge: 1px; translate: 0 4px; }
+.truhen-banner:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.truhen-banner .truhe { width: 64px; }
+.truhen-banner__text { display: grid; gap: 2px; flex: 1; }
+.truhen-banner__text strong { font: 600 var(--text-lg)/1.2 var(--font-display); }
+.truhen-banner__text span { font-size: var(--text-sm); color: var(--color-ink-2); }
+.truhen-banner__knopf { pointer-events: none; }
+@media (max-width: 480px) { .truhen-banner__knopf { display: none; } }
+
+/* ---------- Shop ---------- */
+.truhen-shopblock { display: grid; gap: var(--space-sm); }
+.truhen-shopblock__info { margin: 0; color: var(--color-muted); }
+.truhen-shopkarte .shop-karte__bild { background: radial-gradient(closest-side, color-mix(in srgb, var(--t-glow) 45%, var(--color-paper-2)), var(--color-paper-2)); }
+.truhen-shopkarte .truhe { width: 120px; }
+
+/* ---------- Kopfleiste: Effekte ---------- */
+.status--xp.ist-boost .status__link { position: relative; }
+.status--xp.ist-boost .status__link::after {
+  content: "×2"; position: absolute; top: -4px; right: -10px; padding: 0 4px; border-radius: 999px;
+  background: var(--color-accent); color: var(--color-ink); font: 600 10px/1.5 var(--font-display); box-shadow: 0 0 0 2px var(--color-paper);
+}
+
+/* ---------- Badges aus Truhen ---------- */
+.medaille--truhe-episch { --ring: oklch(52% 0.19 305); background: var(--grain), radial-gradient(circle at 35% 30%, oklch(92% 0.06 305), oklch(80% 0.11 305)); }
+.medaille--truhe-legendaer {
+  --ring: oklch(62% 0.13 75);
+  background: linear-gradient(150deg, oklch(97% 0.05 95) 0%, oklch(84% 0.15 88) 40%, oklch(95% 0.07 92) 58%, oklch(76% 0.14 80) 100%);
+}
+.medaille--g-klein.medaille--truhe-episch, .medaille--g-klein.medaille--truhe-legendaer { box-shadow: inset 0 0 0 2px var(--ring); }
+.tagesziel__lohn .truhe { width: 22px; }
+.truhe-buehne:has(.kopfrechnen:not([hidden])) .truhe--gross { width: min(150px, 40vw); }
