@@ -453,7 +453,7 @@
       const geschafft = (S && S.streakStand().heuteErledigt) || t.runden > 0;
       const feedMin = window.MatheFeed ? Math.floor(window.MatheFeed.heuteSekunden() / 60) : 0;
       const Sh = window.MatheShop, T = window.MatheTruhen;
-      // Jedes Tagesziel bringt eine Truhe (js/truhen.js, supabase/16-truhen.sql).
+      // Jedes Tagesziel bringt eine Truhe (js/truhen.js, supabase/18-truhen.sql).
       const truhe = function (stufe) { return T ? [T.truheBild(stufe, "truhe--mini"), T.stufen[stufe].truhe] : []; };
       zielePlatz.replaceChildren(
         zielZeile({ titel: "Eine Lektion lernen", href: "#lernen", wert: geschafft ? 1 : 0, ziel: 1, anzeige: geschafft ? "Streak gesichert" : "Sichert deinen Streak",

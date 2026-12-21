@@ -1,4 +1,4 @@
--- Mathe-Vorabi, Teil 16: Truhen mit Kopfrechnen.
+-- Mathe-Vorabi, Teil 18: Truhen mit Kopfrechnen.
 -- Läuft NACH 08-gedankenstriche.sql (und allen davor). Einmal komplett im Supabase SQL Editor ausführen.
 -- Es löscht nichts und darf mehrfach laufen.
 --

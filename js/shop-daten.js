@@ -79,7 +79,7 @@ window.SHOP_DATEN = {
     { id: "abzeichen:phi", art: "abzeichen", kat: "profil", name: "Abzeichen φ", zeichen: "φ", preis: 25 },
     // Nicht käuflich, nur per supabase/15-admin-badge.sql vergeben.
     { id: "abzeichen:admin", art: "abzeichen", kat: "profil", name: "Admin", zeichen: "∀", klasse: "chrom", text: "Admin der Seite", preis: 1000000, versteckt: true },
-    // Nicht käuflich, nur aus Truhen (supabase/16-truhen.sql).
+    // Nicht käuflich, nur aus Truhen (supabase/18-truhen.sql).
     { id: "abzeichen:truhe-nabla", art: "abzeichen", kat: "profil", name: "Nabla", zeichen: "∇", klasse: "truhe-episch", text: "Aus einer Truhe", preis: 1000000, versteckt: true },
     { id: "abzeichen:truhe-partiell", art: "abzeichen", kat: "profil", name: "Partiell", zeichen: "∂", klasse: "truhe-episch", text: "Aus einer Truhe", preis: 1000000, versteckt: true },
     { id: "abzeichen:truhe-senkrecht", art: "abzeichen", kat: "profil", name: "Senkrecht", zeichen: "⊥", klasse: "truhe-episch", text: "Aus einer Truhe", preis: 1000000, versteckt: true },

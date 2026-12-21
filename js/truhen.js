@@ -1,7 +1,7 @@
 // Truhen: Belohnung für tägliche Aufgaben und aus dem Shop. Vor dem Öffnen bis zu 3 Kopfrechenaufgaben
 // mit je 5 Sekunden; jede richtige Antwort macht die Truhe eine Stufe besser.
 // Routen: #truhen (Übersicht), #truhe-<id> (Truhe öffnen). Shop-Kategorie #shop-truhen.
-// Datenbank: supabase/16-truhen.sql. Ohne Supabase läuft alles im Browser (lokaler Modus).
+// Datenbank: supabase/18-truhen.sql. Ohne Supabase läuft alles im Browser (lokaler Modus).
 (function () {
   "use strict";
 
@@ -12,7 +12,7 @@
   const PUFFER_MS = 1500;
   const KAEUFE_PRO_TAG = 2;
 
-  // Wie in supabase/16-truhen.sql
+  // Wie in supabase/18-truhen.sql
   const STUFEN = [
     { name: "Gewöhnlich", truhe: "Gewöhnliche Truhe", klasse: "gewoehnlich", preis: 40, gs: [3, 6], karten: 1, extras: 1, boost: 10, leben: 10, badge: 0.05, gewichte: [70, 22, 7, 1] },
     { name: "Selten", truhe: "Seltene Truhe", klasse: "selten", preis: 90, gs: [6, 12], karten: 1, extras: 2, boost: 15, leben: 20, badge: 0.05, gewichte: [45, 40, 13, 2] },
@@ -50,7 +50,7 @@
 
   function istOhneSkript(f) { return /truhe|schema cache|Could not find the function|does not exist/i.test((f && f.message) || ""); }
   function fehlerText(f) {
-    if (ohneSkript || istOhneSkript(f)) { ohneSkript = true; return "Die Datenbank kennt noch keine Truhen. Tristan muss supabase/16-truhen.sql in Supabase ausführen."; }
+    if (ohneSkript || istOhneSkript(f)) { ohneSkript = true; return "Die Datenbank kennt noch keine Truhen. Tristan muss supabase/18-truhen.sql in Supabase ausführen."; }
     return Sh() ? Sh().fehlerText(f) : K().fehlerText(f);
   }
   function rpc(name, args) {

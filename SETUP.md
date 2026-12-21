@@ -85,7 +85,7 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 
 ## 2n. Truhen mit Kopfrechnen
 1. Wieder **SQL Editor > New query**.
-2. Den kompletten Inhalt von `supabase/16-truhen.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+2. Den kompletten Inhalt von `supabase/18-truhen.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
    Danach gibt es Truhen für die Tagesziele und im Shop, XP-Boosts und unendliche Leben. Das Skript löscht nichts und darf mehrfach laufen.
 
 ## 3. Kursliste füllen
