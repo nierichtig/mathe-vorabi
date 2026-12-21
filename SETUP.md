@@ -83,7 +83,12 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 2. Den kompletten Inhalt von `supabase/14-liga-fix.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
    Danach laden Profil, Liga und Statistik auch zu Wochenbeginn wieder. Das Skript löscht keine Daten und darf mehrfach laufen.
 
-## 2n. Truhen mit Kopfrechnen
+## 2n. Abi-Fitness
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/16-fitness.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Ab dann merkt sich die App jede beantwortete Aufgabe (Lernpfad, Feed, Duell) mit Thema und Format und rechnet daraus die Abi-Fitness unter `#fitness`.
+
+## 2o. Truhen mit Kopfrechnen
 1. Wieder **SQL Editor > New query**.
 2. Den kompletten Inhalt von `supabase/18-truhen.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
    Danach gibt es Truhen für die Tagesziele und im Shop, XP-Boosts und unendliche Leben. Das Skript löscht nichts und darf mehrfach laufen.
