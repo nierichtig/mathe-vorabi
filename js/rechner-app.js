@@ -629,7 +629,7 @@
       const r = zustand.rekorde[bereich];
       return Promise.resolve(r ? [{ name: "Du", zeit_ms: r.zeit_ms, fehler: r.fehler, ich: true }] : []);
     }
-    return k.sb.rpc("speedrun_bestenliste", { p_modus: bereich }).then(function (a) {
+    return k.sb.rpc("rechner_speedrun_bestenliste", { p_modus: bereich }).then(function (a) {
       if (a.error) throw a.error;
       const ich = k.nutzer() && k.nutzer().id;
       return (a.data || []).map(function (z) { z.ich = z.id === ich; return z; });
@@ -649,7 +649,7 @@
         ]);
       }) : [el("li", { class: "tr-leer", text: "Noch keine Zeit. Sei die erste Person auf der Liste." })]);
     }, function (f) {
-      liste.replaceChildren(el("li", { class: "tr-leer", text: /speedrun_bestenliste|function|schema cache/i.test((f && f.message) || "") ? "Die Bestenliste ist noch nicht eingerichtet." : k.fehlerText(f) }));
+      liste.replaceChildren(el("li", { class: "tr-leer", text: /rechner_speedrun_bestenliste|function|schema cache/i.test((f && f.message) || "") ? "Die Bestenliste ist noch nicht eingerichtet." : k.fehlerText(f) }));
     });
     return liste;
   }
@@ -754,6 +754,7 @@
       } });
       const skipKnopf = el("button", { type: "button", class: "btn btn--quiet btn--klein", text: aufZeit ? "Überspringen (+30 s)" : "Lösung zeigen", onclick: function () {
         skips++;
+        buchen(false);
         if (aufZeit) { strafen(STRAFE_SKIP, "übersprungen"); nr++; zeige(); return; }
         aufloesen(false);
       } });
@@ -770,7 +771,14 @@
         el("div", { class: "tr-antwort__neben" }, [tippKnopf, skipKnopf])
       ]);
       form.querySelector("h2").className = "tr-antwort__frage";
+      let gebucht = false;
+      function buchen(richtig) {
+        if (gebucht) return;
+        gebucht = true;
+        document.dispatchEvent(new CustomEvent("mv:aufgabe", { detail: { einheit: a.einheit, format: "zahl", quelle: "rechner", richtig: richtig } }));
+      }
       function aufloesen(richtig) {
+        buchen(richtig && !tippGezeigt && !falschHier);
         form.dataset.fertig = "1";
         antwort.readOnly = true; pruefen.disabled = true; tippKnopf.disabled = true; skipKnopf.disabled = true;
         if (richtig && !tippGezeigt && !falschHier) richtigeOhneHilfe++;
@@ -792,6 +800,7 @@
         if (p.keineZahl) { meldung.className = "tr-antwort__meldung ist-falsch"; meldung.textContent = "Bitte eine Zahl eingeben, z. B. 0,4164."; antwort.focus(); return; }
         if (p.ok) {
           if (aufZeit) {
+            buchen(!tippGezeigt && !falschHier);
             meldung.className = "tr-antwort__meldung ist-richtig"; meldung.textContent = "Richtig";
             if (!tippGezeigt && !falschHier) richtigeOhneHilfe++;
             nr++;
@@ -801,6 +810,7 @@
           aufloesen(true);
           return;
         }
+        buchen(false);
         fehler++; falschHier++;
         strafen(STRAFE_FALSCH, "falsch");
         meldung.className = "tr-antwort__meldung ist-falsch";
@@ -814,7 +824,7 @@
     }
 
     function speichernOnline(zeit) {
-      return k.sb.rpc("speedrun_eintragen", { p_modus: bereich, p_zeit_ms: Math.round(zeit), p_fehler: fehler, p_uebersprungen: skips }).then(function (r) {
+      return k.sb.rpc("rechner_speedrun_eintragen", { p_modus: bereich, p_zeit_ms: Math.round(zeit), p_fehler: fehler, p_uebersprungen: skips }).then(function (r) {
         if (r.error) throw r.error;
         const z = Array.isArray(r.data) ? r.data[0] : r.data;
         if (z && z.xp != null && A()) A().xpVerbuchen(null, 0, 0, 0, z.xp);
@@ -880,7 +890,7 @@
         }, function (f) {
           const m = (f && f.message) || "";
           meldung.className = "feld__hilfe ist-fehler";
-          meldung.replaceChildren(/Zu schnell/.test(m) ? "Kurz warten, dann nochmal speichern. " : /speedrun_eintragen|schema cache/.test(m) ? "Die Bestenliste ist noch nicht eingerichtet. " : k.fehlerText(f) + " ",
+          meldung.replaceChildren(/Zu schnell/.test(m) ? "Kurz warten, dann nochmal speichern. " : /rechner_speedrun_eintragen|schema cache/.test(m) ? "Die Bestenliste ist noch nicht eingerichtet. " : k.fehlerText(f) + " ",
             el("button", { class: "btn btn--klein", type: "button", text: "Nochmal speichern", onclick: versuchen }));
           if (aufZeit) listePlatz.replaceChildren(bestenlisteKnoten(bereich));
         });

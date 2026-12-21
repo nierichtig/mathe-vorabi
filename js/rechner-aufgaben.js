@@ -151,6 +151,14 @@
     ]
   };
 
+  // Passende Lernpfad-Einheit je Aufgabentyp (für das Ereignis mv:aufgabe der Abi-Fitness)
+  const EINHEIT = {
+    analysis: ["ableitung", "e-funktion", "kurvendiskussion", "kurvendiskussion", "e-funktion", "kurvendiskussion", "tangenten"],
+    integral: ["integral", "e-integral", "flaechen", "integral", "flaechen", "integral"],
+    stochastik: ["binomial", "binomial", "binomial", "binomial", "normalverteilung", "normalverteilung", "normalverteilung", "binomial"],
+    geometrie: ["raum-vektoren", "raum-vektoren", "raum-vektoren", "abstaende", "raum-vektoren"]
+  };
+
   const BEREICHE = [
     { id: "mix", titel: "Gemischt" },
     { id: "analysis", titel: "Analysis" },
@@ -177,6 +185,7 @@
       if (typeof wert !== "number" || !isFinite(wert)) continue;
       benutzt[b + idx] = true;
       a.bereich = b;
+      a.einheit = EINHEIT[b][idx];
       a.loesung = wert;
       aus.push(a);
     }

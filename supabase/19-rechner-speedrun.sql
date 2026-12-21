@@ -1,11 +1,11 @@
 -- Mathe-Vorabi, Teil 19: Speedrun im eigenen Taschenrechner (js/rechner-app.js, Route #rechner-speedrun).
--- Läuft nach schema.sql und 02-sozial.sql. Einmal komplett im Supabase SQL Editor ausführen.
+-- Läuft nach schema.sql und 02-sozial.sql. Eigene Namen (rechner_…), damit nichts mit 17-speedrun.sql kollidiert. Einmal komplett im Supabase SQL Editor ausführen.
 -- Es löscht nichts und darf mehrfach laufen.
 --
 -- Neu:
 --   rechner_speedrun       jede gelaufene Runde: Bereich, Zeit (mit Strafsekunden), Fehler, Übersprungene
---   speedrun_eintragen     speichert eine Runde, gibt XP (3 pro gelöster Aufgabe) und den Platz im Kurs zurück
---   speedrun_bestenliste   Bestzeit pro Person in einem Bereich, schnellste zuerst
+--   rechner_speedrun_eintragen    speichert eine Runde, gibt XP (3 pro gelöster Aufgabe) und den Platz im Kurs zurück
+--   rechner_speedrun_bestenliste  Bestzeit pro Person in einem Bereich, schnellste zuerst
 
 create table if not exists public.rechner_speedrun (
   id bigint generated always as identity primary key,
@@ -24,7 +24,7 @@ revoke all on public.rechner_speedrun from anon, authenticated;
 -- ---------------------------------------------------------------
 -- Runde speichern
 -- ---------------------------------------------------------------
-create or replace function public.speedrun_eintragen(p_modus text, p_zeit_ms integer, p_fehler integer, p_uebersprungen integer)
+create or replace function public.rechner_speedrun_eintragen(p_modus text, p_zeit_ms integer, p_fehler integer, p_uebersprungen integer)
 returns table (platz integer, bestzeit integer, xp integer, xp_dazu integer)
 language plpgsql
 security definer
@@ -91,7 +91,7 @@ $$;
 -- ---------------------------------------------------------------
 -- Bestenliste: beste Zeit pro Person
 -- ---------------------------------------------------------------
-create or replace function public.speedrun_bestenliste(p_modus text)
+create or replace function public.rechner_speedrun_bestenliste(p_modus text)
 returns jsonb
 language sql
 stable
@@ -112,7 +112,7 @@ as $$
   where auth.uid() is not null;
 $$;
 
-revoke execute on function public.speedrun_eintragen(text, integer, integer, integer) from public, anon;
-grant execute on function public.speedrun_eintragen(text, integer, integer, integer) to authenticated;
-revoke execute on function public.speedrun_bestenliste(text) from public, anon;
-grant execute on function public.speedrun_bestenliste(text) to authenticated;
+revoke execute on function public.rechner_speedrun_eintragen(text, integer, integer, integer) from public, anon;
+grant execute on function public.rechner_speedrun_eintragen(text, integer, integer, integer) to authenticated;
+revoke execute on function public.rechner_speedrun_bestenliste(text) from public, anon;
+grant execute on function public.rechner_speedrun_bestenliste(text) to authenticated;
