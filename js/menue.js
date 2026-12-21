@@ -138,12 +138,13 @@
     profil: "M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 10.5c4.6 0 8 2.4 8 6V21H4v-1.5c0-3.6 3.4-6 8-6Z",
     themen: "M4 4h7v7H4Zm9 0h7v7h-7ZM4 13h7v7H4Zm9 0h7v7h-7Z",
     rechner: "M7 2h10a2.5 2.5 0 0 1 2.5 2.5v15A2.5 2.5 0 0 1 17 22H7a2.5 2.5 0 0 1-2.5-2.5v-15A2.5 2.5 0 0 1 7 2Zm.5 2.5v4.5h9V4.5Zm0 7.5v2.4h2.4V12Zm3.3 0v2.4h2.4V12Zm3.3 0v2.4h2.4V12Zm-6.6 3.6V18h2.4v-2.4Zm3.3 0V18h2.4v-2.4Zm3.3 0V18h2.4v-2.4Z",
+    speedrun: "M9 1.5h6v2H9Zm9.6 3.2 1.4-1.4 1.8 1.8-1.4 1.4ZM12 5a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm-1.2 3v5.6l4.3 2.6 1.1-1.8-3.2-1.9V8Z",
     erfolge: "M7 3h10v6a5 5 0 0 1-10 0Zm0 2H3.5c0 3.4 1.6 5.2 4 5.8M17 5h3.5c0 3.4-1.6 5.2-4 5.8M10.5 14h3v4h-3Zm-3 4h9v3h-9Z",
     abmelden: "M10 4H5v16h5v-2.5H7.5v-11H10Zm4.5 3 5 5-5 5-1.8-1.8 2-1.9H9v-2.6h5.7l-2-1.9Z"
   };
   function symbol(name, klasse) {
     const attrs = { d: SYMBOLE[name] };
-    if (name === "rechner") attrs["fill-rule"] = "evenodd";
+    if (name === "rechner" || name === "speedrun") attrs["fill-rule"] = "evenodd";
     return svg("svg", { viewBox: "0 0 24 24", class: klasse || "symbol", "aria-hidden": "true" }, [svg("path", attrs)]);
   }
 
@@ -389,6 +390,7 @@
       { href: "#duelle", symbol: "duelle", name: "Duelle", zahl: duellZahl, farbe: "analysis" },
       { href: "#rangliste", symbol: "rangliste", name: "Rangliste", farbe: "geometrie" },
       { href: "#rechner", symbol: "rechner", name: "Rechner", farbe: "akzent" },
+      { href: "#speedrun", symbol: "speedrun", name: "Speedrun", farbe: "analysis" },
       { href: "#erfolge", symbol: "erfolge", name: "Achievements", farbe: "integral", titel: erfolgeZ ? erfolgeZ.geschafft + " von " + erfolgeZ.gesamt + " geschafft" : null },
       { href: "#sammlung", bild: kartenBild(), name: "Karten", farbe: "stochastik" }
     ];
