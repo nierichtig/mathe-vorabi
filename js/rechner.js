@@ -422,6 +422,17 @@
     k.seite([
       el("div", { class: "kopf kopf--schmal" }, [el("h1", { text: "Taschenrechner" }), el("p", { class: "lead", text: "Befehle der TI-Nspire-CAS-App" })]),
       el("div", { class: "rechner" }, [
+        window.MatheRechnerApp ? el("nav", { class: "tr-start", "aria-label": "Eigener Rechner" }, [
+          ["#rechner-rechnen", "=", "Rechner", "solve, d, ∫, binomCdf und mehr"],
+          ["#rechner-graph", "f(x)", "Graph", "Nullstellen, Extrema, Schnittpunkte"],
+          ["#rechner-speedrun", "0:42", "Speedrun", "Auf Zeit rechnen, Kurs-Bestenliste"]
+        ].map(function (z, i) {
+          return el("a", { class: "tr-start__karte" + (i === 2 ? " tr-start__karte--speedrun" : ""), href: z[0] }, [
+            el("span", { class: "tr-start__symbol", "aria-hidden": "true", text: z[1] }),
+            el("span", { class: "tr-start__titel", text: z[2] }),
+            el("span", { class: "tr-start__unter", text: z[3] })
+          ]);
+        })) : null,
         el("section", { class: "rechner-mix", "aria-labelledby": "mix-titel" }, [
           el("div", null, [el("h2", { id: "mix-titel", text: "Gemischtes Training" }), el("p", { text: RUNDE + " Aufgaben aus allen Bereichen: Befehl wählen, legen oder tippen." })]),
           el("a", { class: "btn btn--primary", href: "#rechner-training-mix", text: "Training starten" })
@@ -717,6 +728,7 @@
 
   // ---------- Router ----------
   function route(h) {
+    if (window.MatheRechnerApp && window.MatheRechnerApp.route(h)) return true;
     if (h === "rechner") { ansichtUebersicht(); return true; }
     let m = h.match(/^rechner-training-([a-z]+)$/);
     if (m) return ansichtTraining(m[1]);
