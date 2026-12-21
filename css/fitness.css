@@ -1,0 +1,115 @@
+/* Abi-Fitness (js/fitness.js): Tacho, Abschnitts-Balken, Vorschläge, Fehlerquote je Format, Themenliste. */
+
+.fit-stufe--wacklig { --s: var(--color-accent-3); --s-deep: var(--color-pfad-stochastik-deep); --s-hell: oklch(93% 0.045 22); }
+.fit-stufe--geht { --s: var(--color-sand); --s-deep: var(--color-pfad-geometrie-deep); --s-hell: oklch(93% 0.05 76); }
+.fit-stufe--fit { --s: var(--color-mint); --s-deep: var(--color-pfad-integral-deep); --s-hell: oklch(94% 0.05 152); }
+.fit-stufe--abifit { --s: var(--color-accent); --s-deep: var(--color-accent-deep); --s-hell: oklch(95% 0.07 96); }
+.fit-stufe--offen { --s: var(--color-gesperrt); --s-deep: var(--color-gesperrt-deep); --s-hell: var(--color-paper-2); }
+
+.fit-seite { display: grid; gap: var(--space-md); max-width: 60rem; }
+.fit-seite__inhalt { display: grid; gap: var(--space-xl); }
+
+/* ---------- Gesamtwert ---------- */
+.fit-gesamt { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: var(--space-xl); align-items: center; padding: var(--space-xl); border-radius: var(--radius-card); background: var(--grain), var(--color-card); box-shadow: inset 0 0 0 2px var(--color-rule), 0 6px 0 0 var(--color-edge); margin-bottom: 6px; }
+.fit-gesamt__tacho { position: relative; display: grid; justify-items: center; }
+.fit-tacho { width: 100%; height: auto; overflow: visible; }
+.fit-tacho path { fill: none; stroke-width: 22; stroke-linecap: round; }
+.fit-tacho__bahn { stroke: var(--color-paper-3); }
+.fit-tacho__wert { stroke: var(--s); filter: drop-shadow(0 3px 0 var(--s-deep)); transition: stroke-dasharray var(--dur-long) var(--ease-out); }
+.fit-gesamt__zahl { position: absolute; left: 0; right: 0; top: 42%; text-align: center; font: 600 3.2rem/1 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.fit-gesamt__prozent { font-size: 0.45em; margin-left: 2px; color: var(--color-muted); }
+.fit-gesamt__stufe { margin-top: var(--space-xs); }
+.fit-gesamt__stufe, .fit-einheit__stufe, .fit-mini__stufe { display: inline-block; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--s-hell); box-shadow: inset 0 0 0 1.5px var(--s-deep); font: 600 var(--text-sm)/1.4 var(--font-display); color: var(--color-ink); white-space: nowrap; }
+
+.fit-abschnitte { display: grid; gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
+.fit-abschnitt { display: grid; gap: 6px; }
+.fit-abschnitt__link { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); padding: 0; border: 0; background: none; font: 600 var(--text-md)/1.3 var(--font-display); color: var(--color-ink); text-align: left; cursor: pointer; }
+.fit-abschnitt__link:hover .fit-abschnitt__name { text-decoration: underline; text-decoration-color: var(--f); text-decoration-thickness: 2px; }
+.fit-abschnitt__wert { font-weight: 600; }
+.fit-abschnitt__balken { display: block; height: 12px; border-radius: var(--radius-pill); background: var(--color-paper-3); overflow: hidden; }
+.fit-abschnitt__balken > span { display: block; height: 100%; min-width: 0; border-radius: inherit; background: var(--f); box-shadow: inset 0 -3px 0 var(--f-deep); transition: width var(--dur-long) var(--ease-out); }
+.fit-abschnitt__meta { font-size: var(--text-xs); color: var(--color-muted); }
+
+/* ---------- Blöcke ---------- */
+.fit-block { display: grid; gap: var(--space-md); }
+.fit-block h2 { font-size: var(--text-xl); }
+.fit-block h3 { font-size: var(--text-md); color: var(--color-muted); margin-top: var(--space-xs); }
+
+/* ---------- Vorschläge ---------- */
+.fit-vorschlaege { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
+.fit-vorschlag { display: grid; grid-template-rows: 1fr auto; gap: var(--space-md); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--grain), var(--color-card); box-shadow: inset 0 0 0 2px var(--color-rule), inset 8px 0 0 var(--f), 0 5px 0 0 var(--color-edge); margin-bottom: 5px; padding-left: calc(var(--space-lg) + 8px); }
+.fit-vorschlag__text { display: grid; gap: 4px; align-content: start; }
+.fit-vorschlag__art { font-size: var(--text-xs); font-weight: 600; color: var(--color-muted); }
+.fit-vorschlag[data-art="schwach"] .fit-vorschlag__art { color: var(--color-error); }
+.fit-vorschlag__titel { font-size: var(--text-lg); line-height: 1.25; }
+.fit-vorschlag__grund { font-size: var(--text-sm); color: var(--color-ink-2); }
+.fit-vorschlag__lektion { font-size: var(--text-xs); color: var(--color-muted); }
+.fit-vorschlag__knopf { justify-self: start; }
+
+/* ---------- Fehlerquote je Format ---------- */
+.fit-formate { display: grid; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
+.fit-format { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr) minmax(7rem, auto); gap: var(--space-md); align-items: center; }
+.fit-format__name { font-weight: 600; }
+.fit-format__balken { display: block; height: 14px; border-radius: var(--radius-pill); background: var(--grain), oklch(90% 0.06 22); box-shadow: inset 0 0 0 1.5px var(--color-pfad-stochastik-deep); overflow: hidden; }
+.fit-format__richtig { display: block; height: 100%; background: var(--color-mint); box-shadow: inset -1.5px 0 0 var(--color-pfad-integral-deep); }
+.fit-format__zahl { display: grid; font-size: var(--text-sm); text-align: right; }
+.fit-format__quote { white-space: nowrap; }
+.fit-format__zahl .num { font-weight: 600; font-size: var(--text-md); }
+.fit-format__n { font-size: var(--text-xs); color: var(--color-muted); }
+.fit-formate--klein .fit-format { grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr) minmax(6rem, auto); gap: var(--space-sm); }
+.fit-formate--klein .fit-format__balken { height: 10px; }
+
+/* ---------- Themen je Abschnitt ---------- */
+.fit-themen { scroll-margin-top: 90px; }
+.fit-themen__titel { max-width: none; display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-stock); background: var(--grain), var(--f); color: var(--f-ink); box-shadow: 0 4px 0 0 var(--f-deep); margin-bottom: 4px; }
+.fit-einheiten { display: grid; margin: 0; padding: 0; list-style: none; border-radius: var(--radius-card); background: var(--color-card); box-shadow: inset 0 0 0 2px var(--color-rule); }
+.fit-einheit + .fit-einheit { border-top: var(--rule-hair) solid var(--color-rule); }
+.fit-einheit__kopf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5rem, 11rem) 9.5rem; gap: var(--space-md); align-items: center; padding: var(--space-md) var(--space-lg); cursor: pointer; list-style: none; }
+.fit-einheit__kopf::-webkit-details-marker { display: none; }
+.fit-einheit__kopf:hover .fit-einheit__titel { text-decoration: underline; text-decoration-color: var(--f); text-decoration-thickness: 2px; }
+.fit-einheit__titel { font-weight: 600; }
+.fit-einheit__titel::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.6em; border-right: 2px solid var(--color-muted); border-bottom: 2px solid var(--color-muted); transform: rotate(-45deg) translateY(-2px); transition: transform var(--dur-short) var(--ease-out); }
+details[open] > .fit-einheit__kopf .fit-einheit__titel::before { transform: rotate(45deg) translateY(-3px); }
+.fit-einheit__wert { white-space: nowrap; display: flex; justify-content: flex-end; align-items: center; gap: var(--space-xs); }
+.fit-einheit__wert .num { font-weight: 600; }
+.fit-balken { display: block; height: 10px; border-radius: var(--radius-pill); background: var(--color-paper-3); overflow: hidden; }
+.fit-balken__wert { display: block; height: 100%; border-radius: inherit; background: var(--s); box-shadow: inset 0 -2.5px 0 var(--s-deep); }
+.fit-einheit__inhalt { display: grid; gap: var(--space-sm); padding: 0 var(--space-lg) var(--space-lg); }
+.fit-einheit__inhalt h4 { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-xs); }
+.fit-einheit__zahlen { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); margin: 0; }
+.fit-einheit__zahlen dt { font-size: var(--text-xs); color: var(--color-muted); }
+.fit-einheit__zahlen dd { margin: 0; font-weight: 600; }
+
+.fit-erklaerung { font-size: var(--text-sm); color: var(--color-ink-2); }
+.fit-erklaerung summary { cursor: pointer; font-weight: 600; color: var(--color-muted); }
+.fit-erklaerung ul { margin: var(--space-sm) 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
+
+/* ---------- Karte auf der Startseite ---------- */
+.fit-mini { display: grid; gap: var(--space-sm); }
+.fit-mini__kopf { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); flex-wrap: wrap; }
+.fit-mini__kopf h2 { margin-bottom: 0; }
+.fit-mini__gesamt { display: flex; align-items: baseline; gap: 2px; }
+.fit-mini__zahl { font: 600 var(--text-2xl)/1 var(--font-display); }
+.fit-mini__prozent { color: var(--color-muted); margin-right: var(--space-xs); }
+.fit-mini__abschnitte { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
+.fit-mini__abschnitte li { display: grid; gap: 4px; }
+.fit-mini__name { font-size: var(--text-xs); font-weight: 600; color: var(--color-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fit-mini__wert { font-size: var(--text-xs); color: var(--color-muted); }
+.fit-mini__tipp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--space-xs); margin-top: var(--space-2xs); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
+.fit-mini__tipp-art { color: var(--color-muted); }
+.fit-mini__tipp a { font-weight: 600; color: var(--color-ink); text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+.fit-mini__tipp-grund { color: var(--color-muted); font-size: var(--text-xs); }
+
+@media (max-width: 48rem) {
+  .fit-gesamt { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-lg); }
+  .fit-gesamt__tacho { max-width: 16rem; justify-self: center; width: 100%; }
+  .fit-format, .fit-formate--klein .fit-format { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--space-sm); }
+  .fit-format__balken { grid-column: 1 / -1; grid-row: 2; }
+  .fit-einheit__kopf { grid-template-columns: minmax(0, 1fr) auto; gap: 6px var(--space-sm); padding: var(--space-md); }
+  .fit-einheit__kopf .fit-balken { grid-column: 1 / -1; grid-row: 2; }
+  .fit-einheit__inhalt { padding: 0 var(--space-md) var(--space-md); }
+  .fit-mini__abschnitte { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fit-tacho__wert, .fit-abschnitt__balken > span, .fit-einheit__titel::before { transition: none; }
+}

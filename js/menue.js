@@ -416,6 +416,7 @@
             wochePlatz
           ])
         ]),
+        window.MatheFitness ? window.MatheFitness.startKarte() : null,
         bossPlatz,
         el("div", { class: "start__raster start__raster--zwei" }, [ligaPlatz, duellPlatz]),
         aktivitaetPlatz
