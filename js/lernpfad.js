@@ -583,6 +583,7 @@
         const richtig = a.typ === "mc" ? wert === a.richtig : Math.abs(wert - a.loesung) <= (a.toleranz || 0.001);
         const xp = richtig ? M.XP[a.typ] || 10 : 0;
         ergebnisse.push({ richtig: richtig, xp: xp });
+        document.dispatchEvent(new CustomEvent("mv:aufgabe", { detail: { einheit: einheit.id, format: a.typ, quelle: lektion.typ === "test" ? "test" : "uebung", richtig: richtig } }));
         form_.querySelectorAll("input, .vorzeichen").forEach(function (i) { i.disabled = true; });
         pruefen.disabled = true;
         if (tipp.disabled === false) tipp.disabled = true;
@@ -762,6 +763,7 @@
     // Für Hauptmenü und Feed (js/menue.js, js/feed.js)
     einheiten: einheiten,
     anteil: anteil,
+    stand: stand,
     kartenInhalt: kartenInhalt,
     onlineHolen: onlineHolen,
     naechste: function () {
