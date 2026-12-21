@@ -362,6 +362,7 @@
       if (window.MatheErfolge.route(h)) return;
     }
     if (window.MatheProfil && window.MatheProfil.route(h)) return;
+    if (window.MatheFitness && window.MatheFitness.route(h)) return;
     if (window.MatheVideos && window.MatheVideos.route(h)) return;
     if (window.MatheMenue && window.MatheMenue.route(h)) return;
     if (window.MatheFeed && window.MatheFeed.route(h)) return;
@@ -387,6 +388,7 @@
     if (window.MatheShorts) window.MatheShorts.abgemeldet();
     if (window.MatheShop) window.MatheShop.abgemeldet();
     if (window.MatheErfolge) window.MatheErfolge.abgemeldet();
+    if (window.MatheFitness) window.MatheFitness.abgemeldet();
     nutzer = null;
     stand = leer();
     xpAktualisieren();
