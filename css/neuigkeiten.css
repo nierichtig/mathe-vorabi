@@ -1,0 +1,23 @@
+/* „Was ist neu“ (js/neuigkeiten.js) */
+.dialog--neues { border-top: 0; border-radius: var(--radius-card); }
+.dialog--neues h2:focus { outline: none; }
+.neues { display: grid; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
+.neues__link { --f: var(--color-paper-2); --f-ink: var(--color-ink); display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-md); align-items: start; padding: var(--space-md); border-radius: var(--radius-stock); box-shadow: inset 0 0 0 2px var(--color-rule); color: var(--color-ink-2); text-decoration: none; transition: background-color var(--dur-micro) var(--ease-snap); }
+.neues__link:hover { background: var(--color-paper-2); }
+.neues__link:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.neues__link[data-farbe="analysis"] { --f: var(--color-pfad-analysis); --f-ink: var(--color-pfad-analysis-ink); }
+.neues__link[data-farbe="geometrie"] { --f: var(--color-sand); }
+.neues__link[data-farbe="akzent"] { --f: var(--color-accent); }
+.neues__link[data-farbe="integral"] { --f: var(--color-mint); }
+.neues__link[data-farbe="stochastik"] { --f: var(--color-accent-3); }
+.neues__bild { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--grain), var(--f); color: var(--f-ink); }
+.neues__bild .symbol { width: 28px; height: 28px; fill: currentColor; }
+.neues__text { display: grid; gap: var(--space-2xs); line-height: 1.45; }
+.neues__text strong { font: 600 var(--text-lg)/1.2 var(--font-display); color: var(--color-ink); }
+@media (max-width: 40rem) {
+  .dialog--neues { padding: var(--space-md); }
+  .neues__link { grid-template-columns: 48px minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-sm); }
+  .neues__bild { width: 48px; height: 48px; }
+  .dialog--neues .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .neues__link { transition: none; } }
