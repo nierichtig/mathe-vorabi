@@ -1,13 +1,17 @@
 // „Was ist neu“: zeigt neue Funktionen einmal pro Person und Gerät, sobald die Startseite offen ist.
-// Neue Meldung: oben in NEUES eintragen. id nie ändern oder wiederverwenden, sie merkt sich „schon gesehen“.
-//   da: zeigt den Eintrag erst, wenn die Funktion wirklich geladen ist.
-//   symbol: Name aus SYMBOLE in js/menue.js, farbe wie beim Schnellzugriff auf der Startseite.
+// Jedes neue Feature bekommt hier einen Eintrag, ganz oben in NEUES. Das Fenster geht dann von selbst wieder auf
+// und zeigt jeder Person nur, was sie noch nicht gesehen hat (höchstens die MAX neuesten).
+//   id: neu und eindeutig, danach nie ändern. Sie merkt sich „schon gesehen“.
+//   titel, text: Name und ein bis drei kurze Sätze. href: Adresse der Funktion.
+//   symbol: Name aus SYMBOLE in js/menue.js. farbe: analysis, geometrie, akzent, integral oder stochastik.
+//   da (optional): Funktion, die erst true liefert, wenn das Feature geladen ist. Nur nötig, wenn es in einem anderen PR steckt.
 (function () {
   "use strict";
 
   const K = function () { return window.MatheKern; };
   const SPEICHER = "mathe-vorabi-neues-v1";
   const WARTEN = 700;
+  const MAX = 4;
 
   const NEUES = [
     {
@@ -30,7 +34,7 @@
   }
   function offen() {
     const alle = lesen().concat(gesehen[key()] || []);
-    return NEUES.filter(function (n) { return n.da() && alle.indexOf(n.id) < 0; });
+    return NEUES.filter(function (n) { return (!n.da || n.da()) && alle.indexOf(n.id) < 0; });
   }
   function merken(liste) {
     const alle = lesen().concat(gesehen[key()] || [], liste.map(function (n) { return n.id; }));
@@ -43,7 +47,7 @@
     const el = K().el;
     const zu = el("button", { class: "btn btn--primary", type: "button", text: "Alles klar", onclick: function () { dlg.close(); } });
     const dlg = window.MatheShop.fenster("Was ist neu?", [
-      el("ul", { class: "neues" }, liste.map(function (n) {
+      el("ul", { class: "neues" }, liste.slice(0, MAX).map(function (n) {
         return el("li", null, [el("a", { class: "neues__link", href: n.href, "data-farbe": n.farbe, onclick: function () { dlg.close(); } }, [
           el("span", { class: "neues__bild" }, [window.MatheMenue.symbol(n.symbol)]),
           el("span", { class: "neues__text" }, [el("strong", { text: n.titel }), el("span", { text: n.text })])
