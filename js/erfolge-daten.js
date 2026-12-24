@@ -47,6 +47,7 @@ window.ERFOLGE = {
     { id: "stochastik", kat: "lernen", name: "Stochastik komplett", text: "Schließe alle Einheiten der Stochastik ab.", metrik: "abschnitt_stochastik", schwelle: 7, schwer: "schwer", icon: "glocke" },
     { id: "abiturreif", kat: "lernen", name: "Abiturreif", text: "Schließe alle 28 Einheiten ab.", metrik: "einheiten", schwelle: 28, schwer: "schwer", icon: "hut" },
     { id: "testsieger", kat: "lernen", name: "Testsieger", text: "Bestehe alle 28 Einheitentests ohne Fehler.", metrik: "tests_perfekt", schwelle: 28, schwer: "schwer", icon: "schildhaken" },
+    { id: "generalprobe", kat: "lernen", name: "Generalprobe", text: "Schreib ein volles Probeabitur ohne Pause und hol mindestens 5 Notenpunkte.", metrik: "probeabi", schwelle: 1, schwer: "schwer", icon: "hut" },
     { id: "marathon", kat: "lernen", name: "Marathon", text: "Sammle 1.000 XP an einem Tag.", metrik: "tag_xp", schwelle: 1000, schwer: "schwer", icon: "stoppuhr" },
 
     // ---------- Duelle ----------

@@ -157,6 +157,7 @@
     const shorts = lesen("mathe-vorabi-shorts-v1", {});
     m.shorts = Object.keys(shorts).filter(function (id) { return shorts[id] && shorts[id].fertig; }).length;
     m.shorts_alle = (window.SHORTS || []).length && (window.SHORTS || []).every(function (x) { return shorts[x.id] && shorts[x.id].fertig; }) ? 1 : 0;
+    m.probeabi = window.MatheProbeabi ? window.MatheProbeabi.generalproben() : 0;
     m.profilbild = s.avatarDaten || s.avatarPfad ? 1 : 0;
     return m;
   }

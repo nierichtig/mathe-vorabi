@@ -21,6 +21,7 @@
     mc: { name: "Ankreuzen", gewicht: 0.8 },
     zahl: { name: "Zahl ausrechnen", gewicht: 1.2 },
     term: { name: "Term eingeben", gewicht: 1.3 },
+    begruendung: { name: "Begründen und skizzieren", gewicht: 1 },
     gemischt: { name: "Gemischt", gewicht: 1 }
   };
   // Quelle: wo die Aufgabe gelöst wurde.
@@ -30,6 +31,7 @@
     feed: { name: "Feed", gewicht: 0.9 },
     duell: { name: "Duell", gewicht: 0.9 },
     speedrun: { name: "Speedrun", gewicht: 1 },
+    probeabi: { name: "Probeabitur", gewicht: 1.6 },
     iqb: { name: "IQB-Aufgabe", gewicht: 1.6 },
     frueher: { name: "Lernpfad, ältere Runden", gewicht: 1 }
   };

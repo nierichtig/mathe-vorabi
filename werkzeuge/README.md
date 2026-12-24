@@ -23,6 +23,10 @@ Das Skript prüft dabei: eindeutige IDs, gültiges `thema`, MC-Index, Zahlen-Lö
 - Aufgaben wie in `js/aufgaben.js`: `mc` (`frage`, `optionen`, `richtig` als Index, `weg`) oder `zahl` (`frage`, `loesung`, `toleranz`, `weg`). Die richtige MC-Option steht oft an erster Stelle, die App muss die Optionen also mischen.
 - Lektions-IDs nicht umbenennen, der Fortschritt hängt daran.
 
+## Probeabitur
+
+Die Prüfungen stehen direkt in `js/probeabi-daten.js`, der Aufbau ist dort oben erklärt. Nach jeder Änderung `node werkzeuge/probeabi-test.js` laufen lassen: Es prüft die BE-Summen und rechnet jedes Ergebnis unabhängig nach. Für neue Teilaufgaben gehört dort eine Vergleichsrechnung in `SOLL`.
+
 ## Korrekturlesen
 
 `werkzeuge/vorschau.html` (über einen lokalen Webserver öffnen, z. B. `python3 -m http.server` im Repo) zeigt alle Karten und Aufgaben mit Lösung untereinander.

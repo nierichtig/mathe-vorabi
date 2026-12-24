@@ -105,6 +105,13 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 2. Den kompletten Inhalt von `supabase/19-rechner-speedrun.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
    Danach speichert der Speedrun im Rechner (#rechner-speedrun) die Zeiten und zeigt die Kurs-Bestenliste. Ohne das Skript läuft der Rechner trotzdem, nur die Bestenliste fehlt.
 
+## 2s. Probeabitur
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/21-probeabi.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Danach gibt das Probeabitur (#probeabi) XP (3 pro BE, dieselbe Prüfung einmal in 7 Tagen), das Achievement „Generalprobe“ und die freiwillige Kurs-Bestenliste.
+   Ohne das Skript läuft die Prüfung trotzdem, mit Korrektur und Notenpunkten, aber ohne XP und Bestenliste.
+   Die Aufgaben prüft `node werkzeuge/probeabi-test.js` (rechnet jedes Ergebnis unabhängig nach).
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.

@@ -16,7 +16,7 @@ const METRIKEN = [
   "feed_richtig", "feed_minuten", "nachrichten", "kommentare", "likes", "geteilt", "profilbild",
   "karten", "gs_verdient", "kaeufe", "ausgeruestet", "tausch", "geschenkt", "fraktal_stufe", "fraktal_gold", "karten_legendaer",
   "nachteule", "frueh", "neujahr", "remis", "duell_knapp", "rache", "tag_314", "lektion_versuche", "meme_likes",
-  "shorts", "shorts_alle"
+  "shorts", "shorts_alle", "probeabi"
 ];
 const q = (s) => "'" + String(s).replace(/'/g, "''") + "'";
 const ids = new Set();
@@ -98,6 +98,26 @@ for (const name of ["09-erfolge.sql", "12-neue-inhalte.sql", "13-shorts-teilen.s
   const neu = alt.replace(/-- SHORTS-ANFANG[\s\S]*?-- SHORTS-ENDE/, () => shortsBlock)
     .replace(/-- METRIKEN-ANFANG[\s\S]*?-- METRIKEN-ENDE/, () => metrikBlock);
   fs.writeFileSync(datei, neu);
+
+  // 21-probeabi.sql: dieselbe Funktion plus Probeabitur, dazu die Katalogzeile (13 kennt die Tabelle noch nicht).
+  const einzug = m[0].match(videoZeile)[1];
+  const funktion21 = funktion.replace(videoZeile, (z) => z +
+    `${einzug}'probeabi', (select count(*) from public.probeabi_versuche v where v.user_id = p_user and v.art = 'voll' and v.beendet_am is not null and not v.pausiert and v.be >= 45),\n`);
+  const zeile = zeilen.find((z) => z.includes("'probeabi'"));
+  if (!zeile) throw new Error("Achievement zum Probeabitur fehlt");
+  const block21 = [
+    "-- PROBEABI-ANFANG (erzeugt von werkzeuge/erfolge-sql.js, nicht von Hand ändern)",
+    "insert into public.erfolge_katalog (erfolg, stufe, metrik, schwelle, belohnung, badge) values",
+    zeile,
+    "on conflict (erfolg, stufe) do update set metrik = excluded.metrik, schwelle = excluded.schwelle, belohnung = excluded.belohnung, badge = excluded.badge;",
+    "",
+    funktion21.trimEnd(),
+    "revoke execute on function public.erfolg_metriken(uuid) from public, anon, authenticated;",
+    "-- PROBEABI-ENDE"
+  ].join("\n");
+  const datei21 = path.join(__dirname, "..", "supabase", "21-probeabi.sql");
+  const alt21 = fs.readFileSync(datei21, "utf8");
+  fs.writeFileSync(datei21, alt21.replace(/-- PROBEABI-ANFANG[\s\S]*?-- PROBEABI-ENDE/, () => block21));
   console.log(`${shorts.length} Shorts in 13-shorts-teilen.sql geschrieben.`);
 }
 console.log(`${E.liste.length} Achievements, ${zeilen.length} Katalogzeilen, ${lektionen.length} Lektionen geschrieben.`);

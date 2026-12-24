@@ -942,6 +942,20 @@
     dlg.showModal();
     r.fokus();
   }
+  // Graph als Fenster (Probeabitur, Teil B)
+  function graphOeffnen() {
+    const el = K().el, g = graphBauen();
+    const dlg = el("dialog", { class: "tr-dialog tr-dialog--graph", "aria-labelledby": "tr-graph-titel" }, [
+      el("div", { class: "tr-dialog__kopf" }, [
+        el("h2", { id: "tr-graph-titel", text: "Graph" }),
+        el("button", { type: "button", class: "btn btn--quiet btn--klein", text: "Schließen", onclick: function () { dlg.close(); } })
+      ]),
+      g.knoten
+    ]);
+    dlg.addEventListener("close", function () { dlg.remove(); });
+    document.body.append(dlg);
+    dlg.showModal();
+  }
   window.addEventListener("hashchange", hilfeAktualisieren);
   document.addEventListener("DOMContentLoaded", function () { setTimeout(hilfeAktualisieren, 0); });
 
@@ -962,6 +976,7 @@
     route: route,
     // Für andere Bereiche: Rechner als Fenster öffnen, optional mit Befehlsvorschlägen (Namen aus dem Katalog)
     oeffnen: function (vorschlaege) { hilfeOeffnen(vorschlaege || []); },
+    graphOeffnen: graphOeffnen,
     passendeBefehle: passendeBefehle
   };
 })();
