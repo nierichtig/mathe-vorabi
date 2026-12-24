@@ -111,6 +111,13 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
    Danach kommen falsch gelöste Aufgaben aus Lernpfad, Feed und Duellen nach 1, 3 und 7 Tagen wieder (#fehlerkiste), auf allen Geräten und mit XP
    (5 pro richtiger Aufgabe, für höchstens 20 Aufgaben am Tag). Ohne das Skript bleibt die Kiste auf dem Gerät und gibt keine XP.
 
+## 2s. Probeabitur
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/21-probeabi.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Danach gibt das Probeabitur (#probeabi) XP (3 pro BE, dieselbe Prüfung einmal in 7 Tagen), das Achievement „Generalprobe“ und die freiwillige Kurs-Bestenliste.
+   Ohne das Skript läuft die Prüfung trotzdem, mit Korrektur und Notenpunkten, aber ohne XP und Bestenliste.
+   Die Aufgaben prüft `node werkzeuge/probeabi-test.js` (rechnet jedes Ergebnis unabhängig nach).
+
 ## 3. Kursliste füllen
 1. Links **Table Editor**, dann Tabelle **kurs_mitglieder**.
 2. Mit **Insert row** jede E-Mail-Adresse aus dem Kurs eintragen, **klein geschrieben**, deine eigene auch.

@@ -370,6 +370,10 @@
     if (window.MatheMenue && window.MatheMenue.route(h)) return;
     if (window.MatheFeed && window.MatheFeed.route(h)) return;
     if (window.MatheErklaeren && window.MatheErklaeren.route(h)) return;
+    if (window.MatheProbeabi) {
+      if (window.MatheProbeabi.route(h)) return;
+      if (/^rechner/.test(h) && window.MatheProbeabi.rechnerGesperrt()) return window.MatheProbeabi.ansichtGesperrt();
+    }
     if (window.MatheRechner && window.MatheRechner.route(h)) return;
     if (window.MatheSpeedrun && window.MatheSpeedrun.route(h)) return;
     if (window.Lernpfad && window.Lernpfad.route(h)) return;
@@ -395,6 +399,7 @@
     if (window.MatheFitness) window.MatheFitness.abgemeldet();
     if (window.MatheFehlerkiste) window.MatheFehlerkiste.abgemeldet();
     if (window.MatheSpeedrun) window.MatheSpeedrun.abgemeldet();
+    if (window.MatheProbeabi) window.MatheProbeabi.abgemeldet();
     nutzer = null;
     stand = leer();
     xpAktualisieren();

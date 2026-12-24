@@ -143,6 +143,7 @@
 body:not(.im-fokus) .tr-hilfe-knopf { bottom: calc(var(--space-md) + env(safe-area-inset-bottom)); }
 
 .tr-dialog { width: min(40rem, calc(100vw - 2 * var(--space-md))); max-height: calc(100dvh - 2 * var(--space-md)); padding: var(--space-lg); border: 0; border-radius: var(--radius-card); background: var(--grain), var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-card); }
+.tr-dialog--graph { width: min(64rem, calc(100vw - 2 * var(--space-md))); }
 .tr-dialog::backdrop { background: color-mix(in oklab, var(--color-ink) 45%, transparent); }
 .tr-dialog h2 { font-size: var(--text-xl); }
 .tr-dialog__kopf { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); margin-bottom: var(--space-sm); }
