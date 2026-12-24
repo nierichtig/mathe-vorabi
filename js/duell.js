@@ -579,7 +579,7 @@
         const richtig = antwort === a.richtig;
         merk.ergebnisse.push(richtig);
         merkSichern(key, merk);
-        document.dispatchEvent(new CustomEvent("mv:aufgabe", { detail: { einheit: runde.kategorie, format: "mc", quelle: "duell", richtig: richtig } }));
+        document.dispatchEvent(new CustomEvent("mv:aufgabe", { detail: { einheit: runde.kategorie, aufgabe: runde.fragen[i], format: "mc", quelle: "duell", richtig: richtig } }));
         form.querySelectorAll("input").forEach(function (x) { x.disabled = true; });
         form.querySelectorAll(".option").forEach(function (l) {
           const v = Number(l.querySelector("input").value);

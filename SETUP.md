@@ -105,6 +105,12 @@ Dauer: etwa 15 Minuten. Du brauchst nur einen Browser.
 2. Den kompletten Inhalt von `supabase/19-rechner-speedrun.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
    Danach speichert der Speedrun im Rechner (#rechner-speedrun) die Zeiten und zeigt die Kurs-Bestenliste. Ohne das Skript läuft der Rechner trotzdem, nur die Bestenliste fehlt.
 
+## 2r. Fehlerkiste
+1. Wieder **SQL Editor > New query**.
+2. Den kompletten Inhalt von `supabase/20-fehlerkiste.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.
+   Danach kommen falsch gelöste Aufgaben aus Lernpfad, Feed und Duellen nach 1, 3 und 7 Tagen wieder (#fehlerkiste), auf allen Geräten und mit XP
+   (5 pro richtiger Aufgabe, für höchstens 20 Aufgaben am Tag). Ohne das Skript bleibt die Kiste auf dem Gerät und gibt keine XP.
+
 ## 2s. Probeabitur
 1. Wieder **SQL Editor > New query**.
 2. Den kompletten Inhalt von `supabase/21-probeabi.sql` einfügen und **Run** drücken. Es muss „Success“ erscheinen.

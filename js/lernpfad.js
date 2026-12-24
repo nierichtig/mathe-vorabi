@@ -441,6 +441,92 @@
     return teile;
   }
 
+  // ---------- Aufgabe: Formular und Rückmeldung (auch für js/fehlerkiste.js) ----------
+  // Liefert { knoten, pruefen (Knopf für den Fuß), melden(text), beiAntwort(fn(richtig)), fokus() }.
+  function aufgabenFormular(a) {
+    const M = A(), el = M.el;
+    let lesen, fertig = null;
+    const form_ = el("form", { class: "aufgabe", id: "aufgabe-form", novalidate: "" });
+    const hilfe = el("p", { class: "feld__hilfe", id: "aufgabe-hilfe", "aria-live": "polite" });
+    const pruefen = el("button", { class: "btn btn--primary", type: "submit", form: "aufgabe-form", text: "Prüfen" });
+
+    if (a.typ === "mc") {
+      const reihenfolge = M.mischen(a.optionen.map(function (_, i) { return i; }));
+      form_.append(el("fieldset", { class: "kacheln" }, [el("legend", { class: "visually-hidden", text: "Antwort wählen" })].concat(reihenfolge.map(function (i, p) {
+        const r = el("input", { type: "radio", name: "antwort", value: String(i), id: "opt-" + p });
+        return el("label", { class: "kachel", for: "opt-" + p }, [r, el("span", { class: "kachel__taste", "aria-hidden": "true", text: String(p + 1) }), M.mathe(a.optionen[i], "span")]);
+      }))));
+      lesen = function () { const c = form_.querySelector("input:checked"); return c ? Number(c.value) : null; };
+    } else {
+      const input = el("input", { id: "antwort", name: "antwort", type: "text", inputmode: "decimal", autocomplete: "off", "aria-describedby": "aufgabe-hilfe" });
+      // Viele Handy-Zahlentastaturen haben kein Minus: eigene Taste, die das Vorzeichen wechselt.
+      const vorzeichen = el("button", { class: "btn btn--klein vorzeichen", type: "button", "aria-label": "Vorzeichen wechseln", text: "±", onclick: function () {
+        if (input.disabled) return;
+        const v = input.value.trim();
+        input.value = /^[-−–]/.test(v) ? v.replace(/^[-−–]\s*/, "") : "-" + v;
+        input.focus();
+      } });
+      form_.append(el("div", { class: "feld" }, [el("label", { for: "antwort", text: "Deine Antwort" }), el("div", { class: "feld__zeile" }, [vorzeichen, input])]));
+      lesen = function () {
+        const v = input.value.trim().replace(/\s/g, "").replace(/[−–]/g, "-").replace(",", ".");
+        if (v === "" || isNaN(Number(v))) return null;
+        return Number(v);
+      };
+    }
+    form_.append(hilfe);
+
+    function melden(text) { hilfe.textContent = text; hilfe.classList.add("ist-fehler"); }
+
+    form_.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (pruefen.disabled) return;
+      const wert = lesen();
+      if (wert == null) {
+        melden(a.typ === "mc" ? "Wähl eine Antwort aus." : "Gib eine Zahl ein, zum Beispiel 1,61.");
+        const erst = form_.querySelector("input"); if (erst) erst.focus();
+        return;
+      }
+      hilfe.textContent = "";
+      const richtig = a.typ === "mc" ? wert === a.richtig : Math.abs(wert - a.loesung) <= (a.toleranz || 0.001);
+      form_.querySelectorAll("input, .vorzeichen").forEach(function (i) { i.disabled = true; });
+      pruefen.disabled = true;
+      if (a.typ === "mc") {
+        form_.querySelectorAll(".kachel").forEach(function (k) {
+          const v = Number(k.querySelector("input").value);
+          if (v === a.richtig) k.classList.add("ist-richtig");
+          else if (v === wert) k.classList.add("ist-falsch");
+        });
+      } else {
+        form_.querySelector("input").setAttribute("aria-invalid", richtig ? "false" : "true");
+      }
+      if (fertig) fertig(richtig);
+    });
+
+    return {
+      knoten: form_, pruefen: pruefen, melden: melden,
+      beiAntwort: function (fn) { fertig = fn; },
+      fokus: function () { const erst = form_.querySelector("input"); if (erst && a.typ !== "mc") erst.focus({ preventScroll: true }); }
+    };
+  }
+
+  // Urteil, richtige Lösung, Lösungsweg und Teilen-Knopf als Liste von Knoten.
+  function urteilText(a, richtig, urteil, einheit) {
+    const M = A(), el = M.el;
+    const text = [el("p", { class: "urteil", role: "status", text: urteil })];
+    if (!richtig) {
+      const loesung = a.typ === "mc" ? a.optionen[a.richtig] : "$" + String(Math.round(a.loesung * 100) / 100).replace(".", ",") + "$";
+      text.push(el("p", { class: "urteil__loesung" }, ["Richtig ist ", M.mathe(loesung)]));
+    }
+    if (a.weg) {
+      const det = el("details", { class: "weg" }, [el("summary", { text: "Lösungsweg" })].concat(textBlock(a.weg)));
+      if (!richtig) det.open = true;
+      text.push(det);
+    }
+    const teilen = window.MatheSozial && window.MatheSozial.teilenKnopf(a, { titel: einheit.titel, id: einheit.id }, "btn btn--quiet btn--klein lektion__teilen");
+    if (teilen) text.push(teilen);
+    return text;
+  }
+
   // ---------- Ansicht: Lektion ----------
   function ansichtLektion(id) {
     const M = A(), el = M.el;
@@ -469,7 +555,7 @@
 
     const schritte = [];
     (lektion.karten || []).forEach(function (k) { schritte.push({ art: "karte", karte: k }); });
-    (lektion.aufgaben || []).forEach(function (a) { schritte.push({ art: "aufgabe", aufgabe: a }); });
+    (lektion.aufgaben || []).forEach(function (a, i) { schritte.push({ art: "aufgabe", aufgabe: a, id: lektion.id + ":" + i }); });
     const anzahlAufgaben = (lektion.aufgaben || []).length;
     const ergebnisse = [];
     let pos = 0;
@@ -495,7 +581,7 @@
       fortschritt();
       if (pos >= schritte.length) return abschluss();
       const s = schritte[pos];
-      if (s.art === "karte") zeigeKarte(s.karte); else zeigeAufgabe(s.aufgabe);
+      if (s.art === "karte") zeigeKarte(s.karte); else zeigeAufgabe(s.aufgabe, s.id);
       const h = buehne.querySelector("h1");
       if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
     }
@@ -525,106 +611,42 @@
       return t;
     }
 
-    function zeigeAufgabe(a) {
+    function zeigeAufgabe(a, aufgabenId) {
       const nr = ergebnisse.length + 1;
-      let lesen;
-      const form_ = el("form", { class: "aufgabe", novalidate: "" });
-      const hilfe = el("p", { class: "feld__hilfe", id: "aufgabe-hilfe", "aria-live": "polite" });
-      const kopf = [
+      const f = aufgabenFormular(a);
+      const frage = M.mathe(a.frage, "h1");
+      frage.className = "aufgabe__frage";
+      buehne.replaceChildren(
         el("p", { class: "lektion__art", text: (lektion.typ === "test" ? "Testaufgabe " : "Aufgabe ") + nr + " von " + anzahlAufgaben }),
-        M.mathe(a.frage, "h1")
-      ];
-      kopf[1].className = "aufgabe__frage";
-
-      if (a.typ === "mc") {
-        const reihenfolge = M.mischen(a.optionen.map(function (_, i) { return i; }));
-        const feld = el("fieldset", { class: "kacheln" }, [el("legend", { class: "visually-hidden", text: "Antwort wählen" })].concat(reihenfolge.map(function (i, p) {
-          const r = el("input", { type: "radio", name: "antwort", value: String(i), id: "opt-" + p });
-          return el("label", { class: "kachel", for: "opt-" + p }, [r, el("span", { class: "kachel__taste", "aria-hidden": "true", text: String(p + 1) }), M.mathe(a.optionen[i], "span")]);
-        })));
-        form_.append(feld);
-        lesen = function () { const c = form_.querySelector("input:checked"); return c ? Number(c.value) : null; };
-      } else {
-        const input = el("input", { id: "antwort", name: "antwort", type: "text", inputmode: "decimal", autocomplete: "off", "aria-describedby": "aufgabe-hilfe" });
-        // Viele Handy-Zahlentastaturen haben kein Minus: eigene Taste, die das Vorzeichen wechselt.
-        const vorzeichen = el("button", { class: "btn btn--klein vorzeichen", type: "button", "aria-label": "Vorzeichen wechseln", text: "±", onclick: function () {
-          if (input.disabled) return;
-          const v = input.value.trim();
-          input.value = /^[-−–]/.test(v) ? v.replace(/^[-−–]\s*/, "") : "-" + v;
-          input.focus();
-        } });
-        form_.append(el("div", { class: "feld" }, [el("label", { for: "antwort", text: "Deine Antwort" }), el("div", { class: "feld__zeile" }, [vorzeichen, input])]));
-        lesen = function () {
-          const v = input.value.trim().replace(/\s/g, "").replace(/[−–]/g, "-").replace(",", ".");
-          if (v === "" || isNaN(Number(v))) return null;
-          return Number(v);
-        };
-      }
-      form_.append(hilfe);
-      buehne.replaceChildren.apply(buehne, kopf.concat([form_]));
-
-      const pruefen = el("button", { class: "btn btn--primary", type: "submit", text: "Prüfen" });
-      pruefen.setAttribute("form", "aufgabe-form");
-      form_.id = "aufgabe-form";
+        frage, f.knoten
+      );
       // Tipp für Gedankenstriche (js/shop.js): erster Satz des Lösungswegs.
       const tipp = window.MatheShop && a.weg ? window.MatheShop.tippKnopf(function (fehler) {
-        if (fehler) { hilfe.textContent = fehler; hilfe.classList.add("ist-fehler"); return; }
-        kopf[1].after(el("div", { class: "lektion__tipp", role: "status" }, [el("strong", { text: "Tipp: " }), M.mathe(ersterSatz(a.weg))]));
+        if (fehler) { f.melden(fehler); return; }
+        frage.after(el("div", { class: "lektion__tipp", role: "status" }, [el("strong", { text: "Tipp: " }), M.mathe(ersterSatz(a.weg))]));
       }) : el("span");
-      fussSetzen([el("div", { class: "lektion__fuss-innen" }, [tipp, pruefen])]);
+      fussSetzen([el("div", { class: "lektion__fuss-innen" }, [tipp, f.pruefen])]);
 
-      form_.addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (pruefen.disabled) return;
-        const wert = lesen();
-        if (wert == null) {
-          hilfe.textContent = a.typ === "mc" ? "Wähl eine Antwort aus." : "Gib eine Zahl ein, zum Beispiel 1,61.";
-          hilfe.classList.add("ist-fehler");
-          const erst = form_.querySelector("input"); if (erst) erst.focus();
-          return;
-        }
-        hilfe.textContent = "";
-        const richtig = a.typ === "mc" ? wert === a.richtig : Math.abs(wert - a.loesung) <= (a.toleranz || 0.001);
+      f.beiAntwort(function (richtig) {
         const xp = richtig ? M.XP[a.typ] || 10 : 0;
         ergebnisse.push({ richtig: richtig, xp: xp });
-        document.dispatchEvent(new CustomEvent("mv:aufgabe", { detail: { einheit: einheit.id, format: a.typ, quelle: lektion.typ === "test" ? "test" : "uebung", richtig: richtig } }));
-        form_.querySelectorAll("input, .vorzeichen").forEach(function (i) { i.disabled = true; });
-        pruefen.disabled = true;
+        document.dispatchEvent(new CustomEvent("mv:aufgabe", { detail: { einheit: einheit.id, aufgabe: aufgabenId, format: a.typ, quelle: lektion.typ === "test" ? "test" : "uebung", richtig: richtig } }));
         if (tipp.disabled === false) tipp.disabled = true;
-        if (a.typ === "mc") {
-          form_.querySelectorAll(".kachel").forEach(function (k) {
-            const v = Number(k.querySelector("input").value);
-            if (v === a.richtig) k.classList.add("ist-richtig");
-            else if (v === wert) k.classList.add("ist-falsch");
-          });
-        } else {
-          form_.querySelector("input").setAttribute("aria-invalid", richtig ? "false" : "true");
-        }
         let restLeben = leben().anzahl;
         if (!richtig && mitLeben) { restLeben = lebenAbziehen(); lebenZahl.textContent = leben().unendlich ? "∞" : String(restLeben); }
         rueckmeldung(a, richtig, xp, restLeben);
       });
-
-      const erst = form_.querySelector("input");
-      if (erst && a.typ !== "mc") erst.focus({ preventScroll: true });
+      f.fokus();
     }
 
     function rueckmeldung(a, richtig, xp, restLeben) {
-      const loesung = a.typ === "mc" ? a.optionen[a.richtig] : String(Math.round(a.loesung * 100) / 100).replace(".", ",");
       const ende = mitLeben && restLeben === 0;
       const knopf = el("button", { class: "btn btn--primary", type: "button", text: ende ? "Lektion beenden" : "Weiter", onclick: function () {
         if (ende) return ohneLeben();
         pos++; zeige();
       } });
-      const text = [el("p", { class: "urteil", role: "status", text: richtig ? "Richtig" + (xp && !xpSperre ? ", +" + xp + " XP" : "") : ende ? "Keine Leben mehr" : "Nicht ganz" })];
-      if (!richtig) text.push(el("p", { class: "urteil__loesung" }, ["Richtig ist ", M.mathe(a.typ === "mc" ? loesung : "$" + loesung + "$")]));
-      if (a.weg) {
-        const det = el("details", { class: "weg" }, [el("summary", { text: "Lösungsweg" })].concat(textBlock(a.weg)));
-        if (!richtig) det.open = true;
-        text.push(det);
-      }
-      const teilen = window.MatheSozial && window.MatheSozial.teilenKnopf(a, { titel: einheit.titel, id: einheit.id }, "btn btn--quiet btn--klein lektion__teilen");
-      if (teilen) text.push(teilen);
+      const urteil = richtig ? "Richtig" + (xp && !xpSperre ? ", +" + xp + " XP" : "") : ende ? "Keine Leben mehr" : "Nicht ganz";
+      const text = urteilText(a, richtig, urteil, einheit);
       fussSetzen([el("div", { class: "lektion__fuss-innen" }, [el("div", { class: "urteil__text" }, text), knopf])], richtig ? "richtig" : "falsch");
       knopf.focus({ preventScroll: true });
     }
@@ -769,6 +791,10 @@
     anteil: anteil,
     stand: stand,
     kartenInhalt: kartenInhalt,
+    finden: finden,
+    form: form,
+    aufgabenFormular: aufgabenFormular,
+    urteilText: urteilText,
     onlineHolen: onlineHolen,
     naechste: function () {
       const n = naechsteLektion();

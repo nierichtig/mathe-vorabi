@@ -10,7 +10,7 @@
 
   // ---------- Leiste: welcher Tab zu welcher Seite gehört ----------
   const TAB_VON = {
-    start: "start", duelle: "start", rangliste: "start", liga: "start", boss: "start",
+    start: "start", duelle: "start", rangliste: "start", liga: "start", boss: "start", fehlerkiste: "start",
     lernen: "lernen", videos: "lernen", feed: "feed", rechner: "rechner", shop: "shop",
     profil: "profil", einstellungen: "profil", statistik: "profil", sammlung: "shop", tausch: "shop", erfolge: "profil"
   };
@@ -141,11 +141,12 @@
     speedrun: "M9 1.5h6v2H9Zm9.6 3.2 1.4-1.4 1.8 1.8-1.4 1.4ZM12 5a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm-1.2 3v5.6l4.3 2.6 1.1-1.8-3.2-1.9V8Z",
     probeabi: "M6 2h8.5L19 6.5V22H6Zm7.5 1.8V6.5h3.7ZM8.5 10.5v1.900h8v-1.900Zm0 3.600V16h8v-1.900Zm0 3.600v1.900h5v-1.900Z",
     erfolge: "M7 3h10v6a5 5 0 0 1-10 0Zm0 2H3.5c0 3.4 1.6 5.2 4 5.8M17 5h3.5c0 3.4-1.6 5.2-4 5.8M10.5 14h3v4h-3Zm-3 4h9v3h-9Z",
+    fehlerkiste: "M6.5 3h8v2h-6v5h-2Zm3.5 3.5h8V10h-8ZM2.5 11.5h19V21h-19ZM8 14.5v2.2h8v-2.2Z",
     abmelden: "M10 4H5v16h5v-2.5H7.5v-11H10Zm4.5 3 5 5-5 5-1.8-1.8 2-1.9H9v-2.6h5.7l-2-1.9Z"
   };
   function symbol(name, klasse) {
     const attrs = { d: SYMBOLE[name] };
-    if (name === "rechner" || name === "speedrun" || name === "probeabi") attrs["fill-rule"] = "evenodd";
+    if (name === "rechner" || name === "speedrun" || name === "probeabi" || name === "fehlerkiste") attrs["fill-rule"] = "evenodd";
     return svg("svg", { viewBox: "0 0 24 24", class: klasse || "symbol", "aria-hidden": "true" }, [svg("path", attrs)]);
   }
 
@@ -389,6 +390,7 @@
     const erfolgeZ = window.MatheErfolge && window.MatheErfolge.zusammenfassung();
     const schnell = [
       { href: "#duelle", symbol: "duelle", name: "Duelle", zahl: duellZahl, farbe: "analysis" },
+      { href: "#fehlerkiste", symbol: "fehlerkiste", name: "Fehlerkiste", farbe: "stochastik" },
       { href: "#rangliste", symbol: "rangliste", name: "Rangliste", farbe: "geometrie" },
       { href: "#rechner", symbol: "rechner", name: "Rechner", farbe: "akzent" },
       { href: "#probeabi", symbol: "probeabi", name: "Probeabi", farbe: "geometrie" },
@@ -405,6 +407,7 @@
         ]),
         window.MatheProbeabi ? window.MatheProbeabi.startKarte() : null,
         weiterPlatz,
+        window.MatheFehlerkiste ? window.MatheFehlerkiste.startKarte() : null,
         window.MatheTruhen ? window.MatheTruhen.startKarte() : null,
         el("nav", { class: "schnell", "aria-label": "Schnellzugriff" }, [el("ul", null, schnell.map(function (x) {
           return el("li", null, [el("a", { class: "schnell__link", href: x.href, "data-farbe": x.farbe, title: x.titel || x.name }, [

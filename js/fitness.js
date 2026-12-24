@@ -5,6 +5,7 @@
 // Antworten buchen, von überall:
 //   document.dispatchEvent(new CustomEvent("mv:aufgabe", { detail: { einheit: "ableitung", format: "zahl", quelle: "uebung", richtig: true } }));
 //   oder window.MatheFitness.buchen({ ... }) mit denselben Feldern.
+// aufgabe (optional) = "<lektionId>:<Nummer>" einer Lernpfad-Aufgabe: falsch gelöst landet sie in der Fehlerkiste (js/fehlerkiste.js).
 // einheit = id einer Lernpfad-Einheit (js/lernpfad-daten.js). format und quelle: siehe FORMATE und QUELLEN, neue Werte gehen auch.
 (function () {
   "use strict";
@@ -31,6 +32,7 @@
     feed: { name: "Feed", gewicht: 0.9 },
     duell: { name: "Duell", gewicht: 0.9 },
     speedrun: { name: "Speedrun", gewicht: 1 },
+    fehlerkiste: { name: "Fehlerkiste", gewicht: 1.1 },
     probeabi: { name: "Probeabitur", gewicht: 1.6 },
     iqb: { name: "IQB-Aufgabe", gewicht: 1.6 },
     frueher: { name: "Lernpfad, ältere Runden", gewicht: 1 }
