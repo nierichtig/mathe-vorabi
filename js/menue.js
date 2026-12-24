@@ -10,7 +10,7 @@
 
   // ---------- Leiste: welcher Tab zu welcher Seite gehört ----------
   const TAB_VON = {
-    start: "start", duelle: "start", rangliste: "start", liga: "start", boss: "start",
+    start: "start", duelle: "start", rangliste: "start", liga: "start", boss: "start", fehlerkiste: "start",
     lernen: "lernen", videos: "lernen", feed: "feed", rechner: "rechner", shop: "shop",
     profil: "profil", einstellungen: "profil", statistik: "profil", sammlung: "shop", tausch: "shop", erfolge: "profil"
   };
@@ -140,11 +140,12 @@
     rechner: "M7 2h10a2.5 2.5 0 0 1 2.5 2.5v15A2.5 2.5 0 0 1 17 22H7a2.5 2.5 0 0 1-2.5-2.5v-15A2.5 2.5 0 0 1 7 2Zm.5 2.5v4.5h9V4.5Zm0 7.5v2.4h2.4V12Zm3.3 0v2.4h2.4V12Zm3.3 0v2.4h2.4V12Zm-6.6 3.6V18h2.4v-2.4Zm3.3 0V18h2.4v-2.4Zm3.3 0V18h2.4v-2.4Z",
     speedrun: "M9 1.5h6v2H9Zm9.6 3.2 1.4-1.4 1.8 1.8-1.4 1.4ZM12 5a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm-1.2 3v5.6l4.3 2.6 1.1-1.8-3.2-1.9V8Z",
     erfolge: "M7 3h10v6a5 5 0 0 1-10 0Zm0 2H3.5c0 3.4 1.6 5.2 4 5.8M17 5h3.5c0 3.4-1.6 5.2-4 5.8M10.5 14h3v4h-3Zm-3 4h9v3h-9Z",
+    fehlerkiste: "M6.5 3h8v2h-6v5h-2Zm3.5 3.5h8V10h-8ZM2.5 11.5h19V21h-19ZM8 14.5v2.2h8v-2.2Z",
     abmelden: "M10 4H5v16h5v-2.5H7.5v-11H10Zm4.5 3 5 5-5 5-1.8-1.8 2-1.9H9v-2.6h5.7l-2-1.9Z"
   };
   function symbol(name, klasse) {
     const attrs = { d: SYMBOLE[name] };
-    if (name === "rechner" || name === "speedrun") attrs["fill-rule"] = "evenodd";
+    if (name === "rechner" || name === "speedrun" || name === "fehlerkiste") attrs["fill-rule"] = "evenodd";
     return svg("svg", { viewBox: "0 0 24 24", class: klasse || "symbol", "aria-hidden": "true" }, [svg("path", attrs)]);
   }
 
@@ -388,6 +389,7 @@
     const erfolgeZ = window.MatheErfolge && window.MatheErfolge.zusammenfassung();
     const schnell = [
       { href: "#duelle", symbol: "duelle", name: "Duelle", zahl: duellZahl, farbe: "analysis" },
+      { href: "#fehlerkiste", symbol: "fehlerkiste", name: "Fehlerkiste", farbe: "stochastik" },
       { href: "#rangliste", symbol: "rangliste", name: "Rangliste", farbe: "geometrie" },
       { href: "#rechner", symbol: "rechner", name: "Rechner", farbe: "akzent" },
       { href: "#speedrun", symbol: "speedrun", name: "Speedrun", farbe: "analysis" },
@@ -402,6 +404,7 @@
           el("div", { class: "start__chips" }, [zaehler, streakChip])
         ]),
         weiterPlatz,
+        window.MatheFehlerkiste ? window.MatheFehlerkiste.startKarte() : null,
         window.MatheTruhen ? window.MatheTruhen.startKarte() : null,
         el("nav", { class: "schnell", "aria-label": "Schnellzugriff" }, [el("ul", null, schnell.map(function (x) {
           return el("li", null, [el("a", { class: "schnell__link", href: x.href, "data-farbe": x.farbe, title: x.titel || x.name }, [

@@ -1,0 +1,73 @@
+/* Fehlerkiste (js/fehlerkiste.js): Karteikasten mit drei Fächern, Liste, Karte auf der Startseite. */
+
+.fk-seite, .fk-seite__inhalt { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); max-width: 46rem; }
+.fk-seite__inhalt { gap: var(--space-lg); }
+
+/* ---------- Karteikasten ---------- */
+.fk-buehne { display: grid; gap: var(--space-lg); justify-items: start; margin-bottom: var(--space-md); }
+.fk-kasten {
+  --k: var(--color-kraft); --k-deep: oklch(44% 0.07 55);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; margin: 0 0 8px; padding: 0; list-style: none;
+  border-radius: 6px 6px var(--radius-stock) var(--radius-stock); box-shadow: 0 8px 0 0 var(--k-deep);
+}
+.fk-fach { display: grid; grid-template-rows: 108px auto; min-width: 0; }
+.fk-fach + .fk-fach .fk-fach__front { border-left: 2px solid var(--k-deep); }
+.fk-fach__zettel { position: relative; display: block; margin-inline: 14%; overflow: hidden; }
+/* Jeder Zettel ist eine Aufgabe, der Reiter trägt die Farbe des Abschnitts. Heute fällige ragen heraus. */
+.fk-zettel {
+  position: absolute; inset-inline: calc(var(--i) * 1.6%); bottom: calc(var(--i) * 9px - 80px); height: 112px;
+  border-radius: 8px 8px 0 0; background: var(--color-card);
+  border: 2px solid var(--color-rule-2); border-top: 5px solid var(--f, var(--color-rule-2)); border-bottom: 0;
+}
+.fk-zettel.ist-dran { bottom: calc(var(--i) * 9px - 56px); }
+.fk-fach__front { position: relative; display: grid; gap: 2px; padding: var(--space-md) var(--space-md) var(--space-lg); background: var(--grain), var(--k); color: var(--color-ink); text-align: center; }
+.fk-fach:first-child .fk-fach__front { border-bottom-left-radius: var(--radius-stock); }
+.fk-fach:last-child .fk-fach__front { border-bottom-right-radius: var(--radius-stock); }
+.fk-fach__zahl { font: 600 var(--text-3xl)/1 var(--font-display); }
+.fk-fach__name { font-size: var(--text-sm); font-weight: 600; }
+
+.fk-buehne__text { display: grid; gap: var(--space-sm); justify-items: start; }
+.fk-buehne__titel { font: 600 var(--text-2xl)/1.2 var(--font-display); }
+.fk-buehne__unter { color: var(--color-ink-2); max-width: 46ch; }
+.fk-geschafft { font-weight: 600; color: var(--color-mint-deep); }
+
+/* ---------- Liste nach Tagen ---------- */
+.fk-gruppe__titel { display: flex; align-items: baseline; gap: var(--space-xs); padding-block: var(--space-xs); cursor: pointer; list-style: none; border-radius: 6px; }
+.fk-gruppe__titel::-webkit-details-marker { display: none; }
+.fk-gruppe__titel::before { content: ""; width: 0.5em; height: 0.5em; margin-right: 4px; border-right: 2px solid var(--color-muted); border-bottom: 2px solid var(--color-muted); transform: rotate(-45deg) translateY(-2px); }
+.fk-gruppe[open] > .fk-gruppe__titel::before { transform: rotate(45deg) translateY(-3px); }
+.fk-gruppe__titel:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.fk-gruppe__titel h2 { font-size: var(--text-lg); }
+.fk-gruppe__titel .num { color: var(--color-muted); }
+.fk-liste { display: grid; margin: var(--space-xs) 0 0; padding: 0; list-style: none; border-radius: var(--radius-card); background: var(--color-card); box-shadow: inset 0 0 0 2px var(--color-rule); }
+.fk-eintrag { display: grid; gap: var(--space-2xs); min-width: 0; padding: var(--space-md) var(--space-lg); }
+.fk-eintrag + .fk-eintrag { border-top: var(--rule-hair) solid var(--color-rule); }
+.fk-eintrag__frage { overflow-x: auto; overflow-y: hidden; }
+.fk-eintrag__meta { display: flex; flex-wrap: wrap; gap: 2px var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+.fk-eintrag__meta a { color: var(--color-ink-2); text-decoration-color: var(--f); text-decoration-thickness: 2px; }
+
+/* ---------- Karte auf der Startseite ---------- */
+.start__fehlerkiste:empty { display: none; }
+.fk-banner {
+  --edge: 5px; display: flex; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card);
+  background: var(--grain), var(--color-card); color: var(--color-ink); text-decoration: none;
+  box-shadow: inset 0 0 0 2px var(--color-rule), 0 var(--edge) 0 0 var(--color-edge); margin-bottom: var(--edge);
+  transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap);
+}
+.fk-banner:hover { --edge: 7px; translate: 0 -2px; }
+.fk-banner:active { --edge: 1px; translate: 0 4px; }
+.fk-banner:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.fk-banner__bild { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--grain), var(--color-pfad-stochastik); color: var(--color-pfad-stochastik-ink); }
+.fk-banner__bild .symbol { width: 28px; height: 28px; fill: currentColor; }
+.fk-banner__text { display: grid; gap: 2px; flex: 1; }
+.fk-banner__text strong { font: 600 var(--text-lg)/1.2 var(--font-display); }
+.fk-banner__text span { font-size: var(--text-sm); color: var(--color-ink-2); }
+.fk-banner__knopf { pointer-events: none; }
+
+@media (max-width: 40rem) {
+  .fk-fach { grid-template-rows: 104px auto; }
+  .fk-fach__front { padding: var(--space-sm) var(--space-2xs) var(--space-md); }
+  .fk-buehne__text, .fk-buehne__text .btn { width: 100%; }
+  .fk-eintrag { padding: var(--space-md); }
+}
+@media (prefers-reduced-motion: reduce) { .fk-banner { transition: none; } }
