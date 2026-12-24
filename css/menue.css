@@ -303,7 +303,7 @@ body.im-fokus .topbar { margin-left: 0; padding-left: 0; }
 }
 @media (max-width: 40rem) {
   .start__heute { grid-template-columns: minmax(0, 1fr); }
-  .schnell ul { gap: var(--space-sm) var(--space-2xs); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .schnell ul { gap: var(--space-sm) var(--space-2xs); grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .schnell__kreis { width: 54px; height: 54px; }
   .schnell__kreis .symbol { width: 26px; height: 26px; }
   .schnell__link { font-size: var(--text-xs); }

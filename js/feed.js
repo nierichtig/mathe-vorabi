@@ -270,7 +270,7 @@
         window.MatheSozial ? window.MatheSozial.teilenKnopf(a, x.einheit ? { titel: x.einheit.titel, id: x.einheit.id } : null) : null
       );
       verbuchen(x.id, richtig, xpText);
-      if (x.einheit) document.dispatchEvent(new CustomEvent("mv:aufgabe", { detail: { einheit: x.einheit.id, format: a.typ, quelle: "feed", richtig: richtig } }));
+      if (x.einheit) document.dispatchEvent(new CustomEvent("mv:aufgabe", { detail: { einheit: x.einheit.id, aufgabe: x.id, format: a.typ, quelle: "feed", richtig: richtig } }));
     });
 
     return { klasse: "aufgabe", inhalt: el("div", { class: "feed-aufgabe-rahmen", "data-aufgabe": x.id }, [frage, form]), chip: "+" + XP_FEED + " XP" };
